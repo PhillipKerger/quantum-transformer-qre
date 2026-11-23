@@ -7,7 +7,7 @@
 \@ifpackageloaded{booktabs}{}{%
   \providecommand\toprule{\hline}\providecommand\midrule{\hline}\providecommand\bottomrule{\hline}}
 \makeatother
-\providecommand{\Tr}{\mathrm{Transformer}}
+\providecommand{\SaneTr}{\mathrm{Transformer}}
 \providecommand{\epsblk}{\epsilon_{blk}}
 \ifdefined\saneprop\else\newtheorem{saneprop}{Proposition}\fi
 
@@ -43,7 +43,7 @@ The paper treats the following as free: QRAM, the data-structure build, the prec
 coefficient preparations, the QSVT phases, amplitude amplification with known amplitudes, biases, per-channel
 LayerNorm parameters, multi-head attention and $W^O$.
 \textbf{Outputs} (Thm~S12, p.28).
-The algorithm returns a $(1,\cdot,\epsilon)$ \emph{state}-encoding of $|\Tr(S,j)\rangle$ with $L_\infty$ error $\epsilon$.
+The algorithm returns a $(1,\cdot,\epsilon)$ \emph{state}-encoding of $|\SaneTr(S,j)\rangle$ with $L_\infty$ error $\epsilon$.
 It requires (Eq.~(C.33))
 \[
 \epsilon_{s,w,m}=O\big(\epsilon^8d^{-4}\alpha_m^{-14}\alpha_s^{-6}\alpha_w^{-6}\varsigma^2\varsigma'^8\sqrt{Z_j/N}\big),
@@ -62,7 +62,7 @@ For $N=2048$, $d=768$, $H=12$ the two baselines are $7.3\times10^9$ vs.\ $9.0\ti
 For a fixed token $j$ the circuit proceeds in eleven stages:
 \begin{enumerate}\setlength\itemsep{1pt}
 \item[S1] $U_{QK^\top}=U_SU_{W_q}U_{W_k}^\dagger U_S^\dagger$ with $\alpha_0=\alpha_s^2\alpha_w^2$ (Lemma~S2).
-\item[S2] Hadamard powers $(A/\alpha_0)^{\circ2^i}$, built from parallel copies and an $n$-CNOT permutation (Thm~S5).
+\item[S2] Hadamard powers $(A/\alpha_0)^{\circ2^i}$ from parallel copies and a CNOT permutation (Thm~S5).
 \item[S3] LCU over the monomials of $e^{x/2}$ plus the constant-term trick (Thm~S6, Eq.~(C.11)), giving $C_f=\sqrt N+e^{1/2}-1$.
 \item[S4] Amplitude amplification to $|\sqrt{\mathrm{softmax}_{j\cdot}}\rangle$ (Thm~S8).
 \item[S5] Hadamard square to obtain $p=\mathrm{softmax}_{j\cdot}$.
@@ -159,7 +159,7 @@ It needs $\approx Q^L$ oracle calls ($10^{141}$ for $L=12$), and the $\epsilon^8
 (G2)~The paper compares against the wrong classical baseline.
 (G3)~Relative readout costs an extra $\Theta(d\log d)$.
 (G4)~The $\epsilon^8$ error law forces 125--152-bit data and large polynomial degrees.
-(G5)~The big-O constants are $10^3$--$10^7$, the composition schedule is unspecified, and the doubling ancilla structure reaches $\sim10^5$ logical qubits.
+(G5)~The big-O constants are $3\times10^2$--$10^7$, the composition schedule is unspecified, and the doubling ancilla structure reaches $\sim10^5$ logical qubits.
 The paper also leaves several items open:
 the constant in Eq.~(C.33),
 the AA model,
