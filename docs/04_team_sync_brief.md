@@ -22,7 +22,7 @@ See `results/benchmark_tables.md`.
 
 ### G2. The quoted classical baseline is the wrong one
 - §II.D (p.6) compares against $O(Nd^2)$ ("$V=SW_v$").
-- For one token, reassociating the products gives $O(HNd+d^2)$. **App. D.1 (p.35) itself says the classical cost is $O(Nd+d^2)$.**
+- For one token, reassociating the products gives $O(HNd+d^2)$. **App. D.1 (p.34) itself says the classical cost is $O(Nd+d^2)$.**
 - For GPT-2 scale that is $9.0\times10^7$ versus $7.3\times10^9$ FLOPs. The "near-quadratic speedup" shrinks to at most $\tilde O(H\sqrt N)$, *before* constants.
 
 ### G3. Readout: a constant $\ell_\infty$ precision means nothing for a unit vector in $\mathbb R^d$

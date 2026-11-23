@@ -642,7 +642,7 @@ def classical_flops(m: Model, mode: str = "single_token_reassoc") -> float:
     """Classical FLOPs (multiply-add = 2 FLOPs).
     'paper_naive'          : [PAPER Table S1 p.17, Sec. II.D p.6] compute V=SW_v etc. for all tokens: O(N d^2)
     'single_token_reassoc' : [DERIVED] one token, one layer, no cache, using u_h = W_k,h q_h and S u_h:
-                             O(H N d + d^2) — matches App. D.1 p.35 'classical run time O(Nd + d^2)'.
+                             O(H N d + d^2) — matches App. D.1 p.34 'classical run time O(Nd + d^2)'.
     'kv_cached_token'      : [DERIVED] autoregressive step with K/V cache: 6d^2+2d^2 (QKV,O) + 4Nd + 4 d d_ff.
     """
     N, d, H, f = m.N, m.d, m.H, m.d_ff

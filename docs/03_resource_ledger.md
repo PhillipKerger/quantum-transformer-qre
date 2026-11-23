@@ -132,7 +132,7 @@ Scenario 2, $\epsilon=10^{-3}$: ledger / Thm-S12 expression = $330$ (optimistic)
 
 | Item | Entry |
 |---|---|
-| Source | Thm S10 pp.25–26; Thm S7 p.22 (proof in App. E.2 p.39); Lemma S1; Eqs. (C.17)–(C.20); LN2: Thm S12 proof pp.28–29; general $\gamma,\beta$: App. E.7 p.44 |
+| Source | Thm S10 pp.25–26; Thm S7 p.22 (proof in App. E.2 p.39); Lemma S1; Eqs. (C.17)–(C.20); LN2: Thm S12 proof pp.28–29; general $\gamma,\beta$: App. E.7 pp.43–44 |
 | Construction | (1) $U_{res}=\mathrm{LCU}(U_G,U_S)$ with $P|0\rangle\propto\sqrt{\alpha_g}|0\rangle+\sqrt{\alpha_s}|1\rangle$; factor $\alpha_g+\alpha_s$. (2) Thm S7 turns $U_{res}^\dagger(I\otimes U_j)|0\rangle$ into $\mathrm{diag}(G_j+S_j)$ using 1 cU + 1 cU†. (3) Mean: $U_{res}\cdot H^{\otimes\log d}$ plus a row swap gives $\sqrt d\,\bar s_jI$ (1 call). (4) LCU with $P_1,P_2\propto|0\rangle\pm d^{-1/2}|1\rangle$. (5) Apply $H^{\otimes\log d}$ to $|0\rangle$. |
 | Subnormalization | $\alpha_{LN1}=(\sqrt d+1)(\alpha_g+\alpha_s)/\varsigma$, verified numerically **[DERIVED]**. The paper writes $O(\sqrt d(\alpha_g+\alpha_s)/\varsigma)$. LN2: $\alpha_{out}=(\sqrt d+1)(\alpha_B+\alpha_{in})/\varsigma'$. |
 | Oracle calls | $U_{res}$: 3 per LN, all controlled (2 cU + 1 cU†). Each $U_{res}$ is 1 $U_G$ + 1 $U_S$. Schedule A adds $(2R_{LN1}+1)$ LN1 states per $\psi$. |

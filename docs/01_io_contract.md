@@ -57,7 +57,7 @@ The single-layer, single-token baseline is stated as **$O(Nd^2)$**, "from the ma
 $$q=S_jW_q\ (2d^2),\quad u_h=W_{k,h}q_h\ (2d^2\text{ total}),\quad s_h=S\,u_h\ (2Nd\text{ per head}),$$
 $$p_h=\mathrm{softmax}(s_h)\ (3N),\quad r_h=p_h^\top S\ (2Nd),\quad g=\textstyle\sum_h r_hW_{v,h}W^O_h\ (4d^2),\quad \mathrm{FFN}\ (4dd_{ff}).$$
 
-Total: $4HNd+8d^2+4dd_{ff}+O(NH+d_{ff})=O(HNd+d^2)$ FLOPs, implemented as `classical_flops(...,"single_token_reassoc")`. **App. D.1 (p.35) itself states "The classical run time is $O(Nd+d^2)$"**, which contradicts §II.D. For Scenario 2 ($N=2048$, $d=768$, $H=12$) the reassociated algorithm needs $9.0\times10^7$ FLOPs, against $7.3\times10^9$ for the naive one. That is a factor of 81. Against the correct baseline the claimed $\tilde O(\sqrt N d)$ query count gives at most an $\tilde O(\sqrt N\cdot H)$ advantage, not a quadratic one.
+Total: $4HNd+8d^2+4dd_{ff}+O(NH+d_{ff})=O(HNd+d^2)$ FLOPs, implemented as `classical_flops(...,"single_token_reassoc")`. **App. D.1 (p.34) itself states "The classical run time is $O(Nd+d^2)$"**, which contradicts §II.D. For Scenario 2 ($N=2048$, $d=768$, $H=12$) the reassociated algorithm needs $9.0\times10^7$ FLOPs, against $7.3\times10^9$ for the naive one. That is a factor of 81. Against the correct baseline the claimed $\tilde O(\sqrt N d)$ query count gives at most an $\tilde O(\sqrt N\cdot H)$ advantage, not a quadratic one.
 
 With a KV cache during autoregressive decoding, each new token costs $8d^2+4Nd+4dd_{ff}$ FLOPs per layer.
 
