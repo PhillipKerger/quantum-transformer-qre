@@ -1,0 +1,10 @@
+__pycache__/
+*.pyc
+.pytest_cache/
+latex/*.aux
+latex/*.log
+latex/*.out
+latex/*.toc
+latex/*.fls
+latex/*.fdb_latexmk
+latex/*.synctex.gz
