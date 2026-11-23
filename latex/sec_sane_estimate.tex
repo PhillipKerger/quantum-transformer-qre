@@ -154,6 +154,19 @@ With masked attention, read-out rows can be cached classically during decoding, 
 \textbf{Coherent composition} builds $U_{S^{(\ell+1)}}$ from the layer-$\ell$ row circuit, with $\alpha_s=\sqrt N$ because LayerNorm outputs unit-norm rows.
 It needs $\approx Q^L$ oracle calls ($10^{141}$ for $L=12$), and the $\epsilon^8$ law nests to $\log(1/\epsblk^{(1)})\sim8^L\log(1/\epsilon)$.
 
+\subsection{Next step: first-pass surface-code mapping}
+We map the logical exports onto a surface code with $p_L=0.1(p/10^{-2})^{(d+1)/2}$ (Fowler et al.\ 2012).
+Data and routing use Litinski's fast-block layout with $2Q+\sqrt{8Q}+1$ tiles of $2d^2$ qubits.
+Magic states come from the cheapest factory in Litinski's 2019 Table~1 that meets half of a 1\% failure budget.
+Under free QRAM with optimistic constants, one Scenario~2 output state needs $d=43$ and $\approx7\times10^8$
+physical qubits, and takes $\approx430$ years at $p=10^{-3}$ and a 1~$\mu$s cycle (Table~\ref{tab:sane-physical}).
+The runtime is T-depth limited: only 4--6 factories are needed, and factories hold under 0.5\% of the qubits.
+Track~B is factory limited (60--110 factories), and at $p=10^{-3}$ it needs a third distillation level.
+Our T-depth is an upper bound (rotations scheduled sequentially), and the logical-qubit count could fall with ancilla reuse.
+Neither refinement can close the gap to a $\sim10^{-6}$~s classical computation, especially once the readout factor is included.
+
+\InputIfFileExists{tab_physical}{}{\InputIfFileExists{sane_physical_table}{}{\typeout{Sane: physical table file missing}}}
+
 \subsection{Hidden bottlenecks and open items}
 (G1)~The quantum attention is flattened by Proposition~\ref{prop:sane-flat}, and the faithful temperature carries an exponential penalty.
 (G2)~The paper compares against the wrong classical baseline.
@@ -169,4 +182,4 @@ multi-head attention and $W^O$,
 pre-LN and SwiGLU architectures,
 and a QRAM error model.
 Our estimator exposes each of these as a parameter.
-The logical exports (peak qubits, T-count, T-depth, rotation count) feed the next, surface-code stage.
+The surface-code numbers above are a first pass; the layout, factory and scheduler assumptions are to be agreed with the parallel ledger.

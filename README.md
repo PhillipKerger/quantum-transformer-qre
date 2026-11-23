@@ -33,6 +33,7 @@ The PDF is not committed, because the repo may be shared. Get it from arxiv.org/
 6. **Next-token prediction in an L-layer LLM.**
    - *Measure-and-reload* costs (L−1)·N single-token runs plus tomography for prefill: 2×10²⁰ s against 4 ms classically, for L=12.
    - *Coherent stacking* needs ≈Q^L ≈ 10¹⁴¹ oracle calls and ~10¹² bits of precision, because the ε⁸ law nests.
+7. **Physical layer (first pass).** Assume a surface code with p = 10⁻³, a 1 µs cycle and Litinski 2019 factories. Then one output state needs d = 43, about 7×10⁸ physical qubits and about 430 years, even with free QRAM. With readout this becomes ~8×10⁹ years. See `docs/05_physical_estimate.md`.
 
 ## Repository map
 
@@ -42,8 +43,10 @@ The PDF is not committed, because the repo may be shared. Get it from arxiv.org/
 | `docs/02_algorithm_map.md` | Phase 2: stage-by-stage dataflow, primitive roles, AA round counts, schedule ambiguity, register layout, uncomputation points, Mermaid diagrams |
 | `docs/03_resource_ledger.md` | Phase 3: row-by-row ledger (8 rows) with exact citations, U/U†/cU/cU† calls, qubits, glue gates, ε/norm dependence, closed forms |
 | `docs/04_team_sync_brief.md` | Phase 5: top gotchas, a 28-item discrepancy checklist for Zitian, logical exports for the surface-code stage, sync agenda |
+| `docs/05_physical_estimate.md` | Phase 6 (next step): first-pass surface-code mapping, i.e. code distance, physical qubits, magic-state factories and runtime |
+| `src/physical.py`, `src/physical_benchmarks.py`, `src/test_physical.py` | Surface-code model (Fowler 2012 $p_L$, Litinski fast-block layout and 2019 factory table) and its tests |
 | `src/estimator.py` | Parameterized estimator. The circuit tree tracks oracle calls by type, glue gates and depth. Tracks A0/A1/B; exact vs fixed-point AA; schedules A/B; paper vs faithful attention temperature; multilayer. |
-| `src/test_estimator.py` | 29 tests: polynomial-degree sufficiency (incl. Chebyshev validation of the erf bound), the Hadamard-product identity (C.4), Prop. 1, the exact LayerNorm subnormalization, bookkeeping, √N and d scaling laws, closed forms against the tree |
+| `src/test_estimator.py` | 29 tests (plus 6 in `test_physical.py`): polynomial-degree sufficiency (incl. Chebyshev validation of the erf bound), the Hadamard-product identity (C.4), Prop. 1, the exact LayerNorm subnormalization, bookkeeping, √N and d scaling laws, closed forms against the tree |
 | `src/benchmarks.py` | Scenarios 1 and 2, L=12 projection, sensitivity sweeps (‖W‖_F/‖W‖₂, ε_tomo, T-rate), crossover search, figure |
 | `src/make_latex_tables.py` | Writes `latex/tab_benchmarks.tex` from the estimator, so no number is hand-copied |
 | `results/benchmark_tables.md`, `results/*.json`, `results/fig_wallclock_vs_N.png` | Generated outputs |
@@ -55,8 +58,9 @@ The PDF is not committed, because the repo may be shared. Get it from arxiv.org/
 
 ```bash
 pip install numpy pytest matplotlib          # estimator itself is pure python
-python -m pytest -q src/test_estimator.py     # 29 tests
+python -m pytest -q src/                      # 35 tests
 python src/benchmarks.py                      # regenerates results/
+python src/physical_benchmarks.py             # Phase 6 surface-code tables
 python src/make_latex_tables.py               # regenerates latex/tab_benchmarks.tex
 cd latex && pdflatex main_sane_qre && pdflatex main_sane_qre
 ```
@@ -69,17 +73,19 @@ r = estimate(Model(N=2048, d=768, H=12), Norms(alpha_w=1.0), Precision(eps=1e-2,
 print(summary_row(r))
 ```
 
-## Adding the section to the shared Overleaf project (non-destructive)
+## Shared Overleaf project (synced)
 
-1. Upload the four files in `latex/overleaf_upload/` to the project root.
-2. In `main.tex`, add these two lines where Sane's section belongs, and change nothing else:
-   ```latex
-   % --- Sane: independent algorithm-level estimate ---
-   \input{sane_independent_qre}
-   ```
-   The file opens with `\section{Independent Algorithm-Level Resource Estimate (Sane)}`.
+The section is live in the shared Overleaf project. It compiles with 0 errors, 0 warnings and no overfull boxes.
+- **Files added:** `sane_independent_qre.tex`, `sane_resource_table.tex`, `sane_benchmark_tables.tex`, `sane_physical_table.tex`.
+- **Edits to `main.tex`:** three additive changes. Nothing written by Phillip or Zitian was changed or removed.
+  1. `\usepackage{booktabs}` added to the preamble.
+  2. A short pointer paragraph added at the end of Sane's "Current Work Status" subsection.
+  3. `\input{sane_independent_qre}` added as a new top-level section just before `\end{document}`.
+- **Not uploaded:** the wall-clock figure. Uploading a binary needs the file picker. The section skips the figure automatically if `sane_fig_wallclock.png` is missing.
 
-The section needs only `amsmath`/`amssymb`. It falls back gracefully if `booktabs` or `graphicx` is missing. All of its macros use `\providecommand`, and its theorem environment has a unique name (`saneprop`), so it cannot clash with Phillip's or Zitian's preamble. It has been tested inside a bare `article` preamble.
+Copies of the uploaded files are in `latex/overleaf_upload/`. To re-sync after regenerating tables, paste them over the Overleaf files with the same names.
+
+The section needs only `amsmath`/`amssymb`. It falls back gracefully if `booktabs` or `graphicx` is missing. All of its macros use `\providecommand`, and its theorem environment has a unique name (`saneprop`), so it cannot clash with the shared preamble (which also loads `physics`).
 
 ## Tag legend used in all docs
 

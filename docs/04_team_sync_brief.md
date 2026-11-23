@@ -97,6 +97,8 @@ Suggested next step (*illustrative*, not part of the ledger). Use the standard s
 
 Zitian and I should agree on $p$, the cycle time, the factory model (e.g. Litinski 2019) and the routing overhead before running this properly.
 
+**Done since:** a first-pass model is now implemented in `docs/05_physical_estimate.md` (`src/physical.py`). For S2 at ε=1e-2 under A0 and p=1e-3 it gives d=43, 7.1×10⁸ physical qubits and ~430 years per state. That refines the illustrative 2.6×10⁸ qubits and ~370 years above by adding routing tiles and factories.
+
 ## 4. Proposed agenda for the sync (30 min)
 1. (5 min) Agree on the version and numbering pin; walk the discrepancy table rows 2, 5, 13–15, 23, 24.
 2. (10 min) G1 and G2. Do we report against the paper's temperature, the faithful one, or both? Which classical baseline?
