@@ -89,8 +89,8 @@ Conventions. *Oracle calls* count uses of the input block encodings U_S, U_Wq, U
 
 | ε | C_tok = T(state)×n_tomo | prefill T: (L−1)·N·C_tok + C_tok | per generated token T (masked + cache): L·C_tok | quantum prefill s | classical prefill s | quantum s / new token | classical s / new token (KV cache) | coherent L-layer oracle calls | coherent: bits of precision needed in layer-1 data |
 |---|---|---|---|---|---|---|---|---|---|
-| 0.01 | 8.91e+23 | 2.01e+28 | 1.07e+25 | 2.01e+22 | 4.25e-3 | 1.07e+19 | 3.24e-6 | 10^141 | 10^12.1 |
-| 0.001 | 2.11e+24 | 4.75e+28 | 2.53e+25 | 4.75e+22 | 4.25e-3 | 2.53e+19 | 3.24e-6 | 10^146 | 10^12.2 |
+| 0.01 | 8.91e+21 | 2.01e+26 | 1.07e+23 | 2.01e+20 | 4.25e-3 | 1.07e+17 | 3.24e-6 | 10^141 | 10^12.1 |
+| 0.001 | 2.11e+22 | 4.75e+26 | 2.53e+23 | 4.75e+20 | 4.25e-3 | 2.53e+17 | 3.24e-6 | 10^146 | 10^12.2 |
 
 ## Paper headline vs ledger
 

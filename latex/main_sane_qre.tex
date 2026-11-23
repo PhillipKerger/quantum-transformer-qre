@@ -1,0 +1,29 @@
+\documentclass[11pt]{article}
+\usepackage[margin=0.9in]{geometry}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage{booktabs}
+\usepackage{graphicx}
+\usepackage[hidelinks]{hyperref}
+
+\title{Logical Resource Estimate of the Quantum Transformer\\
+\large Independent track (Sane) --- arXiv:2402.16714v3}
+\author{Sane Wu \\ \small with Phillip and Zitian (parallel ledger)}
+\date{\today}
+
+\begin{document}
+\maketitle
+\begin{abstract}
+We make every constant explicit in the single-layer, single-token quantum transformer of
+arXiv:\allowbreak 2402.16714v3.
+We count oracle calls (split into $U$, $U^\dagger$, $cU$ and $cU^\dagger$), Clifford+T glue, logical qubits and depth.
+Data access is charged under three tracks, from free QRAM to explicit QROM.
+For GPT-2-small dimensions ($N=2048$, $d=768$), one output state costs $\sim5\times10^{14}$ T gates on $\sim10^5$
+logical qubits, even with free QRAM.
+Classical readout multiplies this by $\sim2\times10^7$.
+The classical computation it replaces costs $\sim10^8$ FLOP.
+We also show that the paper's softmax normalization reduces attention to mean pooling up to $O(1/\sqrt N)$.
+\end{abstract}
+
+\input{sec_sane_estimate}
+
+\end{document}

@@ -56,7 +56,7 @@ Compare the paper's Thm S12 count, $d\alpha_s\alpha_w\alpha_m^3\ell\sqrt{N/Z_j}\
 | $\alpha_m\log(1/\epsilon_m)$ | $2(\ell_{erf}+1)$ | – |
 | $\sqrt d\alpha_m^2/\varsigma'$ | $2R_{out}+1$ | 3 (LN2) |
 
-Scenario 2, $\epsilon=10^{-3}$: ledger / Thm-S12 expression = $10^{3}$ (optimistic), $4.8\times10^{6}$ (conservative), $1.7\times10^{7}$ (literal S11).
+Scenario 2, $\epsilon=10^{-3}$: ledger / Thm-S12 expression = $330$ (optimistic), $4.8\times10^{6}$ (conservative), $1.7\times10^{7}$ (literal S11).
 
 ---
 

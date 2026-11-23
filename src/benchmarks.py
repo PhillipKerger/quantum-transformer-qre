@@ -97,7 +97,7 @@ def multilayer_block(m, eps_list):
     md = f"### Scenario 2 projection to L = {m.L} layers (next-token prediction, Track A0, optimistic constants)\n\n"
     rows = []
     for eps in eps_list:
-        ml = multilayer(m, Norms(), Precision(eps=eps), CostModel(**OPT), n_generate=1)
+        ml = multilayer(m, Norms(), Precision(eps=eps, eps_tomo=0.1), CostModel(**OPT), n_generate=1)
         DATA[f"multilayer|eps={eps}"] = ml
         rows.append([f"{eps:g}", ml["C_tok_T"], ml["prefill_T"], ml["per_generated_token_T"],
                      ml["quantum_prefill_s"], ml["classical_prefill_s"], ml["quantum_per_token_s"],

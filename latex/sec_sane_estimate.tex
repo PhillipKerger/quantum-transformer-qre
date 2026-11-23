@@ -1,0 +1,172 @@
+% =====================================================================================
+% sec_sane_estimate.tex -- Sane's independent algorithm-level resource estimate
+% Modular: \input{} it into the shared report. Needs amsmath, amssymb; optional booktabs, graphicx.
+% Repository: github.com/sane-wu-berkeley/quantum-transformer-qre (private)
+% =====================================================================================
+\makeatletter
+\@ifpackageloaded{booktabs}{}{%
+  \providecommand\toprule{\hline}\providecommand\midrule{\hline}\providecommand\bottomrule{\hline}}
+\makeatother
+\providecommand{\Tr}{\mathrm{Transformer}}
+\providecommand{\epsblk}{\epsilon_{blk}}
+\ifdefined\saneprop\else\newtheorem{saneprop}{Proposition}\fi
+
+\section{Independent Algorithm-Level Resource Estimate (Sane)}
+\label{sec:sane}
+
+\subsection{Scope, version pin and accounting rules}
+We estimate the logical resources of the single-layer quantum transformer of Guo, Yu, Choi, Han, Agrawal,
+Nakaji, Aspuru-Guzik and Rebentrost, \emph{Quantum Transformer: Accelerating model inference via quantum linear
+algebra}, arXiv:2402.16714\textbf{v3} (dated 29/30 Oct.\ 2025;\linebreak[2] earlier title \emph{Quantum linear algebra is all
+you need for Transformer architectures}; PDF SHA-256 prefix \texttt{090c4d15}). We ask two questions.
+(i) What does it cost to produce the output associated with \emph{one} input token $j$ to accuracy $\epsilon$?
+(ii) What does it cost to turn that output into next-token prediction in an $L$-layer autoregressive model?
+We follow the logical-level accounting style of Grassl et al.\ (Grover on AES) with three rules.
+First, every oracle (QRAM query, block encoding, state preparation) is counted by \emph{calls}, split into
+$U$, $U^\dagger$, $cU$ and $cU^\dagger$, and never as an elementary gate.
+Second, the elementary ``glue'' gates (Toffoli, arbitrary rotations, CNOT) are counted separately.
+Third, data access is charged in three tracks:
+A0 (QRAM and data structure free),
+A1 (QRAM lookups free, but the Kerenidis--Prakash rotation arithmetic charged),
+and B (explicit select-swap QROM loading charged).
+T-counts use $4$~T per temporary-AND Toffoli and $3\log_2(1/\epsilon_{rot})+10$~T per rotation.
+All numbers come from an executable estimator whose closed forms are unit-tested against the circuit tree.
+
+\subsection{Input/output contract}
+\textbf{Inputs} (Def.~4, p.18).
+The algorithm is given block encodings $U_S$ $(\alpha_s,a_s,\epsilon_s)$, $U_{W_{q,k,v}}$ $(\alpha_w,a_w,\epsilon_w)$ and
+$U_{M_{1,2}}$ $(\alpha_m,a_m,\epsilon_m)$, together with their controlled and adjoint versions (p.17).
+With QRAM and a data structure, $\alpha=\|\cdot\|_F$ (Lemma~S11).
+The advantage regime (Table~S3) assumes $\alpha_s=O(\sqrt N)$, $\alpha_w=\alpha_m=O(1)$, $Z_j=\Omega(N)$ and $\varsigma,\varsigma'=\Omega(1)$.
+Table~S2 implies $\|W_{q,k,v}\|_F\approx108$ for GPT-2, so $\alpha_w=O(1)$ requires retraining with normalized weights.
+The paper treats the following as free: QRAM, the data-structure build, the precision of stored words, the
+coefficient preparations, the QSVT phases, amplitude amplification with known amplitudes, biases, per-channel
+LayerNorm parameters, multi-head attention and $W^O$.
+\textbf{Outputs} (Thm~S12, p.28).
+The algorithm returns a $(1,\cdot,\epsilon)$ \emph{state}-encoding of $|\Tr(S,j)\rangle$ with $L_\infty$ error $\epsilon$.
+It requires (Eq.~(C.33))
+\[
+\epsilon_{s,w,m}=O\big(\epsilon^8d^{-4}\alpha_m^{-14}\alpha_s^{-6}\alpha_w^{-6}\varsigma^2\varsigma'^8\sqrt{Z_j/N}\big),
+\]
+which means $\epsblk\approx10^{-37}$--$10^{-46}$ and hence 125--152-bit words for GPT-2-sized inputs.
+Classical output needs $L_\infty$ tomography (Thm~S14) with $36\ln d/\delta^2$ runs.
+Because the output is a unit vector in $\mathbb R^d$, a meaningful precision is relative, $\delta=r/\sqrt d$.
+The readout factor is therefore $n_{tomo}=36\,d\ln d/r^2\approx1.8\times10^7$ for $d=768$, $r=0.1$.
+The paper instead takes $\delta=O(1)$, which the zero vector already satisfies.
+\textbf{Classical baseline.}
+The paper compares against $O(Nd^2)$ (Sec.~II.D, Table~S1).
+For one token, re-associating the products gives $O(HNd+d^2)$, as the paper's own App.~D.1 states.
+For $N=2048$, $d=768$, $H=12$ the two baselines are $7.3\times10^9$ vs.\ $9.0\times10^7$ FLOP.
+
+\subsection{Algorithm map}
+For a fixed token $j$ the circuit proceeds in eleven stages:
+\begin{enumerate}\setlength\itemsep{1pt}
+\item[S1] $U_{QK^\top}=U_SU_{W_q}U_{W_k}^\dagger U_S^\dagger$ with $\alpha_0=\alpha_s^2\alpha_w^2$ (Lemma~S2).
+\item[S2] Hadamard powers $(A/\alpha_0)^{\circ2^i}$, built from parallel copies and an $n$-CNOT permutation (Thm~S5).
+\item[S3] LCU over the monomials of $e^{x/2}$ plus the constant-term trick (Thm~S6, Eq.~(C.11)), giving $C_f=\sqrt N+e^{1/2}-1$.
+\item[S4] Amplitude amplification to $|\sqrt{\mathrm{softmax}_{j\cdot}}\rangle$ (Thm~S8).
+\item[S5] Hadamard square to obtain $p=\mathrm{softmax}_{j\cdot}$.
+\item[S6] Product with $V^\top$, giving $\alpha_g=\alpha_s\alpha_w$ (Thm~S9).
+\item[S7] Residual LCU, diagonal amplitude encoding (Thm~S7) and mean subtraction, giving
+$\alpha_{LN1}=(\sqrt d+1)(\alpha_g+\alpha_s)/\varsigma$ (Thm~S10, constants derived and verified numerically).
+\item[S7$'$] Amplitude amplification of the LN1 state. The paper does not state this step, but it is required to
+reproduce the count in Thm~S12. Applying Thm~S11 literally instead pays $\alpha_{LN1}$ twice.
+\item[S8] $U_{M_1}U_\psi$, a diagonal encoding, QSVT of $\tfrac14(1+\mathrm{erf}(\alpha_{in}\alpha_mx/\sqrt2))$, and $U_{M_2}$
+(Thm~S11), giving $\alpha_B=2\alpha_{in}\alpha_m^2$.
+\item[S9] Residual and LN2, giving $\alpha_{out}=(\sqrt d+1)(\alpha_B+\alpha_{in})/\varsigma'$.
+\item[S10] Final amplitude amplification.
+\item[S11] Tomography and classical unembedding.
+\end{enumerate}
+Every oracle call ends up \emph{controlled}, because each one sits inside an LCU SELECT or a Thm~S7 pair.
+Uncomputation is mandatory after every QROM lookup, Hadamard permutation, LCU and AA round.
+Ancillas nest, and the paper-literal count reaches $\approx10^5$ logical qubits.
+
+\begin{saneprop}[Attention flattening]\label{prop:sane-flat}
+Let $\alpha_0=\alpha_s^2\alpha_w^2$ as in Problem~1, and let $x=(QK^\top)_{j\cdot}/\alpha_0$. Then
+$\mathrm{TV}(\mathrm{softmax}(x),\mathrm{Unif}_N)\le(e-1)/(\sqrt N-(e-1))$.
+\end{saneprop}
+\noindent\emph{Proof.}
+The block-encoding definition gives $\|QK^\top\|\le\alpha_0$, so $\|x\|_2\le1$ and $|x_k|\le1$.
+On $[-1,1]$ we have $|e^{x}-1|\le(e-1)|x|$.
+Hence $|Z_j-N|\le(e-1)\|x\|_1\le(e-1)\sqrt N$, and
+$\sum_k|e^{x_k}/Z_j-1/N|\le\big(N\sum_k|e^{x_k}-1|+N|Z_j-N|\big)/(NZ_j)\le2(e-1)\sqrt N/Z_j$.
+\hfill$\square$
+
+\noindent The quantum attention is therefore mean pooling up to $O(1/\sqrt N)$ (Table~\ref{tab:sane-tv}),
+and $Z_j\in[N/e,Ne]$ holds automatically.
+To reproduce a pretrained model instead, one needs $e^{\beta x/2}$ with $\beta=\alpha_0/\sqrt{d_h}$.
+The paper's LCU method then has $C_f\approx e^{\beta/2}$, which costs $\approx e^{\beta/2}/\sqrt N$ amplification rounds.
+For $N=2048$, $d_h=64$ that is $\beta=256$ and $R_{att}\approx7\times10^{53}$.
+
+\subsection{Resource ledger and closed forms}
+Tables~\ref{tab:sane-ledger-a}--\ref{tab:sane-ledger-b} give the sourced ledger.
+Write $K=2^{\lfloor\log_2\ell_{exp}\rfloor+1}-1$ and let $R_\bullet$ denote the AA round counts.
+The circuit tree then yields
+\begin{align}
+N_\psi&=6(2R_{out}+1)(\ell_{erf}+1),\qquad N_G=3(2R_{LN1}+1)N_\psi,\\
+\#U_S&=N_G\,[4K(2R_{att}+1)+2],\qquad \#U_{W_q}=\#U_{W_k}=2K(2R_{att}+1)N_G,\qquad \#U_{W_v}=N_G,\\
+\#U_{M_1}&=3(2R_{out}+1)(2\ell_{erf}+1),\qquad \#U_{M_2}=3(2R_{out}+1).
+\end{align}
+These map term by term onto the paper's
+$O(d\alpha_s\alpha_w\alpha_m^3\ell\sqrt{N/Z_j}\log(1/\epsilon_m)/(\varsigma\varsigma'))$, with explicit constant
+factors of $4\cdot3\cdot6$, the Taylor-to-$K$ rounding and $\pi/4$ per AA.
+At $\epsilon=10^{-3}$ the resulting ledger / Thm~S12-expression ratio is $3\times10^2$ (optimistic), $5\times10^6$
+(fixed-point AA) and $2\times10^7$ (literal Thm~S11).
+
+\InputIfFileExists{tab_resource_ledger}{}{\InputIfFileExists{sane_resource_table}{}{\typeout{Sane: ledger table file missing}}}
+
+\subsection{Numerical scenarios}
+Scenario~1 is a toy model with $N=128$, $d=256$, $H=4$.
+Scenario~2 is GPT-2-small sized, with $N=2048$, $d=768$, $H=12$ and $L=12$.
+Table~\ref{tab:sane-scenarios} lists the single-layer resources and Table~\ref{tab:sane-classical} compares them with classical inference.
+Even in Track A0 with optimistic constants, one output state costs $\sim5\times10^{14}$ T on $\sim10^5$ logical qubits.
+The classical single-token, single-layer computation costs $\sim9\times10^7$ FLOP.
+
+\InputIfFileExists{tab_benchmarks}{}{\InputIfFileExists{sane_benchmark_tables}{}{\typeout{Sane: benchmark table file missing}}}
+
+\ifdefined\includegraphics
+\IfFileExists{fig_wallclock_vs_N.png}{\def\sanefig{fig_wallclock_vs_N.png}}{\IfFileExists{sane_fig_wallclock.png}{\def\sanefig{sane_fig_wallclock.png}}{\def\sanefig{}}}
+\ifx\sanefig\empty\else
+\begin{figure}[htbp]\centering
+\includegraphics[width=0.75\textwidth]{\sanefig}
+\caption{Wall-clock time for one layer and one token versus $N$ ($d=768$, $H=12$, $\epsilon=10^{-2}$, $r=0.1$),
+assuming $10^6$ logical T/s and $10^{14}$ FLOP/s, with $\alpha_s=\sqrt N$.}
+\label{fig:sane-wallclock}
+\end{figure}
+\fi\fi
+
+\paragraph{Sensitivity and crossover.}
+Take the speed model of $10^6$ T/s against $10^{14}$ FLOP/s, with $\alpha_s=\sqrt N$.
+The smallest $N$ at which the quantum wall-clock beats the re-associated classical algorithm is
+$2^{122}$ for the state alone and $2^{166}$--$2^{186}$ with readout ($r=0.3\to0.01$).
+These values hold for $\|W\|_F/\|W\|_2=1$.
+Raising the ratio to $\sqrt d$ pushes them to $2^{150}$ and $2^{194}$--$2^{214}$.
+A $10^4\times$ faster T-rate moves the crossover only to $2^{94}$ and $2^{146}$.
+Under Track B there is no crossover for any $N\le2^{400}$.
+The paper-style metric (oracle calls at unit cost against FLOP, no readout) crosses at $N^*=2^{42}$.
+
+\subsection{From one layer to next-token prediction}
+Self-attention in layer $\ell+1$ needs all $N$ rows of $S^{(\ell+1)}$, so the single-layer cost cannot simply be multiplied by $L$.
+\textbf{Measure and reload}, the paper's route, costs $(L-1)NC_{tok}+C_{tok}$ with $C_{tok}=T_{state}\,n_{tomo}$.
+For Scenario~2 that is $\approx2\times10^{20}$~s of prefill against $4\times10^{-3}$~s classically.
+Its error propagation is heuristic: a rigorous reuse of Thm~S12 would need $\delta\le\epsblk/\sqrt{Nd}$.
+With masked attention, read-out rows can be cached classically during decoding, at $L\,C_{tok}$ per new token.
+\textbf{Coherent composition} builds $U_{S^{(\ell+1)}}$ from the layer-$\ell$ row circuit, with $\alpha_s=\sqrt N$ because LayerNorm outputs unit-norm rows.
+It needs $\approx Q^L$ oracle calls ($10^{141}$ for $L=12$), and the $\epsilon^8$ law nests to $\log(1/\epsblk^{(1)})\sim8^L\log(1/\epsilon)$.
+
+\subsection{Hidden bottlenecks and open items}
+(G1)~The quantum attention is flattened by Proposition~\ref{prop:sane-flat}, and the faithful temperature carries an exponential penalty.
+(G2)~The paper compares against the wrong classical baseline.
+(G3)~Relative readout costs an extra $\Theta(d\log d)$.
+(G4)~The $\epsilon^8$ error law forces 125--152-bit data and large polynomial degrees.
+(G5)~The big-O constants are $10^3$--$10^7$, the composition schedule is unspecified, and the doubling ancilla structure reaches $\sim10^5$ logical qubits.
+The paper also leaves several items open:
+the constant in Eq.~(C.33),
+the AA model,
+per-channel LayerNorm,
+the biases,
+multi-head attention and $W^O$,
+pre-LN and SwiGLU architectures,
+and a QRAM error model.
+Our estimator exposes each of these as a parameter.
+The logical exports (peak qubits, T-count, T-depth, rotation count) feed the next, surface-code stage.

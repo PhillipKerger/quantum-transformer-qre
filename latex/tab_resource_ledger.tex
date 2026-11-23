@@ -1,0 +1,77 @@
+% Sane's symbolic resource ledger (arXiv:2402.16714v3). Requires amsmath; booktabs optional.
+% Oracle calls are written per invocation of the row's subroutine; c = controlled, dagger = adjoint.
+\begin{table}[htbp]
+\centering\scriptsize
+\caption{Symbolic ledger, rows 1--4 (one token $j$, one layer). $n=\lceil\log_2\max(N,d,d_{ff})\rceil$,
+$K=2^{\lfloor\log_2\ell\rfloor+1}-1$, $b$ = data/rotation bits $=\lceil\log_2 1/\epsilon_{blk}\rceil$.
+[A] = assumed oracle, [U] = unspecified in paper, [D] = our derivation.}
+\label{tab:sane-ledger-a}
+\renewcommand{\arraystretch}{1.25}
+\begin{tabular}{p{0.10\textwidth}p{0.13\textwidth}p{0.19\textwidth}p{0.12\textwidth}p{0.16\textwidth}p{0.14\textwidth}}
+\toprule
+Row & Source & Oracle calls (per use) & Live qubits & Glue gates / depth & $\epsilon$, norm, success \\
+\midrule
+\raggedright 1. Input \& weight access &
+\raggedright Def.~4 p.18; Lemma~S11 p.38; App.~D.3 &
+\raggedright [A] $U_S,U_{W_{q,k,v}},U_{M_{1,2}}$; KP data structure $U_L^\dagger U_R$ &
+\raggedright $a=n+2$; A1/B: $+b$ phase gradient; B: $+\lambda b+\log L$ &
+\raggedright A0: 0. A1: $2(\log r+\log c)\,b$ Toffoli. B: A1 $+\sum_{lev}[\lceil L/\lambda\rceil+b(\lambda-1)+\lceil L/\lambda'\rceil+\lambda']$ &
+\raggedright $\alpha=\|\cdot\|_F$; $\epsilon_{s,w,m}\le\epsilon_{blk}$ [U: precision $b$] \tabularnewline
+\raggedright 2. $Q,K,V$ &
+\raggedright Lemma~S2 p.18; Thm~S9 proof p.24 &
+\raggedright $Q$: $U_S,U_{W_q}$; $V^\top$: $U_S^\dagger,U_{W_v}^\dagger$ &
+\raggedright $a_s+a_w$ &
+\raggedright none &
+\raggedright $\epsilon_v=\alpha_s\epsilon_w+\alpha_w\epsilon_s$; [U] multi-head, $W^O$ \tabularnewline
+\raggedright 3. $QK^\top/\alpha_0$ and Hadamard powers &
+\raggedright Problem~1; Lemma~S2; Thm~S5 p.20 &
+\raggedright $U_{QK^\top}=U_SU_{W_q}U_{W_k}^\dagger U_S^\dagger$; $(A/\alpha_0)^{\circ 2^i}$: $2^i$ parallel copies &
+\raggedright $a_0=2a_s+2a_w$; $ja_0+(j-1)n$ &
+\raggedright $2n(2^i-1)$ CNOT; oracle depth 2 &
+\raggedright $\alpha_0=\alpha_s^2\alpha_w^2$; Prop.~\ref{prop:sane-flat}: rows of norm $\le1$ \tabularnewline
+\raggedright 4. Softmax &
+\raggedright Thm~S6 p.21; Thm~S8 p.23; Lemma~S17; Eq.~(C.11) &
+\raggedright per $U_f$: $K$ controlled $U_{QK^\top}$; softmax row: $2(2R_{att}+1)K$ $U_{QK^\top}$ &
+\raggedright $b_f=\ell a_0+(\ell-1)n+2\lceil\log(\ell+1)\rceil$; $2n+3b_f+2$; $p$: $2a_{soft}+n$ &
+\raggedright PREP: $2(2^{m}-1)$ rot.; (C.11): $2(n-1)$ Toffoli; AA round: $2b_f+n-2$ Toffoli &
+\raggedright $\ell$: Taylor tail $\le\epsilon_{blk}/N$; $C_f=\sqrt N+e^{1/2}-1$; $a=\sqrt{Z_j}/C_f$ \tabularnewline
+\bottomrule
+\end{tabular}
+\end{table}
+
+\begin{table}[htbp]
+\centering\scriptsize
+\caption{Symbolic ledger, rows 5--8. $\alpha_{in}=1$ (schedule A) or $\alpha_{LN1}$ (schedule B).}
+\label{tab:sane-ledger-b}
+\renewcommand{\arraystretch}{1.25}
+\begin{tabular}{p{0.10\textwidth}p{0.13\textwidth}p{0.19\textwidth}p{0.12\textwidth}p{0.16\textwidth}p{0.14\textwidth}}
+\toprule
+Row & Source & Oracle calls (per use) & Live qubits & Glue gates / depth & $\epsilon$, norm, success \\
+\midrule
+\raggedright 5. Value aggregation (+$W^O$) &
+\raggedright Thm~S9 p.24; [U] $W^O$ &
+\raggedright row 4 $+\,U_S^\dagger+U_{W_v}^\dagger$ &
+\raggedright $a_g=a_p+a_s+a_w$ &
+\raggedright none &
+\raggedright $\alpha_g=\alpha_s\alpha_w$ (p.25 text says $\cdot\sqrt N$: inconsistent) \tabularnewline
+\raggedright 6. Residual + LN (x2) &
+\raggedright Thm~S10 p.25; Thm~S7 p.22; Lemma~S1; Thm~S12 proof &
+\raggedright 3 controlled $U_{res}$ (2\,cU + 1\,cU$^\dagger$), $U_{res}=\mathrm{LCU}(U_G,U_S)$; S7$'$: $(2R_{LN1}+1)$ LN1 states &
+\raggedright LN1: $2a_g+n+4$; LN2: $2(a_B+1)+n+4$ &
+\raggedright 4 rot., $4n$ CNOT, $2\log d$ H per LN; AA: $2a+n-2$ Toffoli/round &
+\raggedright $\alpha_{LN}=(\sqrt d+1)(\alpha_1+\alpha_2)/\varsigma$ [D]; [U] per-channel $\gamma,\beta$; post-LN only \tabularnewline
+\raggedright 7. FFN with GELU &
+\raggedright Thm~S11 p.27; Cor.~S2; Lemma~S5; Thm~S4 &
+\raggedright $U_\psi$: $2\ell_{erf}+1$; $U_{M_1}$: $2\ell_{erf}+1$; $U_{M_2}$: 1 &
+\raggedright $a_{diag}=2(a_\psi+a_m)+n+2$; $a_B=2a_\psi+n+2a_m+4$ &
+\raggedright QSVT: $(\ell_{erf}+1)(a_{diag}-1)$ Toffoli, $2(\ell_{erf}+1)$ rot. &
+\raggedright $k=\alpha_{in}\alpha_m/\sqrt2$; $\ell_{erf}$ (SV bound) $\gg$ paper's $O(k\log 1/\epsilon)$ for small $k$; $\alpha_B=2\alpha_{in}\alpha_m^2$; [U] biases \tabularnewline
+\raggedright 8. Final AA + readout &
+\raggedright Thm~S12 p.28; Thm~S14 p.30; App.~C.7 &
+\raggedright $(2R_{out}+1)$ LN2 states; tomography: $36\,d\ln d/r^2$ runs (half controlled) &
+\raggedright $n+a_{out}+2$ &
+\raggedright AA: $2a_{out}+n-2$ Toffoli/round; unembed $2dV$ FLOP &
+\raggedright $\alpha_{out}=(\sqrt d+1)(\alpha_B+\alpha_{in})/\varsigma'$; entries $\sim1/\sqrt d$ $\Rightarrow$ relative readout \tabularnewline
+\bottomrule
+\end{tabular}
+\end{table}
