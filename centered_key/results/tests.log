@@ -1,0 +1,20 @@
+test_cache_updates_exact (test_oracle.Audit.test_cache_updates_exact) ... ok
+test_causality_and_jensen (test_oracle.Audit.test_causality_and_jensen) ... ok
+test_cheaper_plan_and_peak (test_oracle.Audit.test_cheaper_plan_and_peak) ... ok
+test_direct_gray_transform (test_oracle.Audit.test_direct_gray_transform) ... ok
+test_explicit_controlled_inverse (test_oracle.Audit.test_explicit_controlled_inverse) ... ok
+test_gate_count_for_swap_widths (test_oracle.Audit.test_gate_count_for_swap_widths) ... ok
+test_group_cost_order (test_oracle.Audit.test_group_cost_order) ... ok
+test_measured_examples (test_oracle.Audit.test_measured_examples) ... ok
+test_precision_floor (test_oracle.Audit.test_precision_floor) ... ok
+test_precision_rejection (test_oracle.Audit.test_precision_rejection) ... ok
+test_prefix_only (test_oracle.Audit.test_prefix_only) ... ok
+test_qrom_under_superposition (test_oracle.Audit.test_qrom_under_superposition) ... ok
+test_quantized_bound (test_oracle.Audit.test_quantized_bound) ... ok
+test_signed_real_tree (test_oracle.Audit.test_signed_real_tree) ... ok
+test_zero_query_and_constant (test_oracle.Audit.test_zero_query_and_constant) ... ok
+
+----------------------------------------------------------------------
+Ran 15 tests in 0.010s
+
+OK

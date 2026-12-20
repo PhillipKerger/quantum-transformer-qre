@@ -1,0 +1,4 @@
+# Verified environment: Python 3.14.6, NumPy 2.5.1, Matplotlib 3.11.1.
+# The implementation uses only established array/plot APIs.
+numpy>=1.24
+matplotlib>=3.7

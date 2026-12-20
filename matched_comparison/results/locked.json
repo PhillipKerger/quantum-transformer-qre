@@ -1,0 +1,102 @@
+{
+  "protocol": "f00a3bf893d3b7d0a4921cb75abfe1baed8df0c6c9f9ef71f41392545281eb09",
+  "summary": "97002e44cd4bf0339f237e881108084d34244fa8ebdbda52d7ea2ee0e798fa87",
+  "choices": [
+    {
+      "model": "distil",
+      "tv_cap": 0.01,
+      "route": "classical",
+      "candidate": "t1.0",
+      "metric": "attention_macs",
+      "validation_cost": 2359296.0
+    },
+    {
+      "model": "distil",
+      "tv_cap": 0.01,
+      "route": "centered",
+      "candidate": "t1.0",
+      "metric": "log10_total",
+      "validation_cost": 37.39198474706771
+    },
+    {
+      "model": "distil",
+      "tv_cap": 0.05,
+      "route": "classical",
+      "candidate": "top192",
+      "metric": "attention_macs",
+      "validation_cost": 2064384.0
+    },
+    {
+      "model": "distil",
+      "tv_cap": 0.05,
+      "route": "centered",
+      "candidate": "t0.925",
+      "metric": "log10_total",
+      "validation_cost": 34.35587355742878
+    },
+    {
+      "model": "distil",
+      "tv_cap": 0.1,
+      "route": "classical",
+      "candidate": "top128",
+      "metric": "attention_macs",
+      "validation_cost": 1769472.0
+    },
+    {
+      "model": "distil",
+      "tv_cap": 0.1,
+      "route": "centered",
+      "candidate": "t0.8",
+      "metric": "log10_total",
+      "validation_cost": 29.539677264749386
+    },
+    {
+      "model": "gpt2",
+      "tv_cap": 0.01,
+      "route": "classical",
+      "candidate": "t1.0",
+      "metric": "attention_macs",
+      "validation_cost": 4718592.0
+    },
+    {
+      "model": "gpt2",
+      "tv_cap": 0.01,
+      "route": "centered",
+      "candidate": "t1.0",
+      "metric": "log10_total",
+      "validation_cost": 43.52928933183911
+    },
+    {
+      "model": "gpt2",
+      "tv_cap": 0.05,
+      "route": "classical",
+      "candidate": "top128",
+      "metric": "attention_macs",
+      "validation_cost": 3538944.0
+    },
+    {
+      "model": "gpt2",
+      "tv_cap": 0.05,
+      "route": "centered",
+      "candidate": "t0.9",
+      "metric": "log10_total",
+      "validation_cost": 39.40965914242579
+    },
+    {
+      "model": "gpt2",
+      "tv_cap": 0.1,
+      "route": "classical",
+      "candidate": "top64",
+      "metric": "attention_macs",
+      "validation_cost": 2949120.0
+    },
+    {
+      "model": "gpt2",
+      "tv_cap": 0.1,
+      "route": "centered",
+      "candidate": "t0.85",
+      "metric": "log10_total",
+      "validation_cost": 37.5896805272948
+    }
+  ]
+}

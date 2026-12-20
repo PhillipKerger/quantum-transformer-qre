@@ -1,0 +1,22 @@
+test_cancellation_refutes_unconditional_state_closeness (test_mean_pooling.MeanPoolingTests.test_cancellation_refutes_unconditional_state_closeness) ... ok
+test_causal_mean_is_prefix_not_global (test_mean_pooling.MeanPoolingTests.test_causal_mean_is_prefix_not_global) ... ok
+test_centered_norm_bounds_random_and_adversarial (test_mean_pooling.MeanPoolingTests.test_centered_norm_bounds_random_and_adversarial) ... ok
+test_factorized_and_prefix_implementations_match_direct_values (test_mean_pooling.MeanPoolingTests.test_factorized_and_prefix_implementations_match_direct_values) ... ok
+test_factorized_unit_rows_obey_inverse_N_rate (test_mean_pooling.MeanPoolingTests.test_factorized_unit_rows_obey_inverse_N_rate) ... ok
+test_full_block_certificate (test_mean_pooling.MeanPoolingTests.test_full_block_certificate) ... ok
+test_gelu_derivative_conservative_constant (test_mean_pooling.MeanPoolingTests.test_gelu_derivative_conservative_constant) ... ok
+test_general_norm_rate_has_matching_balanced_family (test_mean_pooling.MeanPoolingTests.test_general_norm_rate_has_matching_balanced_family) ... ok
+test_invalid_inputs_are_rejected (test_mean_pooling.MeanPoolingTests.test_invalid_inputs_are_rejected) ... ok
+test_inverse_N_order_is_attainable (test_mean_pooling.MeanPoolingTests.test_inverse_N_order_is_attainable) ... ok
+test_layernorm_certificate_with_conditioned_residual (test_mean_pooling.MeanPoolingTests.test_layernorm_certificate_with_conditioned_residual) ... ok
+test_one_allowed_key_is_exact (test_mean_pooling.MeanPoolingTests.test_one_allowed_key_is_exact) ... ok
+test_range_bound_is_approached_by_endpoint_mixture (test_mean_pooling.MeanPoolingTests.test_range_bound_is_approached_by_endpoint_mixture) ... ok
+test_range_bound_random_and_extreme (test_mean_pooling.MeanPoolingTests.test_range_bound_random_and_extreme) ... ok
+test_shift_invariance (test_mean_pooling.MeanPoolingTests.test_shift_invariance) ... ok
+test_temperature_scaling_is_not_a_universal_lower_bound (test_mean_pooling.MeanPoolingTests.test_temperature_scaling_is_not_a_universal_lower_bound) ... ok
+test_value_output_bounds_and_translation_invariance (test_mean_pooling.MeanPoolingTests.test_value_output_bounds_and_translation_invariance) ... ok
+
+----------------------------------------------------------------------
+Ran 17 tests in 0.040s
+
+OK

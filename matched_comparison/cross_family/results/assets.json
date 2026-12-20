@@ -1,0 +1,128 @@
+[
+  {
+    "source": "model.safetensors-2",
+    "path": "pythia/model.safetensors",
+    "bytes": 374998696,
+    "sha256": "29d2e457a664e41c12c735f20a36dc0956a665f614a54ce5db21a32e75965270",
+    "verified_upstream": true
+  },
+  {
+    "source": "config.json",
+    "path": "pythia/config.json",
+    "bytes": 569,
+    "sha256": "76eb275107220e450d31258f792a2efcbee109d8b62ae0088260057dec06362f",
+    "verified_upstream": false
+  },
+  {
+    "source": "special_tokens_map.json",
+    "path": "pythia/special_tokens_map.json",
+    "bytes": 99,
+    "sha256": "6f50ab5a5a509a1c309d6171f339b196a900dc9c99ad0408ff23bb615fdae7ad",
+    "verified_upstream": false
+  },
+  {
+    "source": "tokenizer_config.json",
+    "path": "pythia/tokenizer_config.json",
+    "bytes": 396,
+    "sha256": "70e38394e494931c6f773ba41e19460dd4436526b852207367f04341b4066d3f",
+    "verified_upstream": false
+  },
+  {
+    "source": "tokenizer.json",
+    "path": "pythia/tokenizer.json",
+    "bytes": 2113710,
+    "sha256": "c24618a1b3e6a38167beff1c72cffd126c3a66254347304b50547d12c5f25624",
+    "verified_upstream": false
+  },
+  {
+    "source": "model.safetensors",
+    "path": "smol/model.safetensors",
+    "bytes": 269060552,
+    "sha256": "80521b40281d6ce74e35c9282c22539e75aa0ac8578892b2a59955ef78d55da1",
+    "verified_upstream": true
+  },
+  {
+    "source": "config-2.json",
+    "path": "smol/config.json",
+    "bytes": 704,
+    "sha256": "1d556eab73b69c7f11f64c557a2f9c6f440bd4c6b89bb2584a6b498c92603843",
+    "verified_upstream": false
+  },
+  {
+    "source": "special_tokens_map-2.json",
+    "path": "smol/special_tokens_map.json",
+    "bytes": 831,
+    "sha256": "e786b595b9a23148bf1630df78d9037a048ea671e48bfd3549a1e3c233742bb3",
+    "verified_upstream": false
+  },
+  {
+    "source": "tokenizer_config-2.json",
+    "path": "smol/tokenizer_config.json",
+    "bytes": 3658,
+    "sha256": "4bb9af56a342753d39374f4016a16574cab299fe088e896f425ce3c433f61424",
+    "verified_upstream": false
+  },
+  {
+    "source": "tokenizer-2.json",
+    "path": "smol/tokenizer.json",
+    "bytes": 2104556,
+    "sha256": "9ca9acddb6525a194ec8ac7a87f24fbba7232a9a15ffa1af0c1224fcd888e47c",
+    "verified_upstream": false
+  },
+  {
+    "source": "pytorch_model.bin",
+    "path": "opt/pytorch_model.bin",
+    "bytes": 250540281,
+    "sha256": "2d74da6615135c58cf3cf9ad4cb11e7c613ff9e55fe658a47ab83b6c8d1174a9",
+    "verified_upstream": true
+  },
+  {
+    "source": "config-3.json",
+    "path": "opt/config.json",
+    "bytes": 651,
+    "sha256": "54162c9cd0377110df1859dfabebb106fc0988c8aadb88207ce1ee0d34985df6",
+    "verified_upstream": false
+  },
+  {
+    "source": "special_tokens_map-3.json",
+    "path": "opt/special_tokens_map.json",
+    "bytes": 441,
+    "sha256": "0f3cd5f307a2735cfee31ddf33be88655e8be165ee2cdc26ced966f04258adf0",
+    "verified_upstream": false
+  },
+  {
+    "source": "tokenizer_config-3.json",
+    "path": "opt/tokenizer_config.json",
+    "bytes": 685,
+    "sha256": "d1e4185b43a0a06421ab7218d5c1a775350bd13024507b34fbed25dcf6c14c6b",
+    "verified_upstream": false
+  },
+  {
+    "source": "vocab.json",
+    "path": "opt/vocab.json",
+    "bytes": 898822,
+    "sha256": "06b4d46c8e752d410213d9548eb27a54db70fda0319b6271fb8d59dead5e1cab",
+    "verified_upstream": false
+  },
+  {
+    "source": "merges.txt",
+    "path": "opt/merges.txt",
+    "bytes": 456318,
+    "sha256": "1ce1664773c50f3e0cc8842619a93edc4624525b728b188a9e0be33b7726adc5",
+    "verified_upstream": false
+  },
+  {
+    "source": "train-00000-of-00001.parquet",
+    "path": "wiki.parquet",
+    "bytes": 6357543,
+    "sha256": "e83889baabc497075506f91975be5fac0d45c5290b6b20582c8cd1e853d0c9f7",
+    "verified_upstream": true
+  },
+  {
+    "source": "test-00000-of-00001.parquet",
+    "path": "news.parquet",
+    "bytes": 30000471,
+    "sha256": "04e322d2634a96dba76bf9a6294fbbe48e0b36abeae43f13d86ba2c3bebffe4e",
+    "verified_upstream": true
+  }
+]

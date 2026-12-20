@@ -1,0 +1,7 @@
+# Python 3.12; use CPU float32 for reference parity.
+torch==2.7.1
+transformers==4.51.3
+huggingface-hub==0.30.2
+numpy==2.2.6
+safetensors==0.5.3
+pyarrow==19.0.1

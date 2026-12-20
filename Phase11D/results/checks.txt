@@ -1,0 +1,19 @@
+PASS  Independent enumeration matches all 72 original plans, including widths
+PASS  Six 11C controlled lists agree with the 10D template
+PASS  Fixed schedule minimum odd length
+PASS  The seven table lengths sum to 64n
+PASS  Template bounds, arithmetic and bit monotonicity for b = 26..64
+PASS  Fifteen synthetic direct simulations
+PASS  Balanced pairs, biased and unbiased Bernoulli readout
+PASS  Nine native calibration/test cells, 214272 test attention rows
+PASS  Unperturbed patch and matched factorization tolerances
+PASS  All 45 policy ledgers present, dense cap applied
+PASS  All 27 sampled cells, 6912 sampled predictions
+PASS  Reported mean and marginal decisions agree with thresholds
+PASS  All 81 hybrid ledgers end at direct; any retained lookup costs more under the gate metric
+PASS  64 distinct document clusters per cell
+PASS  Raw new sample calibration and news article hashes disjoint
+PASS  Simultaneous bounds for 54 metrics
+PASS  102 Pythia precision misses retained
+PASS  Optimistic hindsight analysis, all costs positive
+PASS  Weight grid tests both sides of the sufficient condition

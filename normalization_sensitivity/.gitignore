@@ -1,0 +1,5 @@
+assets/*
+!assets/.gitkeep
+.cache/
+__pycache__/
+*.py[cod]

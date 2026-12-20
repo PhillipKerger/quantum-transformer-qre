@@ -1,0 +1,87 @@
+{
+  "args": {
+    "model": "gpt2",
+    "documents": 20,
+    "lengths": "256",
+    "grid": "0,1e-7,1e-6,1e-5,1e-4,0.001,0.0015,0.002,0.00225,0.0025,0.00275,0.003,0.005,0.01,0.03,0.05,0.075,0.1,0.15,0.2,0.35,0.5,0.65,0.7,0.725,0.75,0.775,0.8,0.825,0.85,0.875,0.9,0.925,0.95,0.975,1",
+    "batch": 4,
+    "threads": 4,
+    "run_name": "gpt2_refined256"
+  },
+  "checkpoint": {
+    "model_id": "openai-community/gpt2",
+    "revision": "607a30d783dfa663caf39e06633721c8d4cfcd7e",
+    "model_dir": "assets/gpt2",
+    "files": [
+      {
+        "path": "assets/gpt2/config.json",
+        "bytes": 665,
+        "sha256": "0daed7749b4f02b8f76240d5444551d7b08712dab4d0adb8239c56ba823bb7b4"
+      },
+      {
+        "path": "assets/gpt2/generation_config.json",
+        "bytes": 124,
+        "sha256": "ed0b32ac72c0f5f44a719abb2d7786ea5146c871f83717b7f2018065954de02b"
+      },
+      {
+        "path": "assets/gpt2/model.safetensors",
+        "bytes": 548105171,
+        "sha256": "248dfc3911869ec493c76e65bf2fcf7f615828b0254c12b473182f0f81d3a707"
+      },
+      {
+        "path": "assets/gpt2/tokenizer.json",
+        "bytes": 1355256,
+        "sha256": "8414cab924d8b9b33013f0d221c5862f365ee9be39c5c2bfae8a5a9e970478a6"
+      },
+      {
+        "path": "assets/gpt2/tokenizer_config.json",
+        "bytes": 26,
+        "sha256": "5e04eb606e3a1583530a42e36c2a6b6615c86f34fe77e44d9ddeb43ff940931f"
+      },
+      {
+        "path": "assets/gpt2/vocab.json",
+        "bytes": 1042301,
+        "sha256": "196139668be63f3b5d6574427317ae82f612a97c5d1cdaf36ed2256dbf636783"
+      },
+      {
+        "path": "assets/gpt2/merges.txt",
+        "bytes": 456318,
+        "sha256": "1ce1664773c50f3e0cc8842619a93edc4624525b728b188a9e0be33b7726adc5"
+      }
+    ]
+  },
+  "dataset_sha256": "5f1bea067869d04849c0f975a2b29c4ff47d867f484f5010ea5e861eab246d91",
+  "dataset_revision": "b08601e04326c79dfdd32d625aee71d232d685c3",
+  "anchor_source": "pretrained_evaluation/results/pilot20/anchors.json",
+  "anchor_source_sha256": "a130f155d4ea3d8dcd5002a33e4b7470c88197a494014308a5bf393613eba7f1",
+  "anchors_verified_with_this_tokenizer": true,
+  "norm_guard": 1.000000001,
+  "torch": "2.7.1",
+  "transformers": "4.51.3",
+  "device": "cpu",
+  "model_heads": 12,
+  "model_layers": 12,
+  "scope": "frozen pre-LN GPT2 diagnostic, not a faithful quantum circuit",
+  "stock_parity": [
+    {
+      "n": 1,
+      "last_logit_max_abs": 0.0,
+      "passed": true
+    },
+    {
+      "n": 17,
+      "last_logit_max_abs": 0.0,
+      "passed": true
+    },
+    {
+      "n": 64,
+      "last_logit_max_abs": 0.0,
+      "passed": true
+    },
+    {
+      "n": 256,
+      "last_logit_max_abs": 0.0,
+      "passed": true
+    }
+  ]
+}

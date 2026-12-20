@@ -1,0 +1,21 @@
+ model     route candidate    delta  delta_lo  delta_hi      tv   tv_lo   tv_hi  pass_mean  upper_pass  log10_loader_ccx
+pythia    native      t1.0  0.00000   0.00000   0.00000 0.00000 0.00000 0.00000       True        True        4528.19140
+pythia      mean      t0.0  3.44813   2.67552   4.26421 0.77692 0.74430 0.81069      False       False               NaN
+pythia     fixed      t0.9  0.05597   0.01767   0.09437 0.06392 0.05175 0.07731      False       False        4285.68417
+pythia classical     top64 -0.02202  -0.05909   0.01467 0.04027 0.03363 0.04685       True        True               NaN
+pythia  centered    t0.925  0.03902   0.01102   0.06640 0.04752 0.03820 0.05784       True       False        4356.10688
+   opt    native      t1.0  0.00000   0.00000   0.00000 0.00000 0.00000 0.00000       True        True          14.79410
+   opt      mean      t0.0  5.74070   4.88010   6.64809 0.90359 0.88468 0.92246      False       False               NaN
+   opt     fixed      t0.9  0.04418  -0.01392   0.10344 0.05058 0.03889 0.06538      False       False          14.18878
+   opt classical    top128  0.01471  -0.02441   0.06069 0.04057 0.02996 0.05398       True       False               NaN
+   opt  centered    t0.925  0.03041  -0.01107   0.07262 0.03656 0.02831 0.04666       True        True          14.33774
+  smol    native      t1.0  0.00000   0.00000   0.00000 0.00000 0.00000 0.00000       True        True          17.55134
+  smol      mean      t0.0  5.45269   4.28009   6.72315 0.87259 0.84657 0.89846      False       False               NaN
+  smol     fixed      t0.9  0.05722  -0.00313   0.12426 0.06006 0.04950 0.07048      False       False          16.42137
+  smol classical    top128 -0.00508  -0.02827   0.01718 0.01847 0.01512 0.02197       True        True               NaN
+  smol  centered    t0.925  0.03765  -0.00598   0.08564 0.04312 0.03554 0.05058       True       False          16.70477
+                   B  score_maxabs  score_ratio       qnorm  key_radius      lower        logZ   degree  bits  log10_largest  log10_total  log10_total_exact_Z    max_row_tv
+model                                                                                                                                                                       
+opt        37.991425     12.406223     3.090315    2.051086   18.543596  10.638874   12.758877     34.0  26.0      13.872183    14.337744            13.778358  7.802573e-07
+pythia  20111.038051    185.259146   119.153645  232.201966   89.723236  75.796797  182.636250  15141.0  32.0    4356.106877  4356.106877          4331.438436  4.058120e-03
+smol       47.139042     24.498543     1.988359    2.179879   21.378571   7.426621   24.302040     42.0  26.0      16.505535    16.704767            14.986736  1.165955e-06

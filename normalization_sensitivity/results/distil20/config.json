@@ -1,0 +1,97 @@
+{
+  "args": {
+    "model": "distil",
+    "documents": 20,
+    "lengths": "64,256,512",
+    "grid": "0,0.0000001,0.000001,0.00001,0.0001,0.001,0.003,0.01,0.03,0.1,0.2,0.35,0.5,0.65,0.8,1",
+    "batch": 4,
+    "threads": 4,
+    "run_name": "distil20"
+  },
+  "checkpoint": {
+    "model_id": "distilbert/distilgpt2",
+    "model_revision": "2290a62682d06624634c1f46a6ad5be0f47f38aa",
+    "dataset_id": "Salesforce/wikitext",
+    "data_revision": "b08601e04326c79dfdd32d625aee71d232d685c3",
+    "model_dir": "assets/model",
+    "data_file": "assets/data/wikitext-2-raw-v1/test-00000-of-00001.parquet",
+    "python": "3.12.16",
+    "platform": "macOS-27.2.1-arm64-arm-64bit",
+    "files": [
+      {
+        "path": "assets/model/config.json",
+        "bytes": 762,
+        "sha256": "4ec5947c1d59fee6212cdf3b0ec1a53eac02092554c5ff0a733488cbd2c64f3a"
+      },
+      {
+        "path": "assets/model/generation_config.json",
+        "bytes": 124,
+        "sha256": "b90eadacf585a743a30ea51e8b5c88b8d282a2a34dc0c7e556d0987cdbd68805"
+      },
+      {
+        "path": "assets/model/model.safetensors",
+        "bytes": 352824413,
+        "sha256": "e1ff18884359fe8beb795a5f414feb85a6ce3d929ad019c0d958c039d2b94a1b"
+      },
+      {
+        "path": "assets/model/tokenizer.json",
+        "bytes": 1355256,
+        "sha256": "8414cab924d8b9b33013f0d221c5862f365ee9be39c5c2bfae8a5a9e970478a6"
+      },
+      {
+        "path": "assets/model/tokenizer_config.json",
+        "bytes": 26,
+        "sha256": "5e04eb606e3a1583530a42e36c2a6b6615c86f34fe77e44d9ddeb43ff940931f"
+      },
+      {
+        "path": "assets/model/vocab.json",
+        "bytes": 1042301,
+        "sha256": "196139668be63f3b5d6574427317ae82f612a97c5d1cdaf36ed2256dbf636783"
+      },
+      {
+        "path": "assets/model/merges.txt",
+        "bytes": 456318,
+        "sha256": "1ce1664773c50f3e0cc8842619a93edc4624525b728b188a9e0be33b7726adc5"
+      },
+      {
+        "path": "assets/data/wikitext-2-raw-v1/test-00000-of-00001.parquet",
+        "bytes": 732610,
+        "sha256": "5f1bea067869d04849c0f975a2b29c4ff47d867f484f5010ea5e861eab246d91"
+      }
+    ]
+  },
+  "dataset_sha256": "5f1bea067869d04849c0f975a2b29c4ff47d867f484f5010ea5e861eab246d91",
+  "dataset_revision": "b08601e04326c79dfdd32d625aee71d232d685c3",
+  "anchor_source": "pretrained_evaluation/results/pilot20/anchors.json",
+  "anchor_source_sha256": "a130f155d4ea3d8dcd5002a33e4b7470c88197a494014308a5bf393613eba7f1",
+  "anchors_verified_with_this_tokenizer": true,
+  "norm_guard": 1.000000001,
+  "torch": "2.7.1",
+  "transformers": "4.51.3",
+  "device": "cpu",
+  "model_heads": 12,
+  "model_layers": 6,
+  "scope": "frozen pre-LN GPT2 diagnostic, not a faithful quantum circuit",
+  "stock_parity": [
+    {
+      "n": 1,
+      "last_logit_max_abs": 0.0,
+      "passed": true
+    },
+    {
+      "n": 17,
+      "last_logit_max_abs": 0.0,
+      "passed": true
+    },
+    {
+      "n": 64,
+      "last_logit_max_abs": 0.0,
+      "passed": true
+    },
+    {
+      "n": 512,
+      "last_logit_max_abs": 0.0,
+      "passed": true
+    }
+  ]
+}

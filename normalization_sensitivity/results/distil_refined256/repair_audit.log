@@ -1,0 +1,22 @@
+[
+  {
+    "n": 256,
+    "condition": "SS",
+    "t": null,
+    "head_observations": 1440,
+    "fraction_centered_row_norm_gt_1": 0.0,
+    "max_centered_norm": 0.007640138268470764,
+    "mean_centered_norm": 0.0015823337963512232,
+    "mean_attention_tv": 4.141358682924571e-05
+  },
+  {
+    "n": 256,
+    "condition": "tau",
+    "t": 0.75,
+    "head_observations": 1440,
+    "fraction_centered_row_norm_gt_1": 1.0,
+    "max_centered_norm": 411.5632629394531,
+    "mean_centered_norm": 45.28665205968751,
+    "mean_attention_tv": 0.6812006928440597
+  }
+]

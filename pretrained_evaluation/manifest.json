@@ -1,0 +1,157 @@
+{
+  "scope": "Phase 8 frozen pretrained checkpoint diagnostic",
+  "paired_targets": 100,
+  "unique_document_targets": 20,
+  "files": [
+    {
+      "path": ".gitignore",
+      "bytes": 64,
+      "sha256": "b39edc8ace865b772f42415381947ae7cfb23d5ff8b0a62b9c968a8b1050ca50"
+    },
+    {
+      "path": "README.md",
+      "bytes": 2399,
+      "sha256": "444a5ab78daf222a3a91a300e4c24b4d050298a80f1398abf220765320fc6360"
+    },
+    {
+      "path": "docs/09_pretrained_evaluation.md",
+      "bytes": 9337,
+      "sha256": "9e716f8335c284d0c872b69afd85c4b33a6183b335150092972439fec1ccdddb"
+    },
+    {
+      "path": "requirements.txt",
+      "bytes": 159,
+      "sha256": "00fe95069be21e11d94f5709fccdd6ac0a76f98812361d1f0fd214f090c8c871"
+    },
+    {
+      "path": "results/environment.lock.txt",
+      "bytes": 427,
+      "sha256": "0f77f31650fb5c1cde2947ccdd0a07546bc70ad3dd463fc9bb41ef8135ea9508"
+    },
+    {
+      "path": "results/pilot20/anchors.json",
+      "bytes": 240187,
+      "sha256": "a130f155d4ea3d8dcd5002a33e4b7470c88197a494014308a5bf393613eba7f1"
+    },
+    {
+      "path": "results/pilot20/baseline_parity.json",
+      "bytes": 795,
+      "sha256": "555f6909a1119c8e8a2881f3cacecc8714454ade533a645ecd07c2c47ba68c34"
+    },
+    {
+      "path": "results/pilot20/config.json",
+      "bytes": 2475,
+      "sha256": "ad92aa3f83ace582fed1a3fb9e4d3793385d60487905dbb8cbe14c2ac8c071ef"
+    },
+    {
+      "path": "results/pilot20/head_diagnostics.csv",
+      "bytes": 1634776,
+      "sha256": "72081a5c0d400d7551575b05f1fbe7278adb729776257c3029f09acd4441b8b2"
+    },
+    {
+      "path": "results/pilot20/layer_diagnostics.csv",
+      "bytes": 299075,
+      "sha256": "fcd41282a0311d1af65f20a49ffe99d3d9b7ead13f157ca13656046d2b533123"
+    },
+    {
+      "path": "results/pilot20/numerical_audit.json",
+      "bytes": 3818,
+      "sha256": "db622f852d1f7089736b1611e79c36f7f70cc3a4a82835e76f44e2a1484ea683"
+    },
+    {
+      "path": "results/pilot20/paired_targets.csv",
+      "bytes": 63869,
+      "sha256": "cea2a7c66fed1a48bcdf797e1c4477f49f60e1aef2f6224dd5f9367ec343bc60"
+    },
+    {
+      "path": "results/pilot20/summary.json",
+      "bytes": 9414,
+      "sha256": "78315a309978878701bb94fcf8ca91873c3c93294143fade3df18324b573fc83"
+    },
+    {
+      "path": "results/pilot20/tables.md",
+      "bytes": 1267,
+      "sha256": "f21c5aae86149555babe34a7f8a6b0680f3ef5d9d6d5c30de97c358a66ac9079"
+    },
+    {
+      "path": "results/smoke/anchors.json",
+      "bytes": 12418,
+      "sha256": "9e11ec08fb8287c1280f9e61c47927fa67e0ad5b23526eafeda8f56c57e3d062"
+    },
+    {
+      "path": "results/smoke/baseline_parity.json",
+      "bytes": 795,
+      "sha256": "555f6909a1119c8e8a2881f3cacecc8714454ade533a645ecd07c2c47ba68c34"
+    },
+    {
+      "path": "results/smoke/config.json",
+      "bytes": 2444,
+      "sha256": "e9f8108ba204b0951afd56684a4903e79e8e78a04b06a7d148925bf3ffc9dcc7"
+    },
+    {
+      "path": "results/smoke/head_diagnostics.csv",
+      "bytes": 195292,
+      "sha256": "7f20bb0dde53fbed849c18b822e9b8972162eb122a82c90390df1f44c9494f5e"
+    },
+    {
+      "path": "results/smoke/layer_diagnostics.csv",
+      "bytes": 35899,
+      "sha256": "7078558865b790d7f2fe9a54513011d581b526ef090726d8e759e1fe4a306f0a"
+    },
+    {
+      "path": "results/smoke/paired_targets.csv",
+      "bytes": 8188,
+      "sha256": "12de213a9c7af5d7e9e805aa729e2837692b968c03572eca3923666b583ddab8"
+    },
+    {
+      "path": "results/smoke/summary.json",
+      "bytes": 5625,
+      "sha256": "f5dc15562ebb3f3cdc50cecfcadd225e2a51669a51057639989b5f8857a21c93"
+    },
+    {
+      "path": "results/smoke/tables.md",
+      "bytes": 1021,
+      "sha256": "e824646ab69d8d3f793fa99a685534e6a7cab6fbc637af481adee6b925d28d95"
+    },
+    {
+      "path": "results/test_run.txt",
+      "bytes": 648,
+      "sha256": "c3d0e3a43413bbdb9606441c8f1f56a6bf6c886fb3f4ad3929dac2e06bfa9651"
+    },
+    {
+      "path": "setup_and_download.sh",
+      "bytes": 784,
+      "sha256": "a30bfda3fc2c53164117a4bfc9f395db072f97000742f0fd7074188a3233a966"
+    },
+    {
+      "path": "src/download_assets.py",
+      "bytes": 3297,
+      "sha256": "c3158737c99ee49a3b5c2f40d6380ae230663ce42a1b27a87c1b1437533eaa8b"
+    },
+    {
+      "path": "src/experiment_data.py",
+      "bytes": 1425,
+      "sha256": "129ca1e369182a6bd208d6ecdd62ec2fbbffc8e04fe8e0d12ae7e2a320524ed9"
+    },
+    {
+      "path": "src/gpt2_adapter.py",
+      "bytes": 6773,
+      "sha256": "44575c235f3ee31e08728ee2fa597a98706e5d59f4127a9cb02a6fa86dc93ee0"
+    },
+    {
+      "path": "src/numerical_audit.py",
+      "bytes": 2117,
+      "sha256": "7b1d137327caf528de3a03c759d79fa8c9af32ef9987b78217a627adf8ea7ccc"
+    },
+    {
+      "path": "src/run_pilot.py",
+      "bytes": 9545,
+      "sha256": "5c61f774625e71a5947cd812961670b7f97e739a329dd115b50f8392dfd47751"
+    },
+    {
+      "path": "src/test_adapter.py",
+      "bytes": 2554,
+      "sha256": "ae6bafb691aca8e6692e764aaf39e357558452a4cd26198651f1d0a758cb6a5d"
+    }
+  ]
+}

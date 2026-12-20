@@ -1,0 +1,9 @@
+model,split,t,doc,layer,head,cap,width,x,ccx,cx,ry
+distil,pilot,0.75,40,0,0,512,441,28,8552,422604,490
+distil,pilot,0.75,40,0,0,unlimited,856,28,8360,423244,490
+distil,heldout,0.75,5,0,0,512,441,28,8552,421950,490
+distil,heldout,0.75,5,0,0,unlimited,856,28,8360,422590,490
+gpt2,pilot,0.85,40,0,0,512,441,28,8552,422562,490
+gpt2,pilot,0.85,40,0,0,unlimited,856,28,8360,423202,490
+gpt2,heldout,0.85,5,0,0,512,441,28,8552,421504,490
+gpt2,heldout,0.85,5,0,0,unlimited,856,28,8360,422144,490

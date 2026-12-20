@@ -1,0 +1,19 @@
+test_access_tracks (test_scale.ScaleTests.test_access_tracks) ... ok
+test_actual_rows (test_scale.ScaleTests.test_actual_rows) ... ok
+test_analytic_tails (test_scale.ScaleTests.test_analytic_tails) ... ok
+test_baseline_constant (test_scale.ScaleTests.test_baseline_constant) ... ok
+test_distribution_invariance (test_scale.ScaleTests.test_distribution_invariance) ... ok
+test_exact_attenuation (test_scale.ScaleTests.test_exact_attenuation) ... ok
+test_fixed_width (test_scale.ScaleTests.test_fixed_width) ... ok
+test_invalid_bounds (test_scale.ScaleTests.test_invalid_bounds) ... ok
+test_precision_cost (test_scale.ScaleTests.test_precision_cost) ... ok
+test_prior_validation (test_scale.ScaleTests.test_prior_validation) ... ok
+test_qsvt_reference (test_scale.ScaleTests.test_qsvt_reference) ... ok
+test_restricted_lcu (test_scale.ScaleTests.test_restricted_lcu) ... ok
+test_smoothed_extension (test_scale.ScaleTests.test_smoothed_extension) ... ok
+test_stress_finiteness (test_scale.ScaleTests.test_stress_finiteness) ... ok
+
+----------------------------------------------------------------------
+Ran 14 tests in 0.111s
+
+OK

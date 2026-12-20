@@ -1,0 +1,20 @@
+schedules 108 priced cases 64 streamed queries 276480
+ model center schedule  scale_p50  degree_p50  log10_calls_p50  log10_calls_p95
+distil    raw measured  16.061369        19.0         6.274066        11.386855
+distil    raw     mean  16.061369        20.0         6.765552        13.635742
+distil    raw groups16  16.061369        19.0         6.463910        11.802174
+distil  fresh measured  13.917343        16.0         5.002529         8.236756
+distil  fresh     mean  13.917343        17.0         5.532159        10.483263
+distil  fresh groups16  13.917343        16.0         5.237767         8.665481
+distil frozen measured  13.934034        16.0         4.983970         8.239916
+distil frozen     mean  13.934034        17.0         5.490800        10.472263
+distil frozen groups16  13.934034        16.0         5.215516         8.595588
+  gpt2    raw measured  19.714912        22.0         7.167429        17.293249
+  gpt2    raw     mean  19.714912        23.0         7.806939        21.448788
+  gpt2    raw groups16  19.714912        22.0         7.520118        17.683317
+  gpt2  fresh measured  16.968662        18.0         5.586250        11.628449
+  gpt2  fresh     mean  16.968662        19.0         6.240499        16.051781
+  gpt2  fresh groups16  16.968662        19.0         5.970477        12.089403
+  gpt2 frozen measured  17.166242        18.0         5.593904        11.262397
+  gpt2 frozen     mean  17.166242        19.0         6.224574        15.550693
+  gpt2 frozen groups16  17.166242        19.0         5.983868        11.706160

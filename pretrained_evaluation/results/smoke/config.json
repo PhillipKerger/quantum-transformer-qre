@@ -1,0 +1,77 @@
+{
+  "scope": "pretrained GPT2 pre-LN frozen weights diagnostic; not Guo circuit and not full corpus PPL",
+  "args": {
+    "documents": 4,
+    "lengths": "64,128,256",
+    "seed": 20261219,
+    "threads": 4,
+    "scale": "headwise",
+    "run_name": "smoke"
+  },
+  "lengths": [
+    64,
+    128,
+    256
+  ],
+  "parsed_documents": 62,
+  "eligible_documents": 61,
+  "model": {
+    "model_id": "distilbert/distilgpt2",
+    "model_revision": "2290a62682d06624634c1f46a6ad5be0f47f38aa",
+    "dataset_id": "Salesforce/wikitext",
+    "data_revision": "b08601e04326c79dfdd32d625aee71d232d685c3",
+    "model_dir": "assets/model",
+    "data_file": "assets/data/wikitext-2-raw-v1/test-00000-of-00001.parquet",
+    "python": "3.12.16",
+    "platform": "macOS-27.2.1-arm64-arm-64bit",
+    "files": [
+      {
+        "path": "assets/model/config.json",
+        "bytes": 762,
+        "sha256": "4ec5947c1d59fee6212cdf3b0ec1a53eac02092554c5ff0a733488cbd2c64f3a"
+      },
+      {
+        "path": "assets/model/generation_config.json",
+        "bytes": 124,
+        "sha256": "b90eadacf585a743a30ea51e8b5c88b8d282a2a34dc0c7e556d0987cdbd68805"
+      },
+      {
+        "path": "assets/model/model.safetensors",
+        "bytes": 352824413,
+        "sha256": "e1ff18884359fe8beb795a5f414feb85a6ce3d929ad019c0d958c039d2b94a1b"
+      },
+      {
+        "path": "assets/model/tokenizer.json",
+        "bytes": 1355256,
+        "sha256": "8414cab924d8b9b33013f0d221c5862f365ee9be39c5c2bfae8a5a9e970478a6"
+      },
+      {
+        "path": "assets/model/tokenizer_config.json",
+        "bytes": 26,
+        "sha256": "5e04eb606e3a1583530a42e36c2a6b6615c86f34fe77e44d9ddeb43ff940931f"
+      },
+      {
+        "path": "assets/model/vocab.json",
+        "bytes": 1042301,
+        "sha256": "196139668be63f3b5d6574427317ae82f612a97c5d1cdaf36ed2256dbf636783"
+      },
+      {
+        "path": "assets/model/merges.txt",
+        "bytes": 456318,
+        "sha256": "1ce1664773c50f3e0cc8842619a93edc4624525b728b188a9e0be33b7726adc5"
+      },
+      {
+        "path": "assets/data/wikitext-2-raw-v1/test-00000-of-00001.parquet",
+        "bytes": 732610,
+        "sha256": "5f1bea067869d04849c0f975a2b29c4ff47d867f484f5010ea5e861eab246d91"
+      }
+    ]
+  },
+  "torch": "2.7.1",
+  "transformers": "4.51.3",
+  "numpy": "2.2.6",
+  "device": "cpu",
+  "dtype": "float32",
+  "python": "3.12.16 (main, Nov 11 2026, 00:09:12) [Clang 23.1.3 ]",
+  "platform": "macOS-27.2.1-arm64-arm-64bit"
+}

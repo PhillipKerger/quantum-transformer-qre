@@ -1,0 +1,21 @@
+ model           access route    Z_source   domain  degree_p50  log10_C_p50  log10_calls_fixed_p50  log10_calls_fixed_p95
+distil         matrix_S   LCU    observed     full     36212.5  5784.226539            5788.818867           11526.533489
+distil         matrix_S   LCU lower_bound     full     37035.0  5784.226539            6150.306784           12246.072430
+distil         matrix_S   LCU    observed QK_bound        29.0    87.793141              89.315459             183.383716
+distil         matrix_S   LCU lower_bound QK_bound        35.0   101.398902             106.317437             233.252826
+distil         matrix_S  QSVT    observed     full     20103.5  5785.731689            5790.111866           11527.824633
+distil         matrix_S  QSVT lower_bound     full     20789.5  5785.731689            6151.614356           12247.378125
+distil overlap_centered  QSVT    observed     full        16.0     4.527263               5.002529               8.236752
+distil overlap_centered  QSVT lower_bound     full        17.0     4.527263               5.532159              10.483259
+distil       range_diag  QSVT    observed     full         9.0     2.587092               3.201397               3.531114
+distil       range_diag  QSVT lower_bound     full         9.0     2.587092               3.457882               3.636989
+  gpt2         matrix_S   LCU    observed     full     58748.0  9384.497320            9389.527621           24516.596145
+  gpt2         matrix_S   LCU lower_bound     full     60082.0  9384.497320            9975.594489           26048.403467
+  gpt2         matrix_S   LCU    observed QK_bound        35.0   110.846024             112.684492             310.212869
+  gpt2         matrix_S   LCU lower_bound QK_bound        41.0   129.360435             135.088558             399.412818
+  gpt2         matrix_S  QSVT    observed     full     32613.0  9386.002470            9391.030731           24517.914069
+  gpt2         matrix_S  QSVT lower_bound     full     33725.0  9386.002470            9977.112161           26049.735958
+  gpt2 overlap_centered  QSVT    observed     full        18.0     5.189848               5.586250              11.628441
+  gpt2 overlap_centered  QSVT lower_bound     full        19.0     5.189848               6.240499              16.051773
+  gpt2       range_diag  QSVT    observed     full        10.0     2.821740               3.315970               3.589447
+  gpt2       range_diag  QSVT lower_bound     full        10.0     2.821740               3.502291               3.716170

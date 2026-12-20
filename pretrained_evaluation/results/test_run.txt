@@ -1,0 +1,12 @@
+test_a_matches_stock (test_adapter.TestAdapter.test_a_matches_stock) ... ok
+test_affine_scale_valid (test_adapter.TestAdapter.test_affine_scale_valid) ... ok
+test_articles_and_pairing (test_adapter.TestAdapter.test_articles_and_pairing) ... ok
+test_b_no_earlier_logits (test_adapter.TestAdapter.test_b_no_earlier_logits) ... ok
+test_b_tv_bound (test_adapter.TestAdapter.test_b_tv_bound) ... ok
+test_c_prefix_mean (test_adapter.TestAdapter.test_c_prefix_mean) ... ok
+test_singleton_identical (test_adapter.TestAdapter.test_singleton_identical) ... ok
+
+----------------------------------------------------------------------
+Ran 7 tests in 0.005s
+
+OK

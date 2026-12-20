@@ -1,0 +1,22 @@
+test_cost (test_matched.Audit.test_cost) ... ok
+test_cross_sources (test_matched.Audit.test_cross_sources) ... ok
+test_direct (test_matched.Audit.test_direct) ... ok
+test_disjoint (test_matched.Audit.test_disjoint) ... ok
+test_lock (test_matched.Audit.test_lock) ... ok
+test_macs (test_matched.Audit.test_macs) ... ok
+test_native_cache (test_matched.Audit.test_native_cache) ... ok
+test_numerics (test_matched.Audit.test_numerics) ... ok
+test_precision_control (test_matched.Audit.test_precision_control) ... ok
+test_prior (test_matched.Audit.test_prior) ... ok
+test_reference (test_matched.Audit.test_reference) ... ok
+test_replay (test_matched.Audit.test_replay) ... ok
+test_routing (test_matched.Audit.test_routing) ... ok
+test_scale_audit (test_matched.Audit.test_scale_audit) ... ok
+test_shots_and_threshold (test_matched.Audit.test_shots_and_threshold) ... ok
+test_test_only_locked (test_matched.Audit.test_test_only_locked) ... ok
+test_transfer (test_matched.Audit.test_transfer) ... ok
+
+----------------------------------------------------------------------
+Ran 17 tests in 0.056s
+
+OK

@@ -1,0 +1,11 @@
+ model policy     delta       tv    tv_lo    tv_hi  passes_means  passes_marginal_limits
+pythia  top64  0.020399 0.044915 0.037371 0.053450          True                   False
+pythia t0.925 -0.002991 0.052296 0.042347 0.065038         False                   False
+   opt top128  0.034368 0.035585 0.031027 0.040423          True                    True
+   opt t0.925 -0.018641 0.039475 0.034545 0.044728          True                    True
+  smol top128 -0.019429 0.020847 0.017698 0.024541          True                    True
+  smol t0.925 -0.001564 0.040713 0.036056 0.045587          True                    True
+ model  paired_B_factor  paired_B_factor_lo  paired_B_factor_hi  paired_total_log_gain  paired_total_log_gain_lo  paired_total_log_gain_hi  improved_docs  degraded_docs
+pythia         48.60846            40.61893            51.93943             4027.28932                3792.38242                4190.80227             64              0
+   opt          1.99068             1.96787             2.02155                1.29104                   1.15501                   1.41287             64              0
+  smol          0.65110             0.63548             0.66773                0.30698                   0.17406                   0.48799             46             18

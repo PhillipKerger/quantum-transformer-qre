@@ -1,0 +1,11 @@
+# QC Phase 10D handoff · 19 December 2026
+
+Phase 10D is complete at the level of an explicit score-diagonal unitary, small circuit simulation, full-size gate-list pricing and analytic downstream query budgeting. See centered_key/docs/12_centered_key_audit.md, centered_key/README.md and centered_key/results/oracle_audit.pdf.
+
+The operating contract assumes a known query and materialized classical keys. Keep this distinct from Guo's input and weight block encodings. A flag encodes the norm of each shifted key and a signed tree loads its direction. The adjoint query tree produces a real diagonal via the projected overlap. A center fixed at 224 keys allows independent inserts. Only the scalar magnitude table must be refreshed when the running radius grows. A Jensen bound from 16-key means avoids using an exact partition sum in the primary schedule.
+
+On 20 held-out WikiText articles at N=256, t=0.75 and 0.85, the median paired query reduction versus uncentered keys is 26.5x and 54.2x, respectively. The median 32-insert key angle write count is 2,048 versus 492,544 for full rebuilding. A 441-wire controlled oracle has 8,552 CCX, 490 Ry and more than 421,000 CX in the compiled examples. Median fixed-point loader budgets per square-root softmax row are still about 1.31e9 and 7.33e9 CCX. At native t=1 the corresponding figures rise to 7.45e9 and 2.66e10. These omit the rest of the layer, phase synthesis and gate routing.
+
+For known classical Q and K, the direct matched-state baseline costs one classical dense score pass, angle conversion and a quantum preparation on eight wires using 255 Ry and 254 CX. Prefer that baseline for this isolated output. Retain the diagonal implementation as a separate contract for repeated coherent score access. The frozen-model sample does not certify end-to-end quantum utility or hardware advantage.
+
+Fifteen tests passed. The package includes two executable small QASM examples, 192 numerical loader checks, eight compiled full-size controlled gate lists summarized by counts, 276,480 prefix-step observations and 25,920 final-row observations. Earlier tracked project files remain unchanged. Further work should preserve the matched output contract and account for classical preprocessing, upstream state extraction and any reuse before updating the hardware ledger. Phase 11 has not been started.

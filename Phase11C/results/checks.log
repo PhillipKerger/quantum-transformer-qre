@@ -1,0 +1,18 @@
+test_controlled_signal (__main__.Study.test_controlled_signal) ... ok
+test_disjoint_digest_set (__main__.Study.test_disjoint_digest_set) ... ok
+test_failure_record (__main__.Study.test_failure_record) ... ok
+test_heldout_policy (__main__.Study.test_heldout_policy) ... ok
+test_html (__main__.Study.test_html) ... ok
+test_native_supplement (__main__.Study.test_native_supplement) ... ok
+test_paired_logits (__main__.Study.test_paired_logits) ... ok
+test_price_mix (__main__.Study.test_price_mix) ... ok
+test_quality_summary (__main__.Study.test_quality_summary) ... ok
+test_ranking (__main__.Study.test_ranking) ... ok
+test_rounded_loader (__main__.Study.test_rounded_loader) ... ok
+test_score_invariance (__main__.Study.test_score_invariance) ... ok
+
+----------------------------------------------------------------------
+Ran 12 tests in 0.121s
+
+OK
+All 24 selector combinations passed the script-level checks.

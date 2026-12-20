@@ -1,0 +1,15 @@
+# QC handoff · Phase 11D · 2026-12-19
+
+The 11D.1 study is complete. Start with Phase11D.html, docs/PROOF.md and results/quality.csv. The previous project files were left intact. See README.md for the offline and full reruns. No commit, push, publication or external message.
+
+## Evidence to retain
+
+- Original frozen Pythia-160M, OPT-125M and SmolLM2-135M, native temperature, 32 new calibration articles, 64 new news articles, two shared target positions, three nested contexts. The previous 32 WikiText inputs fit the 11C transforms. The 64 new test articles are now exposed. Exclude their hashes and IDs in future confirmation.
+- Of 64, 435 and 15,625 samples per attention row, 435 is the smallest tested count clearing both prediction criteria in all nine model-length pairs. The maximum simultaneous upper limits at 435 are 0.04280 TV and 0.05625 nat. The minimum TV lower limit at 64 is 0.05851. These are approximate bootstrap bands using 64 article clusters over 54 means. They do not establish the minimum K. Only the final position is noisy. A real end-to-end quantum computation was not simulated.
+- For the exact 10D SelectSwap template with 512 lookup work wires and at least 26 bits, even one ordinary signal has more CCX gates than the entire direct preparation has Ry and CX gates, per row in the stated ideal logical metric. The prescribed 11C schedule has at least 284,580, 443,428 or 736,100 loader CCX per copy. For K = 435, a CCX cost at least 0.000835 times the average counted scalar operation suffices to exclude a strict work advantage for all three contexts under the specified classical-vector ledger. This is a conditional implementation result. No blanket claim about other quantum algorithms or physical run time follows.
+- Capped tail calibration has mixed transfer. In Pythia-256 the p95 log10 cost fell 123.15 below capped median selection but remained 176.10 above the uncapped 11C policy. In OPT-512 it increased by 0.061 versus the capped median. Keep SmolLM2 intervals and Pythia's 102 FP32 gap failures out of 55,296 rows. Never treat the clean-path CCX estimates as measured sampled-path costs.
+- The audit contains 19 consistency checks. A separate Node check exercises all 108 combinations of the price grid. Static tables and the inline chart are independent of JavaScript. The full Chromium page could not be rendered in the analysis environment. The chart was rendered separately and the HTML table dimensions checked.
+
+## Recommended next research step
+
+Test the scope of the result by attempting to break its assumptions. Specify an alternative coherent-output or fused-lookup construction, include preprocessing and readout, then compare with the direct state and explicit vector baselines. For the current independent-sampling design, search K between 64 and 435 on fresh calibration data and verify on new articles. Reprice perturbed paths and include explicit FP64 attention controls for Pythia. Do not spend a new held-out set tuning the fixed schedule. Establish a compiled cost model and measured classical memory/compute budget before making a wall-clock claim.

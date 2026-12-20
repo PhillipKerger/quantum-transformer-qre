@@ -1,0 +1,13 @@
+test_affine_factors (test_sensitivity.NormSweepTests.test_affine_factors) ... ok
+test_all_norm_modes_bound (test_sensitivity.NormSweepTests.test_all_norm_modes_bound) ... ok
+test_batch_matches_separate (test_sensitivity.NormSweepTests.test_batch_matches_separate) ... ok
+test_mean_and_previous_frobenius (test_sensitivity.NormSweepTests.test_mean_and_previous_frobenius) ... ok
+test_native_parity (test_sensitivity.NormSweepTests.test_native_parity) ... ok
+test_no_earlier_logits_for_norm (test_sensitivity.NormSweepTests.test_no_earlier_logits_for_norm) ... ok
+test_singleton (test_sensitivity.NormSweepTests.test_singleton) ... ok
+test_spectral_gram_matches_svd_both_shapes (test_sensitivity.NormSweepTests.test_spectral_gram_matches_svd_both_shapes) ... ok
+
+----------------------------------------------------------------------
+Ran 8 tests in 0.023s
+
+OK

@@ -1,0 +1,4 @@
+[{'controlled': False, 'width': 16, 'gate_counts': Counter({'cx': 142, 'ccx': 34, 'ry': 33, 'x': 12}), 'max_block_error': np.float64(3.885780586188048e-16), 'max_inverse_error': np.float64(3.3306690738754696e-16), 'max_wrong_index_or_dirty_scratch': 0.0, 'rounded_vs_ideal_max': 0.06873095091181114}, {'controlled': True, 'width': 18, 'gate_counts': Counter({'cx': 148, 'ccx': 64, 'ry': 36, 'x': 12}), 'max_block_error': np.float64(2.220446049250313e-16), 'max_inverse_error': np.float64(2.220446049250313e-16), 'max_wrong_index_or_dirty_scratch': 0.0, 'rounded_vs_ideal_max': 0.06873095091181114}]
+192 row checks 4 flagged for high precision
+4 rechecks, maximum error 3.80476658133376e-07
+Matched state circuits 4 full control compilations 8

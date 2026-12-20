@@ -1,0 +1,16 @@
+/Users/runner/work/crossbow/crossbow/arrow/cpp/src/arrow/util/cpu_info.cc:239: IOError: sysctlbyname failed for 'hw.l1dcachesize'. Detail: [errno 1] Operation not permitted
+/Users/runner/work/crossbow/crossbow/arrow/cpp/src/arrow/util/cpu_info.cc:239: IOError: sysctlbyname failed for 'hw.l2cachesize'. Detail: [errno 1] Operation not permitted
+/Users/runner/work/crossbow/crossbow/arrow/cpp/src/arrow/util/cpu_info.cc:239: IOError: sysctlbyname failed for 'hw.l3cachesize'. Detail: [errno 1] Operation not permitted
+/Users/runner/work/crossbow/crossbow/arrow/cpp/src/arrow/util/cpu_info.cc:239: IOError: sysctlbyname failed for 'hw.optional.neon'. Detail: [errno 1] Operation not permitted
+distil articles 62 splits [20, 20, 18]
+distil test t1.0 nll/tv 4.249547 0.0 sec 1.3
+distil test t0.925 nll/tv 4.194475 0.0526 sec 0.7
+distil test t0.8 nll/tv 4.148588 0.144903 sec 0.6
+distil test top128 nll/tv 4.369751 0.09261 sec 0.8
+distil test top192 nll/tv 4.27472 0.025771 sec 0.8
+gpt2 articles 62 splits [20, 20, 18]
+gpt2 test t1.0 nll/tv 4.023287 0.0 sec 2.3
+gpt2 test t0.9 nll/tv 3.998775 0.036416 sec 1.1
+gpt2 test t0.85 nll/tv 3.981713 0.054451 sec 1.2
+gpt2 test top64 nll/tv 3.884502 0.083078 sec 1.5
+gpt2 test top128 nll/tv 3.962869 0.030015 sec 1.5

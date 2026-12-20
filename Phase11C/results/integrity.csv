@@ -1,0 +1,4 @@
+model,inverse_error,native_max_logprob_error,docs
+pythia,7.572996896767e-14,0,64
+opt,4.804477959505e-13,0,64
+smol,3.397282455353e-14,0,64

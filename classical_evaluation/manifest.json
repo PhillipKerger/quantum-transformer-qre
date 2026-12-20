@@ -1,0 +1,94 @@
+{
+  "scope": "Phase 7 additive synthetic evaluation and bounded-logit sampling",
+  "reference_head": "3f242993745c4d7f8be2bd4a5be0e0c76f58043b",
+  "imported_files_verified": 19,
+  "imported_tests_passed": 17,
+  "new_tests_passed": 17,
+  "layerwise_records": 144,
+  "retrieval_records": 1280,
+  "sampling_runs": 640,
+  "python": "3.14.6",
+  "numpy": "2.5.1",
+  "files": [
+    {
+      "path": "README.md",
+      "bytes": 1958,
+      "sha256": "4315959f9dc0a78cc6dcd68bceb8fa5593e46703ca7a562304e0a6aa6118317e"
+    },
+    {
+      "path": "docs/07_classical_evaluation.md",
+      "bytes": 13505,
+      "sha256": "1ddd399b9250dc4b9dc083cf599cd492c910646685a4e9dd80c25e455885fdc4"
+    },
+    {
+      "path": "docs/08_bounded_softmax_sampling.md",
+      "bytes": 8008,
+      "sha256": "2109bfce432226212bc77942869c1efb8cfb425aad537d52994d5e1989434c96"
+    },
+    {
+      "path": "results/evaluation_tables.md",
+      "bytes": 2513,
+      "sha256": "d824dce8b1fabf007e50536f49bdd2257830587d32b7f3ff66c13e342874b9aa"
+    },
+    {
+      "path": "results/layerwise.csv",
+      "bytes": 328328,
+      "sha256": "cf1bb1f33cd124651bfc6d92754136b1f5d5c5818fe8d7c98ee88f94e40255ab"
+    },
+    {
+      "path": "results/layerwise.json",
+      "bytes": 724082,
+      "sha256": "14bdedec4ef2711be5850c6e915eed09f2a0eea81f40a6553b29ccd690068eb0"
+    },
+    {
+      "path": "results/retrieval.csv",
+      "bytes": 448895,
+      "sha256": "45925ef0188abb775f5b2ca4e3a54d172ddc9d1a258d04eb21e28f6310ab89db"
+    },
+    {
+      "path": "results/sampling.csv",
+      "bytes": 1298,
+      "sha256": "e646f71cd9d7b1ab24fd33505aaa69c089716632762b5a9d7c0cbb057efd10a5"
+    },
+    {
+      "path": "results/summary.json",
+      "bytes": 27946,
+      "sha256": "7d2db5accf304bbb8054d83b8e73c62ba0b2770c0bb8bc430814d8379526c706"
+    },
+    {
+      "path": "results/test_run.txt",
+      "bytes": 1823,
+      "sha256": "b4ad1dc584e2318598139971201d442c856fd534db312d7a641c860c4615fe46"
+    },
+    {
+      "path": "src/evaluation.py",
+      "bytes": 9318,
+      "sha256": "d1683619d2a9f077a193580804c1194d5dccb35a35dbaf043338c152903e2ee3"
+    },
+    {
+      "path": "src/rejection_sampling.py",
+      "bytes": 2227,
+      "sha256": "97efdad4855c0b7b4efebc0745300eb27ff0bfc0a91c0f32e5c8d86cce5b35ec"
+    },
+    {
+      "path": "src/run_evaluation.py",
+      "bytes": 7828,
+      "sha256": "9a90611913b882024fc133103ac36369a3390167602f100e10b32e13c6d59844"
+    },
+    {
+      "path": "src/run_sampling.py",
+      "bytes": 1454,
+      "sha256": "81ef5d9618538a7b16796676115148049615337181bf1e5d468bad6c7800dddb"
+    },
+    {
+      "path": "src/test_evaluation.py",
+      "bytes": 3228,
+      "sha256": "510c1bcd41d0be590a1c1e72457cfe55159769b7118d21efd83b0665a48aec14"
+    },
+    {
+      "path": "src/test_rejection_sampling.py",
+      "bytes": 1784,
+      "sha256": "95c1e5b12b0033079ce47cc1cc4cdfe04c69be956f371e7bebb9d3d29c97e32b"
+    }
+  ]
+}

@@ -1,0 +1,6 @@
+.venv/
+.cache/
+assets/*
+!assets/.gitkeep
+__pycache__/
+*.py[cod]

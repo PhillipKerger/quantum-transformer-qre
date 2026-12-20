@@ -1,0 +1,16 @@
+/Users/runner/work/crossbow/crossbow/arrow/cpp/src/arrow/util/cpu_info.cc:239: IOError: sysctlbyname failed for 'hw.l1dcachesize'. Detail: [errno 1] Operation not permitted
+/Users/runner/work/crossbow/crossbow/arrow/cpp/src/arrow/util/cpu_info.cc:239: IOError: sysctlbyname failed for 'hw.l2cachesize'. Detail: [errno 1] Operation not permitted
+/Users/runner/work/crossbow/crossbow/arrow/cpp/src/arrow/util/cpu_info.cc:239: IOError: sysctlbyname failed for 'hw.l3cachesize'. Detail: [errno 1] Operation not permitted
+/Users/runner/work/crossbow/crossbow/arrow/cpp/src/arrow/util/cpu_info.cc:239: IOError: sysctlbyname failed for 'hw.optional.neon'. Detail: [errno 1] Operation not permitted
+distil {'split': 'pilot', 'n': 64, 't': 1.0, 'nll': 4.706114791477573, 'max_scale_error': 0.0, 'max_prefix_radius_error': None}
+distil {'split': 'pilot', 'n': 256, 't': 0.75, 'nll': 4.238089860826609, 'max_scale_error': 2.842170943040401e-14, 'max_prefix_radius_error': 0.0}
+distil {'split': 'pilot', 'n': 256, 't': 1.0, 'nll': 4.163546667041823, 'max_scale_error': 0.0, 'max_prefix_radius_error': 0.0}
+distil {'split': 'pilot', 'n': 512, 't': 1.0, 'nll': 4.135426939757112, 'max_scale_error': 0.0, 'max_prefix_radius_error': None}
+distil {'split': 'heldout', 'n': 256, 't': 0.75, 'nll': 4.191047200782735, 'max_scale_error': None, 'max_prefix_radius_error': None}
+distil {'split': 'heldout', 'n': 256, 't': 1.0, 'nll': 4.174196624395818, 'max_scale_error': None, 'max_prefix_radius_error': None}
+gpt2 {'split': 'pilot', 'n': 64, 't': 1.0, 'nll': 3.97475440394032, 'max_scale_error': 0.0, 'max_prefix_radius_error': None}
+gpt2 {'split': 'pilot', 'n': 256, 't': 0.85, 'nll': 3.5816947356598825, 'max_scale_error': 8.526512829121202e-14, 'max_prefix_radius_error': 0.0}
+gpt2 {'split': 'pilot', 'n': 256, 't': 1.0, 'nll': 3.485501522441564, 'max_scale_error': 0.0, 'max_prefix_radius_error': 0.0}
+gpt2 {'split': 'pilot', 'n': 512, 't': 1.0, 'nll': 3.600394317190312, 'max_scale_error': 0.0, 'max_prefix_radius_error': None}
+gpt2 {'split': 'heldout', 'n': 256, 't': 0.85, 'nll': 3.3488304742700046, 'max_scale_error': None, 'max_prefix_radius_error': None}
+gpt2 {'split': 'heldout', 'n': 256, 't': 1.0, 'nll': 3.2907608032432636, 'max_scale_error': None, 'max_prefix_radius_error': None}

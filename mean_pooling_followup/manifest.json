@@ -1,0 +1,110 @@
+{
+  "title": "Scaled-attention mean surrogate: independent follow-up",
+  "scope": "analytic proofs and synthetic numerical checks; not a pretrained-model evaluation",
+  "reference_repository_head": "3f242993745c4d7f8be2bd4a5be0e0c76f58043b",
+  "reference_repository_modified": false,
+  "python": "3.14.6",
+  "numpy": "2.5.1",
+  "seed": 20261219,
+  "unit_tests": 17,
+  "unit_test_exit_code": 0,
+  "dense_rows": 360,
+  "block_rows": 48,
+  "files": [
+    {
+      "path": "README.md",
+      "bytes": 2587,
+      "sha256": "07f34f57c537eca8c7dbad4374a3b6a636834453529035d55bfc1f8511c1f7ca"
+    },
+    {
+      "path": "docs/06_mean_pooling_followup.md",
+      "bytes": 18225,
+      "sha256": "56444264d4e33700d8489b9fbbc2b5067caebcd5474ac4abf5bfcc0a39880cad"
+    },
+    {
+      "path": "latex/mean_pooling_followup.tex",
+      "bytes": 10853,
+      "sha256": "9f49dc576f6cddfab29c0fa05ddbb3aa3e2c2573e3034b808ef932aeb21bd3bd"
+    },
+    {
+      "path": "requirements.txt",
+      "bytes": 159,
+      "sha256": "6545f471ac89b43c09f13d49c31e86549dc4cb2a59e2274ab4024be317acff21"
+    },
+    {
+      "path": "results/aligned_rows.csv",
+      "bytes": 1024,
+      "sha256": "eb4f0074d3cf8af7e261306cd2de35f8bdd7a977ee8d192e1bbcf7757ba7eee0"
+    },
+    {
+      "path": "results/block_rows.csv",
+      "bytes": 5857,
+      "sha256": "7ffc5c013c0a17201924e71e0e73e1367b34d2e2a667576fe9740987ef990846"
+    },
+    {
+      "path": "results/dense_rows.csv",
+      "bytes": 89204,
+      "sha256": "4d1265df5fe252fadba26f6ba5c83a33949d80c457ed72636d8e55d86ff8e441"
+    },
+    {
+      "path": "results/mean_pooling_followup.pdf",
+      "bytes": 77150,
+      "sha256": "7f2cb771f4c048d617d8900793a94bcb6fdbfbfb6ea5694838e4e54e7b719bab"
+    },
+    {
+      "path": "results/mean_pooling_pilot.pdf",
+      "bytes": 25376,
+      "sha256": "274f3b7731d23abbccd847e226ec81b58dddf3834d49310eb407d43b71b95d9b"
+    },
+    {
+      "path": "results/mean_pooling_pilot.png",
+      "bytes": 126613,
+      "sha256": "15238a72c034c5735ce7e71dbc2a868d92db955b94cca818430346b2031be977"
+    },
+    {
+      "path": "results/pilot_tables.md",
+      "bytes": 1339,
+      "sha256": "7f1ec62473aad292bd042d4f3b06f0892d7f445895b6d63fa0f39d928d971d32"
+    },
+    {
+      "path": "results/pilot_values.tex",
+      "bytes": 573,
+      "sha256": "e6088bea7c1ba6d775b6e397bae5447af1d8aad3193376e9f1dbfb86d1e35d49"
+    },
+    {
+      "path": "results/summary.json",
+      "bytes": 7145,
+      "sha256": "14331a35dd77a75af2bcc7df53b087603eb1537f45d4c8174e92b107035b97cc"
+    },
+    {
+      "path": "results/temperature_sweep.csv",
+      "bytes": 927,
+      "sha256": "4ae7fd25a9a49db1bb4fddd884e51f28278fddaad8e41f8f8e90490854805023"
+    },
+    {
+      "path": "results/test_run.txt",
+      "bytes": 2333,
+      "sha256": "330a36209ca2791ed1656ad4a91d843786b16c36a5fb0e6ae9dab2ab62ad3eb2"
+    },
+    {
+      "path": "src/mean_pooling.py",
+      "bytes": 9570,
+      "sha256": "362bff5b5ab6011d86f126af1d9795a97a159fcc4910655d2eeed89478ad3146"
+    },
+    {
+      "path": "src/run_experiments.py",
+      "bytes": 10029,
+      "sha256": "cd5948b0a7e5e8d393229166495acc3a5ea00f0f614a52c2fc8be7e9bf2745f1"
+    },
+    {
+      "path": "src/test_mean_pooling.py",
+      "bytes": 8214,
+      "sha256": "62b7299d897ac4b43369c98cc04ea17743649fcefcaa29dee01205dff731b5e8"
+    },
+    {
+      "path": "src/verify_and_package.py",
+      "bytes": 3197,
+      "sha256": "7592b35cf09b8beadf55dfe518bbec1034562848ab919619843dde770bc76ed3"
+    }
+  ]
+}

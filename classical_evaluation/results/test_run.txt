@@ -1,0 +1,22 @@
+test_chunk_invariance (test_evaluation.TestEvaluation.test_chunk_invariance) ... ok
+test_exact_row_softmax (test_evaluation.TestEvaluation.test_exact_row_softmax) ... ok
+test_fidelity_vs_signed_vector (test_evaluation.TestEvaluation.test_fidelity_vs_signed_vector) ... ok
+test_first_query_identical_all_modes (test_evaluation.TestEvaluation.test_first_query_identical_all_modes) ... ok
+test_future_values_do_not_leak_in_causal (test_evaluation.TestEvaluation.test_future_values_do_not_leak_in_causal) ... ok
+test_guo_denominator_includes_value_weight (test_evaluation.TestEvaluation.test_guo_denominator_includes_value_weight) ... ok
+test_layernorm_rejects_degenerate (test_evaluation.TestEvaluation.test_layernorm_rejects_degenerate) ... ok
+test_prefix_mean_matches_direct (test_evaluation.TestEvaluation.test_prefix_mean_matches_direct) ... ok
+test_retrieval_control (test_evaluation.TestEvaluation.test_retrieval_control) ... ok
+test_singleton_paired (test_evaluation.TestEvaluation.test_singleton_paired) ... ok
+test_uniform_bound_and_certificate (test_evaluation.TestEvaluation.test_uniform_bound_and_certificate) ... ok
+test_empirical_exact_distribution (test_rejection_sampling.TestRejection.test_empirical_exact_distribution) ... ok
+test_invalid_observed_bound (test_rejection_sampling.TestRejection.test_invalid_observed_bound) ... ok
+test_lazy_row_access_and_mask (test_rejection_sampling.TestRejection.test_lazy_row_access_and_mask) ... ok
+test_markov_draw_count (test_rejection_sampling.TestRejection.test_markov_draw_count) ... ok
+test_single_key (test_rejection_sampling.TestRejection.test_single_key) ... ok
+test_uniform_no_rejections (test_rejection_sampling.TestRejection.test_uniform_no_rejections) ... ok
+
+----------------------------------------------------------------------
+Ran 17 tests in 0.085s
+
+OK

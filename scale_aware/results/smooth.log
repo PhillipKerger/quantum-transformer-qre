@@ -1,0 +1,9 @@
+ model       domain    Z_source  log10_degree_p50  log10_L_fixed_p50  log10_calls_fixed_p50  log10_calls_fixed_p95
+distil     QK_bound    observed          8.479822           5.283372              14.061320              21.545288
+distil     QK_bound lower_bound         10.094324           8.531226              18.919718              34.682117
+distil observed_max    observed          7.119416           2.472756               9.878407              10.372871
+distil observed_max lower_bound          8.737592           5.747512              14.830105              23.966448
+  gpt2     QK_bound    observed          9.156537           6.108050              15.563356              30.458344
+  gpt2     QK_bound lower_bound         11.139093          10.117956              21.534878              52.651485
+  gpt2 observed_max    observed          7.363327           2.545307              10.223228              10.704191
+  gpt2 observed_max lower_bound          9.379184           6.618228              16.256820              32.901365

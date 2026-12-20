@@ -1,0 +1,23 @@
+{
+  "id": "11D.1",
+  "seed": 20261224,
+  "contexts": [
+    256,
+    512,
+    1024
+  ],
+  "scale": 1,
+  "epsilon": 0.001,
+  "models": [
+    "EleutherAI/pythia-160m",
+    "facebook/opt-125m",
+    "HuggingFaceTB/SmolLM2-135M"
+  ],
+  "source": "11B verified checkpoint and corpus manifest, 11C fit function and published ranking. All weights frozen. The original 32 Wiki prefixes fit maps at the 11C setting. A different 32 WikiText articles choose policies.",
+  "test": "64 CNN/DailyMail articles after excluding 11B and 11C IDs and hashes, 2 shared word boundaries >=64 tokens apart under all three tokenizers, same targets nested across n. Minimum 3000 characters. Timing and feasibility checks on first batch only. Exploratory, not registered or blinded.",
+  "budget": "FP64 products of FP32 native Q,K. Fixed 7n/8-key center, group 16. 10D select512 and per-row angle bits. log10 costs stored to 1e-6. Nonlinear aggregation is log of linear sum. One preparation per head.",
+  "policy": "identity, 11C fixed, constrained headwise median and p95, constrained tail optimizer. At most floor(H/4) dense except old11c. Start with best of identity, capped median and capped p95 on mean of largest 4 calibration log10 totals. Up to 48 strictly improving single-head moves. Hybrid replaces heads ranked by individual validation p95 after cap_tail frozen.",
+  "primary": "Worst of two log costs per test article, empirical p95 across articles. Paired difference of p95, 10000 cluster resamples. Reference cap_median with same cap. Other comparisons descriptive.",
+  "readout": "Cached clean prefix. Last token only, all heads and layers. Ideal iid multinomial on each perturbed FP32 attention trajectory, 64/435/15625 draws per row, two independent replicates. Average over two anchors and replicates within article. Paired 95% percentile intervals (10000 draws). Report mean and separate marginal upper checks for prediction TV <=0.05 and delta NLL <=0.10 nat. No simultaneous confidence or implication for other K.",
+  "hardware": "No free QRAM, no compilation or hardware run. Unit-count comparison is conditional. Sampled paths are evaluated for quality. Base resource medians are on the native path only."
+}

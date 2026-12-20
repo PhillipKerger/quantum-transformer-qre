@@ -1,0 +1,55 @@
+{
+  "revision": "2290a62682d06624634c1f46a6ad5be0f47f38aa",
+  "holdout_seed": 20261220,
+  "corpus_sha256": "5f1bea067869d04849c0f975a2b29c4ff47d867f484f5010ea5e861eab246d91",
+  "conditions": [
+    {
+      "split": "pilot",
+      "n": 64,
+      "t": 1.0,
+      "nll": 4.706114791477573,
+      "max_scale_error": 0.0,
+      "max_prefix_radius_error": null
+    },
+    {
+      "split": "pilot",
+      "n": 256,
+      "t": 0.75,
+      "nll": 4.238089860826609,
+      "max_scale_error": 2.842170943040401e-14,
+      "max_prefix_radius_error": 0.0
+    },
+    {
+      "split": "pilot",
+      "n": 256,
+      "t": 1.0,
+      "nll": 4.163546667041823,
+      "max_scale_error": 0.0,
+      "max_prefix_radius_error": 0.0
+    },
+    {
+      "split": "pilot",
+      "n": 512,
+      "t": 1.0,
+      "nll": 4.135426939757112,
+      "max_scale_error": 0.0,
+      "max_prefix_radius_error": null
+    },
+    {
+      "split": "heldout",
+      "n": 256,
+      "t": 0.75,
+      "nll": 4.191047200782735,
+      "max_scale_error": null,
+      "max_prefix_radius_error": null
+    },
+    {
+      "split": "heldout",
+      "n": 256,
+      "t": 1.0,
+      "nll": 4.174196624395818,
+      "max_scale_error": null,
+      "max_prefix_radius_error": null
+    }
+  ]
+}

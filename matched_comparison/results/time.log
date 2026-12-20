@@ -1,0 +1,12 @@
+/Users/runner/work/crossbow/crossbow/arrow/cpp/src/arrow/util/cpu_info.cc:239: IOError: sysctlbyname failed for 'hw.l1dcachesize'. Detail: [errno 1] Operation not permitted
+/Users/runner/work/crossbow/crossbow/arrow/cpp/src/arrow/util/cpu_info.cc:239: IOError: sysctlbyname failed for 'hw.l2cachesize'. Detail: [errno 1] Operation not permitted
+/Users/runner/work/crossbow/crossbow/arrow/cpp/src/arrow/util/cpu_info.cc:239: IOError: sysctlbyname failed for 'hw.l3cachesize'. Detail: [errno 1] Operation not permitted
+/Users/runner/work/crossbow/crossbow/arrow/cpp/src/arrow/util/cpu_info.cc:239: IOError: sysctlbyname failed for 'hw.optional.neon'. Detail: [errno 1] Operation not permitted
+distil articles 62 splits [20, 20, 18]
+{'model': 'distil', 'candidate': 't0.925', 'median_ms': np.float64(5.2786255), 'p25_ms': np.float64(5.20025), 'p75_ms': np.float64(5.390636000000001), 'paired_median_ratio': np.float64(1.0100098656987044), 'faster_docs': np.int64(6), 'documents': 18}
+{'model': 'distil', 'candidate': 't1.0', 'median_ms': np.float64(5.2563545000000005), 'p25_ms': np.float64(5.187249749999999), 'p75_ms': np.float64(5.34299975), 'paired_median_ratio': np.float64(1.0), 'faster_docs': np.int64(0), 'documents': 18}
+{'model': 'distil', 'candidate': 'top192', 'median_ms': np.float64(5.8232495), 'p25_ms': np.float64(5.7390315), 'p75_ms': np.float64(5.89815575), 'paired_median_ratio': np.float64(1.1104355005825597), 'faster_docs': np.int64(0), 'documents': 18}
+gpt2 articles 62 splits [20, 20, 18]
+{'model': 'gpt2', 'candidate': 't0.9', 'median_ms': np.float64(8.757396), 'p25_ms': np.float64(8.657635749999999), 'p75_ms': np.float64(8.8678855), 'paired_median_ratio': np.float64(1.007693592575531), 'faster_docs': np.int64(6), 'documents': 18}
+{'model': 'gpt2', 'candidate': 't1.0', 'median_ms': np.float64(8.7121245), 'p25_ms': np.float64(8.588125), 'p75_ms': np.float64(8.86641625), 'paired_median_ratio': np.float64(1.0), 'faster_docs': np.int64(0), 'documents': 18}
+{'model': 'gpt2', 'candidate': 'top128', 'median_ms': np.float64(9.8770835), 'p25_ms': np.float64(9.714093250000001), 'p75_ms': np.float64(9.97225), 'paired_median_ratio': np.float64(1.1314161946964179), 'faster_docs': np.int64(0), 'documents': 18}

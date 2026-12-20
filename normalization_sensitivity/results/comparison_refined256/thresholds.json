@@ -1,0 +1,20 @@
+{
+  "distil": {
+    "256": {
+      "first_t_near_native": 0.75,
+      "tv_at_first_near_native": 0.8713130861986377,
+      "last_t_near_mean": 0.00225,
+      "nll_gap_at_last_near_mean": 8.919567545891763,
+      "any_grid_point_both": false
+    }
+  },
+  "gpt2": {
+    "256": {
+      "first_t_near_native": 0.85,
+      "tv_at_first_near_native": 0.87823346619324,
+      "last_t_near_mean": 0.002,
+      "nll_gap_at_last_near_mean": 7.758444151004719,
+      "any_grid_point_both": false
+    }
+  }
+}

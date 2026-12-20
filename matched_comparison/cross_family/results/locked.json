@@ -1,0 +1,18 @@
+{
+  "choices": {
+    "pythia": {
+      "classical": "top64",
+      "centered": "t0.925"
+    },
+    "opt": {
+      "classical": "top128",
+      "centered": "t0.925"
+    },
+    "smol": {
+      "classical": "top128",
+      "centered": "t0.925"
+    }
+  },
+  "protocol": "46b468a3e3d51b81da7659e97655ce31ace743214963ac214fad36bd6016eac3",
+  "calibration": "d930b04a21c88f8958b0bf5551289c6c5a166a87b23fe3c690d8504c7f672847"
+}

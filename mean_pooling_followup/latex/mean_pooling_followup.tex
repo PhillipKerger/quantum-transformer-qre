@@ -1,0 +1,176 @@
+\documentclass[11pt,letterpaper]{article}
+\usepackage{lmodern}
+\usepackage[margin=0.85in]{geometry}
+\usepackage{amsmath,amssymb,amsthm,booktabs,graphicx,microtype}
+\usepackage[colorlinks=true,linkcolor=blue,urlcolor=blue]{hyperref}
+\newtheorem{proposition}{Proposition}
+\newtheorem{lemma}{Lemma}
+\newcommand{\TV}{\operatorname{TV}}
+\newcommand{\sm}{\operatorname{softmax}}
+\newcommand{\norm}[1]{\left\lVert #1\right\rVert}
+\newcommand{\R}{\mathbb R}
+\input{../results/pilot_values.tex}
+\title{When Scaled Attention Admits a Classical Mean Surrogate}
+\author{Sane Wu\\UC Berkeley IEOR}
+\date{Independent follow-up for Phillip Kerger and Zitian Ni}
+\begin{document}
+\maketitle
+\begin{abstract}
+For the attention contract in arXiv:2402.16714v3, unit-norm token rows and global Frobenius loading imply an inverse-sequence-length bound on both attention nonuniformity and its raw output error. This strengthens a prior norm-only inverse-square-root bound. We give explicit proofs, a sufficient normalization-stability certificate, and a legal full-block counterexample: attention can converge to a mean while the final normalized states become almost orthogonal. A deterministic synthetic pilot checks the implementation. These are conditional internal results; no pretrained-model quality, universal quantum lower bound, or novelty claim is established.
+\end{abstract}
+
+\section{Contract and distribution bounds}
+Let $S\in\R^{N\times d}$, $Q=SW_q$, $K=SW_k$, $V=SW_v$. For query $j$, restrict to a nonempty support $I_j$ of size $m$ and set
+\[
+ z_k=\frac{(s_jW_q)(s_kW_k)^T}{\alpha_0},\quad
+ p_k=\frac{e^{z_k}}{\sum_{i\in I_j}e^{z_i}},\quad u_k=1/m,
+ \qquad y_j=p^TV_{I_j},\quad \bar v_j=u^TV_{I_j}.
+\]
+The paper's Appendix B, Problem 1 sets $\alpha_0=\alpha_s^2\alpha_w^2$. We study an explicit Frobenius-loading choice, $\alpha_s=\norm{S}_F$, with $\alpha_w$ bounding both query/key operator norms. That loading choice is additional to the general block-encoding definition. Causal supports contain only the allowed prefix, and excluded $-\infty$ mask entries are removed before norms are taken. Additional finite positional biases require a separate range bound.
+
+\begin{lemma}[Norm-only bound]
+For $r=\norm{z-\bar z\mathbf1}_2$,
+\[
+ \norm{p-u}_2\le\frac{e^r-1}{m},\qquad
+ \TV(p,u)\le\frac{e^r-1}{2\sqrt m}.
+\]
+\end{lemma}
+\begin{proof}
+Write $w=z-\bar z\mathbf1$, $P=I-\mathbf1\mathbf1^T/m$ and $Z=\sum e^{w_k}$. Jensen gives $Z\ge m$, and $p-u=P\exp(w)/Z$. Since $P$ is an orthogonal projection and $|w_k|\le r$,
+\[
+ \norm{P\exp(w)}_2\le\norm{\exp(w)-\mathbf1}_2
+ \le\frac{e^r-1}{r}\norm w_2=e^r-1.
+\]
+Use $\norm{p-u}_1\le\sqrt m\norm{p-u}_2$. The $r=0$ case follows by continuity.
+\end{proof}
+If only $\norm z_2\le1$ is known, the resulting $O(m^{-1/2})$ TV order is tight: balanced logits $\pm1/\sqrt m$ give $\TV=\tfrac12\tanh(1/\sqrt m)$.
+
+\begin{lemma}[Range bound]
+For $R=\max z_k-\min z_k$, $\TV(p,u)\le\tanh(R/4)$.
+\end{lemma}
+\begin{proof}
+Let $a=\min e^{z_k}$, $b=\max e^{z_k}$, and $\mu=m^{-1}\sum e^{z_k}$. For $W$ uniformly distributed over these $m$ weights,
+\[
+ \TV(p,u)=\frac{\mathbb E|W-\mu|}{2\mu}
+ \le\frac{(b-\mu)(\mu-a)}{\mu(b-a)}
+ \le\frac{\sqrt b-\sqrt a}{\sqrt b+\sqrt a}=\tanh(R/4).
+\]
+The first inequality is the chord bound for absolute value; maximize over $\mu\in[a,b]$ for the second. If $a=b$, the distance is zero.
+\end{proof}
+
+\section{The factorized inverse-$N$ result}
+By Cauchy--Schwarz,
+\[
+ |z_k|\le\eta_j:=
+ \frac{\norm{s_j}_2\max_{i\in I_j}\norm{s_i}_2
+ \norm{W_q}_2\norm{W_k}_2}{\alpha_0}.
+\]
+Thus $\TV(p,u)\le\tanh(\eta_j/2)$. For unit-norm input rows and the stated loading, $\eta_j\le1/N$.
+
+\begin{proposition}[Conditional mean surrogate]
+Under unit row norms, $\alpha_s^2=\norm S_F^2=N$, and valid query/key factors,
+\begin{align}
+ \TV(p,u)&\le\tanh\!\frac1{2N},\label{eq:tv}\\
+ \norm{y_j-\bar v_j}_2
+ &\le2\norm{W_v}_2\tanh\!\frac1{2N}
+ \le\frac{\norm{W_v}_2}{N}.\label{eq:output}
+\end{align}
+The same bounds hold for every causal prefix if the global denominator is retained.
+\end{proposition}
+\begin{proof}
+The range bound gives \eqref{eq:tv}. For any center $c$, $\sum(p_k-u_k)c=0$, so
+\[
+ \norm{y_j-\bar v_j}_2\le
+ 2\max_{k\in I_j}\norm{v_k-c}_2\TV(p,u).
+\]
+Choose $c=0$ and use $\norm{v_k}_2\le\norm{W_v}_2$. Finally $\tanh x\le x$.
+\end{proof}
+Two useful alternatives are $D_V\TV(p,u)$, with $D_V$ the value diameter, and
+\[
+ \norm{y_j-\bar v_j}_2\le
+ \norm{V_{I_j}-\mathbf1\bar v_j}_2\frac{e^r-1}{m}.
+\]
+The latter follows from the first lemma and can be substantially tighter numerically.
+
+The rate is attained in order. Take balanced $S$ rows $\pm e_1$ and weights
+$W_q=W_k=W_v=e_1e_1^T$. For a positive query,
+\[
+ \TV(p,u)=\tfrac12\tanh(1/N),\quad
+ \bar v_j=0,\quad y_j=\tanh(1/N)e_1.
+\]
+For nonunit rows bounded by $B$, replace $1/N$ in the entry bound by $B^2/\norm S_F^2$. A few rows dominating the input mass can prevent the specialization. Tighter spectral encodings must also be analyzed separately. If the encoding is rebuilt for a prefix of size $m$, its denominator changes and the rate is generally $O(1/m)$, not $O(1/N)$.
+
+\section{What survives normalization?}
+The paper's scalar $\gamma=1/\sqrt d$, $\beta=0$ idealized LayerNorm is
+\[
+ F(h)=\frac{P_dh}{\norm{P_dh}_2},\qquad P_d=I-\mathbf1\mathbf1^T/d.
+\]
+If $\norm{h-\tilde h}_2\le\delta<\gamma_h:=\norm{P_dh}_2$, then
+\begin{equation}
+ \norm{F(h)-F(\tilde h)}_2\le2\delta/\gamma_h.\label{eq:ln}
+\end{equation}
+Indeed projection is a contraction, and adding/subtracting $b/\norm a$ gives
+\[
+\norm{a/\norm a-b/\norm b}\le2\norm{a-b}/\norm a.
+\]
+
+For the fixed-input post-LN block
+\[
+ h_1=F(s_j+y_j),\qquad h_2=F(h_1+\mathrm{GELU}(h_1M_1)M_2),
+\]
+let $\gamma_1,\gamma_2$ be the two centered residual norms of the exact reference. Exact GELU satisfies $|\mathrm{GELU}'|\le1+1/\sqrt{2\pi e}$, since $\mathrm{GELU}'(x)=\Phi(x)+x\phi(x)$. Define
+\[
+ K=1+\norm{M_1}_2\norm{M_2}_2(1+1/\sqrt{2\pi e}).
+\]
+If $\delta<\gamma_1$ and $2K\delta/\gamma_1<\gamma_2$, applying \eqref{eq:ln} twice yields
+\begin{equation}
+ \norm{h_2-\tilde h_2}_2\le\min\{2,4K\delta/(\gamma_1\gamma_2)\}.
+ \label{eq:certificate}
+\end{equation}
+This is sufficient, not necessary. It replaces the attention only at a fixed input; a multilayer argument must also control changed layer inputs. Featurewise gains, finite LayerNorm epsilon and different activations require corresponding modifications. Neither task decisions nor output-state closeness follow from TV alone.
+
+\section{A full-block counterexample}
+Take $d=3$, $N$ even, $t=1/4$, $a=\sqrt{1-t^2}$, $b=N^{-3}$, $c=1/2$, and orthonormal vectors
+\[
+ v_0=(1,1,1)/\sqrt3,\quad v_1=(1,-1,0)/\sqrt2,\quad v_2=(1,1,-2)/\sqrt6.
+\]
+Use balanced unit rows $s_k=av_0+\sigma_ktv_1$, $\sigma_k\in\{-1,1\}$, and
+\[
+ W_q=W_k=v_1v_1^T,\qquad
+ W_v=v_0(-tv_1/a+bv_2/a)^T+cv_1v_1^T.
+\]
+The query is positive, $\alpha_s^2=N$, $\alpha_w=1$. The first two weight Frobenius norms are one, while $\norm{W_v}_F<1$. Set both FFN matrices to zero.
+
+Logits are $\pm t^2/N$, hence $\TV=\tfrac12\tanh(t^2/N)$. The mean output is $-tv_1+bv_2$; exact attention adds $q_Nv_1$, where $q_N=ct\tanh(t^2/N)=\Theta(N^{-1})$. Adding the query residual and applying LayerNorm gives
+\[
+ \tilde\psi=v_2,\qquad
+ \psi=\frac{q_Nv_1+bv_2}{\sqrt{q_N^2+b^2}}.
+\]
+The zero FFN and second LayerNorm leave these centered unit states unchanged. Their pure-state trace distance is
+\[
+ D(\psi,\tilde\psi)=\sqrt{1-|\langle\psi,\tilde\psi\rangle|^2}
+ =\frac{q_N}{\sqrt{q_N^2+b^2}}\longrightarrow1.
+\]
+Thus vanishing raw attention error can coexist with nearly orthogonal final states. The example intentionally has small normalization margins; it does not refute a separately justified well-conditioned regime or show that trained models are pathological.
+
+\section{Classical cost and temperature}
+The surrogate uses $\bar v_j=(m^{-1}\sum_{k\in I_j}s_k)W_v$. Its single-query attention cost is $O(md+dd_v)$, including reading input rows. A full row adds $O(dd_{\rm ff})$ for the FFN. All causal means use prefix sums in $O(Nd)$; projecting and processing all rows costs $O(Ndd_v+Ndd_{\rm ff})$. Online mean updates retain a $d$-dimensional sum.
+
+An efficiently reassociated \emph{exact} single-query attention already costs $O(md+d^2)$ for one head. Consequently this deterministic replacement does not by itself improve that single-query asymptotic order. Its benefit is removing quadratic attention work for all rows, simplifying online memory and changing constants. Output contracts and data-access assumptions must match in a quantum comparison.
+
+Replacing $z$ by $\beta z$ changes \eqref{eq:tv} to $\TV\le\tanh(\beta/(2N))$. To achieve $\TV\ge\tau>0$ requires $\beta\ge2N\operatorname{artanh}\tau$, or changed norm premises. This is a scaling condition, \emph{not a quantum complexity lower bound}. A Taylor/LCU estimate on $[-1,1]$ is not automatically the optimal cost on actual entries in $[-1/N,1/N]$; efficiently accessing a rescaled encoding is also not free. Repair costs need a dedicated construction-level audit.
+
+\section{Synthetic pilot and next experiment}
+The pilot uses seed 20261219, \PilotDenseRows{} dense attention rows and \PilotBlockRows{} complete synthetic post-LN blocks. It checks full/causal masks, prefix means, raw-output bounds, complete-block certificates, a temperature sweep and the explicit counterexample. The code's 17 tests pass. All \PilotCertificates{}/\PilotBlockRows{} conditioned-block certificates pass; the largest final-state error in that random family is \PilotMaxBlockError. These numbers describe synthetic floating-point experiments only.
+
+\begin{center}
+\small\PilotCancellationTable
+\end{center}
+
+The companion figure \texttt{mean\_pooling\_pilot.pdf} shows the inverse-$N$ family, conditioned-block errors, and the cancellation counterexample at full readable size.
+
+No pretrained checkpoint or task labels were used. There is no measured perplexity, architecture quality, GPU speedup or hardware conclusion. The next real-model experiment should hold all other architecture details fixed and compare standard attention, paper-scaled attention and causal means, recording raw error, both centered residual norms, final-state/vector error and the actual task outcome. The mathematical and empirical findings should then be reconciled with Zitian's independent ledger. Prior art and independent mathematical review remain necessary before claiming novelty.
+
+\paragraph{Source and reproducibility.}
+Guo et al., \href{https://arxiv.org/html/2402.16714v3}{arXiv:2402.16714v3}, Appendices A.2/A.3, B and C.6. All lemmas, certificates and examples above are supplied with independent derivations. Full details, CSV/JSON outputs and code are in the companion package. This is an additive follow-up to QRE repository HEAD \texttt{3f242993}; the original repository and shared Overleaf were not changed.
+\end{document}

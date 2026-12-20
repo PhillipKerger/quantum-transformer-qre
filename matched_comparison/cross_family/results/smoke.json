@@ -1,0 +1,47 @@
+[
+  {
+    "model": "pythia",
+    "repo": "EleutherAI/pythia-160m",
+    "arch": "gpt_neox",
+    "tokenizer": "GPTNeoXTokenizerFast",
+    "params": 162322944,
+    "layers": 12,
+    "heads": 12,
+    "kv_heads": 12,
+    "vocab": 50304,
+    "tokenizer_size": 50277,
+    "top": " dog",
+    "torch": "2.7.1",
+    "transformers": "4.51.3"
+  },
+  {
+    "model": "opt",
+    "repo": "facebook/opt-125m",
+    "arch": "opt",
+    "tokenizer": "GPT2TokenizerFast",
+    "params": 125239296,
+    "layers": 12,
+    "heads": 12,
+    "kv_heads": 12,
+    "vocab": 50272,
+    "tokenizer_size": 50265,
+    "top": " river",
+    "torch": "2.7.1",
+    "transformers": "4.51.3"
+  },
+  {
+    "model": "smol",
+    "repo": "HuggingFaceTB/SmolLM2-135M",
+    "arch": "llama",
+    "tokenizer": "GPT2TokenizerFast",
+    "params": 134515008,
+    "layers": 30,
+    "heads": 9,
+    "kv_heads": 3,
+    "vocab": 49152,
+    "tokenizer_size": 49152,
+    "top": " dog",
+    "torch": "2.7.1",
+    "transformers": "4.51.3"
+  }
+]

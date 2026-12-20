@@ -1,0 +1,5 @@
+distil rows 1440 eps counts 4
+gpt2 rows 2880 eps counts 4
+Groups 1032 stress 600 primary cost records 56160
+Python 3.14.6 (main, Jun 10 2026, 10:03:53) [Clang 21.0.0 (clang-2100.0.123.102)] numpy 2.5.1 pandas 3.0.5 scipy 1.18.0
+Frobenius-only conditional access scenarios 36

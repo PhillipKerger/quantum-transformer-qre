@@ -98,3 +98,11 @@ The section needs only `amsmath`/`amssymb`. It falls back gracefully if `booktab
 ## Status and caveats
 
 This is a first-round, algorithm-level estimate meant for comparison with Zitian's independent ledger. The conservative choices (fixed-point AA, paper-literal ancilla doubling, schedule B) and the optimistic ones (exact AA, schedule A, Track A0) are reported side by side. Physical-qubit and surface-code mapping is the next stage; see `docs/04_team_sync_brief.md` §3.
+
+## Phases 9–11 research outputs
+
+- Phase 9: `normalization_sensitivity/` and `docs/QC_HANDOFF_PHASE9_2026-12-19.md`.
+- Phase 10: `classical_evaluation/`, `pretrained_evaluation/`, `scale_aware/` and `centered_key/`.
+- Phase 11A–B: `matched_comparison/`. Phase 11C and 11D: `Phase11C/` and `Phase11D/`.
+- The Overleaf summary is `latex/overleaf_upload/sane_phase9_11.tex`. Add `\input{sane_phase9_11}` to the shared document before `\end{document}`.
+- Model weights, corpora, environments and caches are excluded. See each phase's README for reproduction and limitations.

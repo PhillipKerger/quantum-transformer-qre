@@ -1,0 +1,7 @@
+model,method,bits,width,x,ccx,cx,ry
+pythia,base,32,282,28,11464,518804,574
+pythia,balanced,26,441,28,8552,425026,490
+opt,base,26,441,28,8552,421470,490
+opt,balanced,26,441,28,8552,424926,490
+smol,base,26,441,28,8552,424720,490
+smol,balanced,26,441,28,8552,424194,490

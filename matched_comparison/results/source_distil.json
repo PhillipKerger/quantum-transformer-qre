@@ -1,0 +1,7 @@
+{
+  "corpus_sha256": "5f1bea067869d04849c0f975a2b29c4ff47d867f484f5010ea5e861eab246d91",
+  "revision": "2290a62682d06624634c1f46a6ad5be0f47f38aa",
+  "dataset_revision": "b08601e04326c79dfdd32d625aee71d232d685c3",
+  "torch": "2.7.1",
+  "seed": 20261221
+}

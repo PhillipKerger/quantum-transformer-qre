@@ -1,0 +1,1474 @@
+[
+  {
+    "corpus": "wiki",
+    "doc": 47,
+    "char": 3624,
+    "article_sha256": "548d54552e00243626d71c01dcc6693f8f6518694f7f9c913e79021bd9bb2bbe",
+    "models": {
+      "pythia": {
+        "position": 735,
+        "target": 2816,
+        "prefix_sha256": "3c3daef0c3cb59bd1c33288cdb5cbe15b29444f9d93f9811576e21b45191f0c2"
+      },
+      "opt": {
+        "position": 731,
+        "target": 469,
+        "prefix_sha256": "64718d8c1c54ae4cee85dfac4bf1d209cf9315557b0608357098ee4deeeece4f"
+      },
+      "smol": {
+        "position": 766,
+        "target": 2863,
+        "prefix_sha256": "b287ef3630bb172e6b853d097472d8c13034deb63b840fcbccc68713949016e3"
+      }
+    }
+  },
+  {
+    "corpus": "wiki",
+    "doc": 144,
+    "char": 9844,
+    "article_sha256": "9d0482245df05a2c41863881cc0dd6ba4e74f8a25afd5f63b0a1425f57bb4298",
+    "models": {
+      "pythia": {
+        "position": 1977,
+        "target": 285,
+        "prefix_sha256": "18eee473f883446fb374c9b51fbec5743876322bc66808c70251d47dcec543a7"
+      },
+      "opt": {
+        "position": 1968,
+        "target": 8,
+        "prefix_sha256": "b3076b65411f256a6b4fa6732a43cae09aca936dceda87eb2c13b18cafa8749d"
+      },
+      "smol": {
+        "position": 2081,
+        "target": 284,
+        "prefix_sha256": "df46c109f52d60119e4c5feb77c108eb6575165874a553ce0433605759ca6e3c"
+      }
+    }
+  },
+  {
+    "corpus": "wiki",
+    "doc": 537,
+    "char": 24732,
+    "article_sha256": "6a5b86015e2ff19752b0ecfea4c2e80c49cce7e3409bdca78878caf8f5343183",
+    "models": {
+      "pythia": {
+        "position": 5205,
+        "target": 13134,
+        "prefix_sha256": "3d058f3069a76cc0bd4f128cd31916e7d036d92faea8654a754c02079b195dd2"
+      },
+      "opt": {
+        "position": 5167,
+        "target": 5388,
+        "prefix_sha256": "5e4299644e984b17baf17908f7d4371c45ee7934b5e79d2550be3b29c1acbe53"
+      },
+      "smol": {
+        "position": 5360,
+        "target": 7184,
+        "prefix_sha256": "20d60fe95f100dc51d893db02f958ae9817ad550699b9679c4cf3f8a2c60fcf4"
+      }
+    }
+  },
+  {
+    "corpus": "wiki",
+    "doc": 228,
+    "char": 2843,
+    "article_sha256": "3d9502c223aeaeb2d57b01dab1bbc43d643ad85aa355d50c56bbb6247dd1c4e5",
+    "models": {
+      "pythia": {
+        "position": 713,
+        "target": 47832,
+        "prefix_sha256": "417e69d5326df5c0e7d8c345c937ccd7ff8b1c50cc88400162ab44e17065c1c0"
+      },
+      "opt": {
+        "position": 698,
+        "target": 15977,
+        "prefix_sha256": "407d2eee38e23cebe8cf79c7321d15759f9338683344234ee9fe9745f6a04dc1"
+      },
+      "smol": {
+        "position": 869,
+        "target": 33309,
+        "prefix_sha256": "ae58216134c444382dc68bc06d6cb1e93d2eac93b664e0b9474d2f50c9cb796e"
+      }
+    }
+  },
+  {
+    "corpus": "wiki",
+    "doc": 288,
+    "char": 8862,
+    "article_sha256": "0de22186d6de32ca5d03964f02e724e7e66783967199816b5f1e7c17c18f7915",
+    "models": {
+      "pythia": {
+        "position": 2097,
+        "target": 497,
+        "prefix_sha256": "cdda81598d57a943db640b134cea90898a06f6430f580df9eb7f19f3675ba230"
+      },
+      "opt": {
+        "position": 2083,
+        "target": 58,
+        "prefix_sha256": "a7dd0c0478d1c83b8f278a4c2745cc7f41a09b6b59c2bd3a7fcbba5e0d471a85"
+      },
+      "smol": {
+        "position": 2412,
+        "target": 592,
+        "prefix_sha256": "367956c6a420a95ea03eeff16dedd22df2fa6b8467342cf787e89115624d21f4"
+      }
+    }
+  },
+  {
+    "corpus": "wiki",
+    "doc": 109,
+    "char": 38773,
+    "article_sha256": "9207b0fc5375ea9aae1d03c5cb0820f52e1e677b4a43f559b2b05d66f0e7c464",
+    "models": {
+      "pythia": {
+        "position": 8817,
+        "target": 22607,
+        "prefix_sha256": "9991fde0f281cf439572b1906985ffa9558341535018f459cb2fc8fd759bbd2c"
+      },
+      "opt": {
+        "position": 8766,
+        "target": 12130,
+        "prefix_sha256": "aacb0965a9112c40ab9b60976b3ec62b375b3ff991b14efec2b53e0ccd8f3736"
+      },
+      "smol": {
+        "position": 8949,
+        "target": 29825,
+        "prefix_sha256": "641cae4394a67a2420c9ca83098faa3091b97612138384bc8d057acc9fdd88d7"
+      }
+    }
+  },
+  {
+    "corpus": "wiki",
+    "doc": 87,
+    "char": 3349,
+    "article_sha256": "5f1cc51ee336ffecef70875420076d3a1a8d863d3952c5d9533e78473d626e5e",
+    "models": {
+      "pythia": {
+        "position": 765,
+        "target": 19333,
+        "prefix_sha256": "29390adf6ea4d757041b3e17c543f2fd993d65c5b5a686e9b92f785801ac02e6"
+      },
+      "opt": {
+        "position": 752,
+        "target": 6155,
+        "prefix_sha256": "10e69db78670e247a43f3bdf8a653b9c1e67ec73fc8e66d9c34eb1cff23aa1bd"
+      },
+      "smol": {
+        "position": 771,
+        "target": 9935,
+        "prefix_sha256": "7a97b8704a87dc3082802ba540efb6bd602abd770bccd87e8b064cf1e803cc3d"
+      }
+    }
+  },
+  {
+    "corpus": "wiki",
+    "doc": 345,
+    "char": 5210,
+    "article_sha256": "f98ee6a2600e6fbed2c7e92db2cd59f7dca1e32db98addb9a0f11ad059dcaedd",
+    "models": {
+      "pythia": {
+        "position": 1188,
+        "target": 6208,
+        "prefix_sha256": "e3d15a313a5d8f4c0f2883133dda515e23ac9df24f1ea0c6cc38929ff7da492f"
+      },
+      "opt": {
+        "position": 1198,
+        "target": 6085,
+        "prefix_sha256": "0fe50e5395dc5e4a1ac8bfc0a4064f1228a57803d48542bb14e3d9ad0f82d2a8"
+      },
+      "smol": {
+        "position": 1262,
+        "target": 4388,
+        "prefix_sha256": "e731cea3e3d4f58a968e098351435c2815b6349834fe300831c99f92f5a602b4"
+      }
+    }
+  },
+  {
+    "corpus": "wiki",
+    "doc": 100,
+    "char": 9525,
+    "article_sha256": "f4d797bf5feee6323840282c3ba1e3bb098c638ebadea59b0fef4590a848909c",
+    "models": {
+      "pythia": {
+        "position": 1923,
+        "target": 281,
+        "prefix_sha256": "b48cbf8dcc4b9d8aba3292bd03608a1ee80dd036720e2ed18a44ce7cc35f628f"
+      },
+      "opt": {
+        "position": 1883,
+        "target": 7,
+        "prefix_sha256": "346647d44dd6e0e2b9eb4e55935c74e95d15acdddf2de7760e7ad4b6ad592464"
+      },
+      "smol": {
+        "position": 1893,
+        "target": 288,
+        "prefix_sha256": "061064640be77d02c62a8ba5eb7babd040ee29d2f10a83856c3fd0321eadfcb3"
+      }
+    }
+  },
+  {
+    "corpus": "wiki",
+    "doc": 453,
+    "char": 7651,
+    "article_sha256": "7526d8d9ba3eb2a5aece2c492c9531652453fbf6ad0966181a0693ec836430a9",
+    "models": {
+      "pythia": {
+        "position": 1824,
+        "target": 432,
+        "prefix_sha256": "cd78e6c5ea86482264a38315eafbf0b99e51b835057434543309444243431bc1"
+      },
+      "opt": {
+        "position": 1804,
+        "target": 31,
+        "prefix_sha256": "fbedff465fce9be1f1bea93b1b1164cfa97a8c53916e78cf85220be832f2a856"
+      },
+      "smol": {
+        "position": 1881,
+        "target": 429,
+        "prefix_sha256": "900eaa96cde8919c8edfe72482be05aab5acabc9df02b114277f7a94f38fefa6"
+      }
+    }
+  },
+  {
+    "corpus": "wiki",
+    "doc": 17,
+    "char": 1223,
+    "article_sha256": "442c30e2b9367fdf0e196ced5f5865ea75909bc2b7388a127b53fc55e9fbda4a",
+    "models": {
+      "pythia": {
+        "position": 271,
+        "target": 253,
+        "prefix_sha256": "27c37be52cd99f4bfa6f3cccee24b3d617c7c121cd242c6a4552b8a14f1f76c5"
+      },
+      "opt": {
+        "position": 262,
+        "target": 5,
+        "prefix_sha256": "f22f1d7c83569848867b857d80fbe7a402d1ad0c84ed4a24e1a8074b61ab5d3f"
+      },
+      "smol": {
+        "position": 312,
+        "target": 260,
+        "prefix_sha256": "a2c514244891d100158b935e2b88609c1f7e99bf392020011bb6f7eb32d4dc4a"
+      }
+    }
+  },
+  {
+    "corpus": "wiki",
+    "doc": 58,
+    "char": 8886,
+    "article_sha256": "3e3b51e8129c13382f21255ecd201670791fb8e92696a19c82b2da6861cccb5c",
+    "models": {
+      "pythia": {
+        "position": 2051,
+        "target": 285,
+        "prefix_sha256": "794691702fd55aa547e1e21fe124f54eacfc6d988bde158f43d2e46c7165c9b2"
+      },
+      "opt": {
+        "position": 2056,
+        "target": 8,
+        "prefix_sha256": "9e0b5da31e29a971a0bcb230b94340d071130b45458cf0855e85a3ff21189963"
+      },
+      "smol": {
+        "position": 2075,
+        "target": 284,
+        "prefix_sha256": "0ef7ae4967bd96c68b587e8b7570e36dd951c546d08505dc5e0cdbde44bc4b98"
+      }
+    }
+  },
+  {
+    "corpus": "wiki",
+    "doc": 196,
+    "char": 16978,
+    "article_sha256": "ddbad8df10e23640af6a2a70a90611decbde533c4da2287ac9a34d0546104cf1",
+    "models": {
+      "pythia": {
+        "position": 3451,
+        "target": 253,
+        "prefix_sha256": "805c1a586e985f7941285a956f2fa278309d01ecf519223208de22ba18b5060e"
+      },
+      "opt": {
+        "position": 3452,
+        "target": 5,
+        "prefix_sha256": "6bfce8f964b328cbc2dd15e03f38ca6805b31bf509c3c2723f591acf037e761a"
+      },
+      "smol": {
+        "position": 3489,
+        "target": 260,
+        "prefix_sha256": "5dcb00ede3236a57a73ac5972d071c47263accb777a8caf4c527bda7cd3e6f59"
+      }
+    }
+  },
+  {
+    "corpus": "wiki",
+    "doc": 386,
+    "char": 23532,
+    "article_sha256": "216568b991577ef899d5bdc08f8b56c045259246085715ede01eed6121724485",
+    "models": {
+      "pythia": {
+        "position": 5724,
+        "target": 9919,
+        "prefix_sha256": "70a710d3787ef620c7ffb2dd2cdb0511a07e9e0f702c116402acb97066426ed6"
+      },
+      "opt": {
+        "position": 5677,
+        "target": 3751,
+        "prefix_sha256": "57e3b3ea0c3cfa02789c85bd7cb9b60c2fd72598ac01cde47da944cc898b8471"
+      },
+      "smol": {
+        "position": 6567,
+        "target": 11120,
+        "prefix_sha256": "9ce900f8c4d60fc4a2467813fe7f93f8bb9d93f977b3c40906da141de1734a1f"
+      }
+    }
+  },
+  {
+    "corpus": "wiki",
+    "doc": 114,
+    "char": 23460,
+    "article_sha256": "2e42f90d6a3a69a0797b161c03d31356c2dd2a732ba22fced3ead324f015227e",
+    "models": {
+      "pythia": {
+        "position": 5371,
+        "target": 273,
+        "prefix_sha256": "cefb87aa943293cfdc16a7748f2c96fde4f93cb708cc61e34d9c7a9e3b7a439b"
+      },
+      "opt": {
+        "position": 5304,
+        "target": 9,
+        "prefix_sha256": "4f465d83ce5477c76cb712eceb012f0c8f267777717f31b53a9a9b1ebea2235a"
+      },
+      "smol": {
+        "position": 5557,
+        "target": 282,
+        "prefix_sha256": "584487bd15f9fae3de1cdee1d829a0a3587c84c8a9325f372c9a5420ce3fe73a"
+      }
+    }
+  },
+  {
+    "corpus": "wiki",
+    "doc": 517,
+    "char": 10999,
+    "article_sha256": "a3a079253a972362831ece53bdb1290edfb46a70d24eaf0943842c11f5e8b5ae",
+    "models": {
+      "pythia": {
+        "position": 2452,
+        "target": 2833,
+        "prefix_sha256": "ab705f739dc5b3f2bdfa005158f3b8914ffde634b14d9d8d4c9340cb5914759a"
+      },
+      "opt": {
+        "position": 2414,
+        "target": 34208,
+        "prefix_sha256": "02b9b65216684dde48553b97a4df0e57b21b43ac4fbe2a8732aefb3898b305fe"
+      },
+      "smol": {
+        "position": 2524,
+        "target": 21854,
+        "prefix_sha256": "b22c75952bcc3d947b545ab6bd22d69eca4454b552a7c452038a987b5adce583"
+      }
+    }
+  },
+  {
+    "corpus": "wiki",
+    "doc": 467,
+    "char": 58100,
+    "article_sha256": "de5734cf52af4fb9485900d1fd080bb1701f9a755a8f5b51400c63c33855056d",
+    "models": {
+      "pythia": {
+        "position": 12056,
+        "target": 3540,
+        "prefix_sha256": "9b6a1009c9b504546ef3db3cd5863902bf4889a3c8cdce442e716f364e3d6905"
+      },
+      "opt": {
+        "position": 12023,
+        "target": 1349,
+        "prefix_sha256": "ac1886b96f1a89f627ddeec2528ee2b88c4149e61c84262004338aaf09cf881b"
+      },
+      "smol": {
+        "position": 13082,
+        "target": 4320,
+        "prefix_sha256": "5d43753e7c631ca8b373e101bcaccde4a8f4e29ffc1a560a4397030ce3bd5a8d"
+      }
+    }
+  },
+  {
+    "corpus": "wiki",
+    "doc": 255,
+    "char": 7728,
+    "article_sha256": "9728220d1899e712edaeaf59d1d1b462e7c606e4d30cc4f12c5c3f81d392a3ea",
+    "models": {
+      "pythia": {
+        "position": 1672,
+        "target": 31175,
+        "prefix_sha256": "1969f0a56c7db597ffe2091b0df630bc66743112c36ff77c863d0791c036a8ce"
+      },
+      "opt": {
+        "position": 1671,
+        "target": 33110,
+        "prefix_sha256": "32ddfdad4b36039f10eda2553c2fe0a3289197139527523a514bebef90699bd8"
+      },
+      "smol": {
+        "position": 1858,
+        "target": 24990,
+        "prefix_sha256": "6bdb327d2a8b8e123f8ccac173fcea65a317c4a52a7eb15c0738bd14e1514208"
+      }
+    }
+  },
+  {
+    "corpus": "wiki",
+    "doc": 102,
+    "char": 10764,
+    "article_sha256": "36cd579f1005597f846d0517115c43b830a54e5b444d68dcc81b12f6921e480a",
+    "models": {
+      "pythia": {
+        "position": 2461,
+        "target": 1639,
+        "prefix_sha256": "108fa8fb66580c52fb165c66da73232c294f32c0c53203ddac6ee561ce910b94"
+      },
+      "opt": {
+        "position": 2419,
+        "target": 2893,
+        "prefix_sha256": "538b3239c59e7a8aeb0341816b9f7a8b35d54c837a84c5a6d6e98654bf6d216f"
+      },
+      "smol": {
+        "position": 2527,
+        "target": 1661,
+        "prefix_sha256": "1e9bdb44fc4d1845877688484a75e26bc3ce8f9bf5a811bbbe670dac9a481d4a"
+      }
+    }
+  },
+  {
+    "corpus": "wiki",
+    "doc": 414,
+    "char": 17180,
+    "article_sha256": "2cf2b61473803e586f3a2ad7c9f358a92f313b6db736eab5e8c96f82aac041fc",
+    "models": {
+      "pythia": {
+        "position": 3675,
+        "target": 2572,
+        "prefix_sha256": "5212c55d4bbabd50e28c7870bca1b9894a1d62b0190d31c868390076a0c4356c"
+      },
+      "opt": {
+        "position": 3640,
+        "target": 712,
+        "prefix_sha256": "4e161c21bf84a691620210e3a1c7e740283a2d994da85960d544edf2f7006ebf"
+      },
+      "smol": {
+        "position": 4065,
+        "target": 2081,
+        "prefix_sha256": "022ac624df59d3d7d3755541e2766aa48b7acfd3728c9ee944b24313996271bf"
+      }
+    }
+  },
+  {
+    "corpus": "wiki",
+    "doc": 136,
+    "char": 5919,
+    "article_sha256": "97a29eddbd260067446feb5f3c7949d2be08c7ae6f1deaa5f5c35caacde32c8f",
+    "models": {
+      "pythia": {
+        "position": 1137,
+        "target": 14874,
+        "prefix_sha256": "37947d3bd8e36cae59ee5c751b223c9cd39a48f08e306c955e63594aba16c794"
+      },
+      "opt": {
+        "position": 1135,
+        "target": 4033,
+        "prefix_sha256": "329848852c5e97bfc3d4ca906ef3caaa5598df472e6ea6127666aa97b57cbf46"
+      },
+      "smol": {
+        "position": 1231,
+        "target": 11916,
+        "prefix_sha256": "5ec26e996ea18c39a29513f8a14125a882b8554c497c3a4a7e4a0a72d27eecc3"
+      }
+    }
+  },
+  {
+    "corpus": "wiki",
+    "doc": 86,
+    "char": 4908,
+    "article_sha256": "47b8c9bd577ab2acc6579465f1e0de7deefdfc60c06c7cbe1c52f00c31434c9d",
+    "models": {
+      "pythia": {
+        "position": 1104,
+        "target": 3816,
+        "prefix_sha256": "340d51e716826815f7926447a322dcaae9f3a69bafa8e3e6bb74ab6a1b8e9a11"
+      },
+      "opt": {
+        "position": 1074,
+        "target": 24200,
+        "prefix_sha256": "f6ef679418f8aa39177f1182ce39216f403dd6bafe73e14c3803403227933a7e"
+      },
+      "smol": {
+        "position": 1205,
+        "target": 11630,
+        "prefix_sha256": "91ba4a09b5f6110b5a1be047cc09d4feb48c4615903220cc37ab8a548624d11e"
+      }
+    }
+  },
+  {
+    "corpus": "wiki",
+    "doc": 586,
+    "char": 10294,
+    "article_sha256": "d7dec17c1a26663ff17f4500eed3e8ffcd0a4d37d159fd532434ec863d7efcce",
+    "models": {
+      "pythia": {
+        "position": 2135,
+        "target": 273,
+        "prefix_sha256": "feff92917aee8973b8109cc5bd42ffa69255e03a048fdaa34dc3b7a4aa1eb4e1"
+      },
+      "opt": {
+        "position": 2112,
+        "target": 9,
+        "prefix_sha256": "35d2a21d9a497e3ab4537fc5dc5591a68b7d58a83f602c9dc19205eb11e07070"
+      },
+      "smol": {
+        "position": 2216,
+        "target": 282,
+        "prefix_sha256": "18f702f293113d9dbe173dd0202d8f11240ab177340d72c33806a508ba1517bb"
+      }
+    }
+  },
+  {
+    "corpus": "wiki",
+    "doc": 28,
+    "char": 13726,
+    "article_sha256": "2f6e7620e0d37a0fbbd3698b0dbf108aeef83e800321ab1071bb537d76835020",
+    "models": {
+      "pythia": {
+        "position": 2990,
+        "target": 20115,
+        "prefix_sha256": "8326b97f401ea19cc0c5196c5d2cbfe46a4b4e935541d5f7b2aea36eacf4480a"
+      },
+      "opt": {
+        "position": 2929,
+        "target": 12553,
+        "prefix_sha256": "9564929588376f9e9ae6fb86b456a8a68b3bf5c391c1543b5c39de0257962c03"
+      },
+      "smol": {
+        "position": 3066,
+        "target": 22555,
+        "prefix_sha256": "3dfadb836dd2dabe6ee277a9eb941eb86baa04fb747a314a88069c7089555a38"
+      }
+    }
+  },
+  {
+    "corpus": "wiki",
+    "doc": 573,
+    "char": 3276,
+    "article_sha256": "f01b00a93f7ed3820a0f7474aacb8fb1b9ac299455d03632d842e24c8610502a",
+    "models": {
+      "pythia": {
+        "position": 659,
+        "target": 754,
+        "prefix_sha256": "866d132dd4ee702e9fa60604e7177e9c54b2f83339c39f1ddb414144d8ed4d28"
+      },
+      "opt": {
+        "position": 661,
+        "target": 91,
+        "prefix_sha256": "b34861139981c7553bf920224828629903456cdfa370d1d4ce579fe610317e33"
+      },
+      "smol": {
+        "position": 679,
+        "target": 909,
+        "prefix_sha256": "39a6970947e18491b5d246d4418a91a8793debe4e2778dba74032523678c314c"
+      }
+    }
+  },
+  {
+    "corpus": "wiki",
+    "doc": 340,
+    "char": 7393,
+    "article_sha256": "ded45c97ca22d7f60736d362de6e841c8d495d53cd5f41ae5959208c05f45ab1",
+    "models": {
+      "pythia": {
+        "position": 1711,
+        "target": 496,
+        "prefix_sha256": "1c9fb3d180c5c54633c470eecd3dbffa021a2850e1f61026c4e778a991960c98"
+      },
+      "opt": {
+        "position": 1683,
+        "target": 96,
+        "prefix_sha256": "97a1cbf0b98a643fb4f0c81adb4aca35f8bc4462249afcc57a78f588a090eb62"
+      },
+      "smol": {
+        "position": 1857,
+        "target": 533,
+        "prefix_sha256": "826bf8110f336d756d9f200e3a901e71646fd5f571e583af82a18fc278c46362"
+      }
+    }
+  },
+  {
+    "corpus": "wiki",
+    "doc": 12,
+    "char": 1307,
+    "article_sha256": "5f1547f357c3afb382af164abeb9fd1ebda68531e91a4855cdc57250a67c5ab3",
+    "models": {
+      "pythia": {
+        "position": 293,
+        "target": 1294,
+        "prefix_sha256": "c7c69b80290331f9be52fc4e46853d5e38bcbc6d265498143807833f405ed4d5"
+      },
+      "opt": {
+        "position": 288,
+        "target": 1698,
+        "prefix_sha256": "b5a9f56be1c0db089f4d4932ba18b4809f31ba45010f2953945252e507874d18"
+      },
+      "smol": {
+        "position": 309,
+        "target": 1053,
+        "prefix_sha256": "e01ce5fd04920aa5a0c89c44164ce5d76904b10434b50a81c6651b18359034bd"
+      }
+    }
+  },
+  {
+    "corpus": "wiki",
+    "doc": 117,
+    "char": 8136,
+    "article_sha256": "fec297848826b208b49f206d38e9ddcfdbfca7d29a5d22a4258c36adb0e167be",
+    "models": {
+      "pythia": {
+        "position": 1855,
+        "target": 253,
+        "prefix_sha256": "bbc2e269dcb57735a6abed92c7ccffdf261168a41114cb70d6f6b612caac700d"
+      },
+      "opt": {
+        "position": 1824,
+        "target": 5,
+        "prefix_sha256": "31b8f25d73581fb85883b4db328bebaba8a13edd219229c60927ddda38050508"
+      },
+      "smol": {
+        "position": 2114,
+        "target": 260,
+        "prefix_sha256": "0cbf21abafd21794c41f85dc847b2eb2fa6c83be67d340f40fa42c76b2609348"
+      }
+    }
+  },
+  {
+    "corpus": "wiki",
+    "doc": 464,
+    "char": 4646,
+    "article_sha256": "36ac8e25692cb4a8e598ea993d6b9c228e82ed2b0d4c766b4b0300b3ef4a8c8a",
+    "models": {
+      "pythia": {
+        "position": 1030,
+        "target": 253,
+        "prefix_sha256": "42525589e59fdc1401e0420a148e4887d91d1eb410f8b3b08922ecfbff73ed97"
+      },
+      "opt": {
+        "position": 1019,
+        "target": 5,
+        "prefix_sha256": "1b30f32759cf94bfaac234e061904387975e1288dbf7e4e8b939980ee5336c75"
+      },
+      "smol": {
+        "position": 1175,
+        "target": 260,
+        "prefix_sha256": "c5d06fbe813c778f8b8b70886bc37ce52bde3ae14944e0682692f616e6b0d60b"
+      }
+    }
+  },
+  {
+    "corpus": "wiki",
+    "doc": 360,
+    "char": 8784,
+    "article_sha256": "8c3bc4207e5196b0e7ddd471c3aab9058b2609fe68e627b3249587da6bdbef1c",
+    "models": {
+      "pythia": {
+        "position": 1806,
+        "target": 281,
+        "prefix_sha256": "58680c135ec3a6292b3c8a67750ea6a926d1fa600f0a453ee3c63c71585ca35b"
+      },
+      "opt": {
+        "position": 1787,
+        "target": 7,
+        "prefix_sha256": "c4dae34870ede009ab7cf91156b5e4f54a279b453be054e0e202f6d468080def"
+      },
+      "smol": {
+        "position": 1887,
+        "target": 288,
+        "prefix_sha256": "87994e3d2522220107186f1e533185e66db128ba309a47a8b6b02441be49e821"
+      }
+    }
+  },
+  {
+    "corpus": "wiki",
+    "doc": 371,
+    "char": 3647,
+    "article_sha256": "87e8f5911842dc7136fb5c70ba1a8616d4d6377f718bfd1615c0bc09d0ae1ccb",
+    "models": {
+      "pythia": {
+        "position": 735,
+        "target": 651,
+        "prefix_sha256": "84b6d4e1a65e316ec051ab1835586e72343ec3ad4319441149e080793d343177"
+      },
+      "opt": {
+        "position": 740,
+        "target": 74,
+        "prefix_sha256": "7ede4cf1b913e0fac9c7cae68bb267b72c2910a4992bad4999115ab8bd711945"
+      },
+      "smol": {
+        "position": 774,
+        "target": 736,
+        "prefix_sha256": "7d9453b097028b061259b811700d883b3e10243fc2bd4126ea765c114541becf"
+      }
+    }
+  },
+  {
+    "corpus": "wiki",
+    "doc": 535,
+    "char": 5817,
+    "article_sha256": "f22060a5c9dd7b4aa64006394cb87393c8d0f7f2bd3a03c4d1ba4f4700128500",
+    "models": {
+      "pythia": {
+        "position": 1333,
+        "target": 8105,
+        "prefix_sha256": "2e8c5e7d3a43d5c025ca56f5aa45bf301b315ac08a941f8b1574f5f36dbcf88e"
+      },
+      "opt": {
+        "position": 1340,
+        "target": 7886,
+        "prefix_sha256": "45ab1a5a10e90190be209f3d37c263a8f86e9eab609f3d49978e5fca223dbaf3"
+      },
+      "smol": {
+        "position": 1363,
+        "target": 5193,
+        "prefix_sha256": "a5dc12f1a529e49299f3201cb8f733c3e39b1dd8243f7645f28825f868e1fd8b"
+      }
+    }
+  },
+  {
+    "corpus": "news",
+    "doc": 7243,
+    "char": 4005,
+    "article_sha256": "47ed0ca50c5a289a2ae88c000f8fa54372e053b5539c851f55acfe161b47057b",
+    "models": {
+      "pythia": {
+        "position": 842,
+        "target": 1912,
+        "prefix_sha256": "5cb697a78e228272deb5ec3564779eee1e01303a5d323381e0e1f6d2ba3c7d1c"
+      },
+      "opt": {
+        "position": 835,
+        "target": 351,
+        "prefix_sha256": "ac797c22d6b8748cc3028d2c1c68ca09784ee6831fcc2df9275f2ff7557c7463"
+      },
+      "smol": {
+        "position": 911,
+        "target": 3763,
+        "prefix_sha256": "1226af842e536ddb9809497bba513795b2636b027191131741a41943ac4d7955"
+      }
+    }
+  },
+  {
+    "corpus": "news",
+    "doc": 7223,
+    "char": 3148,
+    "article_sha256": "5f5e6b2c6c984af39a7eee8958282a478db971da60440e313f18463666dfbace",
+    "models": {
+      "pythia": {
+        "position": 697,
+        "target": 617,
+        "prefix_sha256": "3a807318b103cee7cd3c2d3978425efa38a00c8a893c6f05ac11c31f47c4fc20"
+      },
+      "opt": {
+        "position": 688,
+        "target": 69,
+        "prefix_sha256": "1f3a40d5584f905383e93644ab8d70172162457f6165d0daa3284492c69119c7"
+      },
+      "smol": {
+        "position": 710,
+        "target": 874,
+        "prefix_sha256": "f6c20c74e9b25ca04d3e5d43c13b2feb5a3bdae6a0c73c82bdc37eb245a64a78"
+      }
+    }
+  },
+  {
+    "corpus": "news",
+    "doc": 7401,
+    "char": 3997,
+    "article_sha256": "d4799f17ab2031b06a42b0c215348eace62cd9cb15ddfb27bc8bfaf33496a761",
+    "models": {
+      "pythia": {
+        "position": 830,
+        "target": 27283,
+        "prefix_sha256": "08fc85ad0658171ec67bcdc1e6f1f7fdc9e6c35bc60f6e71016728017ed86529"
+      },
+      "opt": {
+        "position": 825,
+        "target": 6541,
+        "prefix_sha256": "a7cbd57d94520ed21f7328dfdcf1d39213125a483096f30aa87e4f606fa45de5"
+      },
+      "smol": {
+        "position": 841,
+        "target": 15274,
+        "prefix_sha256": "62ddb18391e9e55bc95fcf938672683aa5f8a41108a88961788423edb973e677"
+      }
+    }
+  },
+  {
+    "corpus": "news",
+    "doc": 5366,
+    "char": 1988,
+    "article_sha256": "29ac042ad15ceab521a5fd3c36c68b636f3aa37d0455de0df59fcecad9dc79fe",
+    "models": {
+      "pythia": {
+        "position": 407,
+        "target": 380,
+        "prefix_sha256": "da277bac205413c9aba983ff353b65062136f56189492063f1e75544a1c2b635"
+      },
+      "opt": {
+        "position": 410,
+        "target": 20,
+        "prefix_sha256": "50d5552ab947fc789c287894b14e789262c4900456b11522924560ee441e862f"
+      },
+      "smol": {
+        "position": 454,
+        "target": 378,
+        "prefix_sha256": "937d123c95e0f1af76bd6f9628808825ed89eafc0e26ab0dc01b8cb04b78d225"
+      }
+    }
+  },
+  {
+    "corpus": "news",
+    "doc": 635,
+    "char": 2680,
+    "article_sha256": "f9c80018b97b02f0436ba78fd4134c7e242b9d1bc72ed32d2e517bdc80bd12ec",
+    "models": {
+      "pythia": {
+        "position": 558,
+        "target": 496,
+        "prefix_sha256": "763122d3238a14ccbc91fa815471cf41c2c567f7eced2de91aa19708b9fb0e2c"
+      },
+      "opt": {
+        "position": 545,
+        "target": 96,
+        "prefix_sha256": "679c179b75d7b93d68c8a05a936a8872a5e5393739e6c96e2d40e90c5fa7a36c"
+      },
+      "smol": {
+        "position": 575,
+        "target": 533,
+        "prefix_sha256": "4bd5e815214c57ad68a7033ea4eefc8bcaf86bed7cec32add98c199a4cc15c21"
+      }
+    }
+  },
+  {
+    "corpus": "news",
+    "doc": 5368,
+    "char": 1679,
+    "article_sha256": "30147b3239662abe2b25316e9136e06c8d0cd978f33a46b8b3dccefe02e9d3dd",
+    "models": {
+      "pythia": {
+        "position": 356,
+        "target": 812,
+        "prefix_sha256": "7734b1d7706c74127a1c1a48b6c8c71e7967d89afd165b72bb83a85c5b4285b3"
+      },
+      "opt": {
+        "position": 348,
+        "target": 115,
+        "prefix_sha256": "8ddd315d7a8335a68a6760ae4a009d82f8355d7ee9c348972c6f0f9a4865e862"
+      },
+      "smol": {
+        "position": 379,
+        "target": 856,
+        "prefix_sha256": "3712d37cfc0d6ffb0caabc4a56d4c07c1eb5492d13af3e7040a2bfe3b94508d0"
+      }
+    }
+  },
+  {
+    "corpus": "news",
+    "doc": 3099,
+    "char": 2394,
+    "article_sha256": "c61d699f8b77c8aa25994f7a11c8b081636464c9e73c3151f42d448ac81899c0",
+    "models": {
+      "pythia": {
+        "position": 483,
+        "target": 6191,
+        "prefix_sha256": "ecbe4d54b15876560d7b24d91a274d22324f547fa5297ca0a52e8d814ecd3bed"
+      },
+      "opt": {
+        "position": 472,
+        "target": 31294,
+        "prefix_sha256": "1a5a6cbe29dc926a518d986da79061442d5f16de62e10fd375d6d153a172c25f"
+      },
+      "smol": {
+        "position": 479,
+        "target": 31193,
+        "prefix_sha256": "b6c4142b7839ed2edeee85587a9df2529493080573b64dbfd9bb616a5b49e1b2"
+      }
+    }
+  },
+  {
+    "corpus": "news",
+    "doc": 8669,
+    "char": 2822,
+    "article_sha256": "750fcd9d48c7dfe969dda9dbd08a0cb4937ef307f31bc7bf7824db13e0e18128",
+    "models": {
+      "pythia": {
+        "position": 601,
+        "target": 2305,
+        "prefix_sha256": "44a1197f99b260a6a8043878d522bfe7f6c82b22c2c4dc40d1b9b864722706d2"
+      },
+      "opt": {
+        "position": 582,
+        "target": 427,
+        "prefix_sha256": "9e77e612d4c4f575f84dc6f5318f648d11752598f99fd11d3a485682b3a5bfde"
+      },
+      "smol": {
+        "position": 606,
+        "target": 4994,
+        "prefix_sha256": "dea19b220df32fefe79aa47a719e08e8a4358f43661601d41bbeb74194ee8148"
+      }
+    }
+  },
+  {
+    "corpus": "news",
+    "doc": 4601,
+    "char": 1562,
+    "article_sha256": "55dbdbbe80e1cfb1fc904deec3cc3343b2c46c8fffb546cfe87dbf0c1a2e7008",
+    "models": {
+      "pythia": {
+        "position": 345,
+        "target": 2994,
+        "prefix_sha256": "61774e9b1bc5344d41e300524aba0cc836606ce5569dee828a61dc5f3a0e457b"
+      },
+      "opt": {
+        "position": 341,
+        "target": 1003,
+        "prefix_sha256": "5e52e28fa9a1e1d8419d5d219a5cfad92e94e67f1a783a43e41ed893c6110d08"
+      },
+      "smol": {
+        "position": 343,
+        "target": 3930,
+        "prefix_sha256": "dd6167dd74708e23d39caebb3c089d48f9b0243d111fd1e0e33a381a0210f9cb"
+      }
+    }
+  },
+  {
+    "corpus": "news",
+    "doc": 7932,
+    "char": 4832,
+    "article_sha256": "6c75e79ce2af8f79ed69c41c791ebf2c2fbb0353103a40153dcf7d6ab2203581",
+    "models": {
+      "pythia": {
+        "position": 1085,
+        "target": 327,
+        "prefix_sha256": "b6a9e5edff33d8359bcce30a587109463f517347faa41761d3dba48aa4395ad3"
+      },
+      "opt": {
+        "position": 1048,
+        "target": 15,
+        "prefix_sha256": "3c733724958e489d27d759da60cbad36c94d610386d57fabab6dba116a615ec5"
+      },
+      "smol": {
+        "position": 1159,
+        "target": 335,
+        "prefix_sha256": "2ded97fc48b90d8c77eb55eb6422debf9bbe942761ce7cbfdb1d97d100613a2d"
+      }
+    }
+  },
+  {
+    "corpus": "news",
+    "doc": 4008,
+    "char": 3673,
+    "article_sha256": "d6c66f3cf30f49928d177827dc1f5b8fdfaf5de2190054e7d09235a1a1340507",
+    "models": {
+      "pythia": {
+        "position": 822,
+        "target": 7016,
+        "prefix_sha256": "8067b71e20a1a22be8b6fe4840fec65c77fd62cf764a434770532dc481546c7b"
+      },
+      "opt": {
+        "position": 812,
+        "target": 6661,
+        "prefix_sha256": "67c6de0500c60ae6f0f702d6383cd8607312d3a27bddf703ecf1e9e581eb68e8"
+      },
+      "smol": {
+        "position": 867,
+        "target": 22657,
+        "prefix_sha256": "809079c0f9d0560036748fb2c620132c6023da5bc12f9a614e4bea0787de6368"
+      }
+    }
+  },
+  {
+    "corpus": "news",
+    "doc": 7660,
+    "char": 4318,
+    "article_sha256": "cee6b235408af225c91b8963fb16d3aa5f0737a9b384960a187fd3178287185d",
+    "models": {
+      "pythia": {
+        "position": 1027,
+        "target": 5863,
+        "prefix_sha256": "1938c07e754d78c522f7dc6cf9cfe107e793f0638085564b16564bca2b85f57f"
+      },
+      "opt": {
+        "position": 992,
+        "target": 3105,
+        "prefix_sha256": "3df33c3d2dafa8bdedb676b182af050d79e4a39a5bcf14719090dabd538c891e"
+      },
+      "smol": {
+        "position": 1041,
+        "target": 5445,
+        "prefix_sha256": "d35334ccb358e09c5240bc2bddf843f46ee9c75ae9520f043e56f28e5f8cfabf"
+      }
+    }
+  },
+  {
+    "corpus": "news",
+    "doc": 2507,
+    "char": 2451,
+    "article_sha256": "cfc33b3d112a98860cfb4e0cafe36a296271ec803a06e28466e1fd11509cff2d",
+    "models": {
+      "pythia": {
+        "position": 547,
+        "target": 14512,
+        "prefix_sha256": "803f69830330e6fe343e5bd958b2ba57ac98054bcd2833a5e291aece5d19990c"
+      },
+      "opt": {
+        "position": 535,
+        "target": 3255,
+        "prefix_sha256": "dbf3101602694690eb687c9160ec7a1ffac9a7f3e0343bb581f8efbb820bbf8c"
+      },
+      "smol": {
+        "position": 557,
+        "target": 8033,
+        "prefix_sha256": "a9751eae69b1e673af1068651af2e451e0c9f01e528bd5e1b94dc853edc77a07"
+      }
+    }
+  },
+  {
+    "corpus": "news",
+    "doc": 10990,
+    "char": 1425,
+    "article_sha256": "1f8b59e6b74d136995d3ba0865c4299e42ef013f9dee16831dc872dac2c48aed",
+    "models": {
+      "pythia": {
+        "position": 277,
+        "target": 4657,
+        "prefix_sha256": "59e9890928f915c56be95981a17283617c79786277b1b0143fac30978831d4fd"
+      },
+      "opt": {
+        "position": 274,
+        "target": 1400,
+        "prefix_sha256": "721d49b3f0501ee52f9cdc2fd23f8e6701039254a283a5fab386ef8660de12c3"
+      },
+      "smol": {
+        "position": 292,
+        "target": 4249,
+        "prefix_sha256": "e708eea7e21ed51b4e003911057ce31c6ba0f39853b6af8226e6285609d2bfcd"
+      }
+    }
+  },
+  {
+    "corpus": "news",
+    "doc": 9677,
+    "char": 1221,
+    "article_sha256": "b7f89b1d250cf0e6a84c02f53f9294db1ffc933acb5343252c83b290ddfd6749",
+    "models": {
+      "pythia": {
+        "position": 269,
+        "target": 1445,
+        "prefix_sha256": "daa9d1e6e7451ccc7e1104cad2d1728b7918f1e4fbdce5abba84dcca895d818e"
+      },
+      "opt": {
+        "position": 257,
+        "target": 1808,
+        "prefix_sha256": "d159256cdbfeaa531bbe077746fc27a8045953a6121ffa8619f77cf6998f0f9b"
+      },
+      "smol": {
+        "position": 262,
+        "target": 984,
+        "prefix_sha256": "8f6bd4412b7faa78c96da2e95caac3e9fe695b7ea67bc5ed9fae90ee0b7fc5cb"
+      }
+    }
+  },
+  {
+    "corpus": "news",
+    "doc": 7590,
+    "char": 3695,
+    "article_sha256": "bce8e72482d9fb1ba8cf62f1b083d21943189938b68eb56e3a4cfc7e3290a1ed",
+    "models": {
+      "pythia": {
+        "position": 791,
+        "target": 253,
+        "prefix_sha256": "8cf6ce9937b02ab7e9ffddba0591b39649ed718637f464b29662cddeeda4b4a8"
+      },
+      "opt": {
+        "position": 788,
+        "target": 5,
+        "prefix_sha256": "69aa8b74c156c56af8424614a9d151232b00c8d30aab42309b006a16086480a5"
+      },
+      "smol": {
+        "position": 870,
+        "target": 260,
+        "prefix_sha256": "82f2f58c5b6c584a296e2f5ba4a1c95d39815f383740608b9fb720508d99716f"
+      }
+    }
+  },
+  {
+    "corpus": "news",
+    "doc": 4710,
+    "char": 1937,
+    "article_sha256": "9aaa4ee8586916d84a8234b30c42b5a2415fa4a7bbd848a94b206e0a67e24ade",
+    "models": {
+      "pythia": {
+        "position": 419,
+        "target": 273,
+        "prefix_sha256": "54bdf8e84e8887dbc66bdc3cb979360f891aff2375dc493bc674055286d80ae9"
+      },
+      "opt": {
+        "position": 416,
+        "target": 9,
+        "prefix_sha256": "1dfa3a1a8ddeabcaa7f9f24096134886c1dbd8267d637671b5182d4822336af9"
+      },
+      "smol": {
+        "position": 425,
+        "target": 282,
+        "prefix_sha256": "daf886eb4ee2c822f213789a84fab8e0b7565c1a5b955141ee1aa33d37470572"
+      }
+    }
+  },
+  {
+    "corpus": "news",
+    "doc": 205,
+    "char": 1261,
+    "article_sha256": "8692085996ec398433f16e7bd768d4a268868ab96c5591c4c5c305a955c6065a",
+    "models": {
+      "pythia": {
+        "position": 295,
+        "target": 347,
+        "prefix_sha256": "68731d8edf1bfed075c63ff9dcd888525bbfee3a6106cd27c18553738fbc3815"
+      },
+      "opt": {
+        "position": 286,
+        "target": 25,
+        "prefix_sha256": "b54629aa43c42c9bf637382aaf4727f4f2a005febdc18b7f4fa6ede76a9df6d2"
+      },
+      "smol": {
+        "position": 298,
+        "target": 347,
+        "prefix_sha256": "4bc42fdb1a03ea8beed7113e36a3b321511a4f801638cb8283d8153323040995"
+      }
+    }
+  },
+  {
+    "corpus": "news",
+    "doc": 10612,
+    "char": 3657,
+    "article_sha256": "c0a2652ea1e60f93ea1a992122055edeab47e433caec646056ea006ff159fff6",
+    "models": {
+      "pythia": {
+        "position": 768,
+        "target": 6858,
+        "prefix_sha256": "99098ffe96a87b596de9efa6ac65edc9b30cbb7e8897916905f99ac02ba3a03c"
+      },
+      "opt": {
+        "position": 742,
+        "target": 1928,
+        "prefix_sha256": "0c6e2894f1e18fb6c439bdcb0619dde508986fac2542aaa38bd7b4df1b6fce3d"
+      },
+      "smol": {
+        "position": 805,
+        "target": 4516,
+        "prefix_sha256": "602878407d05334ebdcfc61a458a4e46dfea9544692b4473470beb48155076e6"
+      }
+    }
+  },
+  {
+    "corpus": "news",
+    "doc": 4513,
+    "char": 2053,
+    "article_sha256": "a72ddd75b1ead2ef450cf4f0b919326fc1fe28dad24af26a4149bb26ffabbf99",
+    "models": {
+      "pythia": {
+        "position": 432,
+        "target": 259,
+        "prefix_sha256": "9f267fa2337009fd368887623ef52a067627f1b73e6d9de760ef986ea2e4c134"
+      },
+      "opt": {
+        "position": 416,
+        "target": 10331,
+        "prefix_sha256": "25cfaabe8c7dee65178ed08b94b3115e5776c01b60015cd96a2bad4d9b7db036"
+      },
+      "smol": {
+        "position": 442,
+        "target": 267,
+        "prefix_sha256": "c1c91a839db9fd1032b8390983047f36856e49d845ecc20e7e0c9ff9a51bb381"
+      }
+    }
+  },
+  {
+    "corpus": "news",
+    "doc": 5137,
+    "char": 4316,
+    "article_sha256": "930f13ff5445f36be0137b542ee0d98ccb1cf379ee12e4a6b002a205b2a73b23",
+    "models": {
+      "pythia": {
+        "position": 986,
+        "target": 20374,
+        "prefix_sha256": "acae3a20e8abc4240cd6a1a64f9d344f2ff94bcb5c62e55a28e20492b3589dd2"
+      },
+      "opt": {
+        "position": 957,
+        "target": 4968,
+        "prefix_sha256": "a82fcba937884feb840f7aa370f250bfa613dd81bb0a2531a99183bb9eef2cc3"
+      },
+      "smol": {
+        "position": 1007,
+        "target": 15273,
+        "prefix_sha256": "55cabeb5b88b48b34ff011e5a2576ad18ccb577373ddcef3298cd317d11236ce"
+      }
+    }
+  },
+  {
+    "corpus": "news",
+    "doc": 10851,
+    "char": 1081,
+    "article_sha256": "478179f0f992cd98457ea0be798afef3428ccde4a7237f0124761605143654b6",
+    "models": {
+      "pythia": {
+        "position": 264,
+        "target": 273,
+        "prefix_sha256": "211a96c6e41e97630cfdc8c8713354b9c7650a59cae0b685de3e7911b2edeb4f"
+      },
+      "opt": {
+        "position": 261,
+        "target": 9,
+        "prefix_sha256": "bd5a46f1a21294825edeec5e54faa86be041633f155578656c166c8ce7ae5310"
+      },
+      "smol": {
+        "position": 268,
+        "target": 282,
+        "prefix_sha256": "bd0aee979a586e17d1133691521e700841425fb72f0cde4c9f4297806ff28651"
+      }
+    }
+  },
+  {
+    "corpus": "news",
+    "doc": 9378,
+    "char": 3302,
+    "article_sha256": "140a3f19e8d78a7482696ad0e137d363c1b8e1dadf85ccae704158281098f9f2",
+    "models": {
+      "pythia": {
+        "position": 774,
+        "target": 619,
+        "prefix_sha256": "a74a291c5bb3e7e98c549ec0d419c04e9a4cd69a03b1d72163cd204aa30dba95"
+      },
+      "opt": {
+        "position": 755,
+        "target": 127,
+        "prefix_sha256": "506d5a137b976def711f48a5c5e1ca4207d5e92e116189b991fcdfcb014fe5eb"
+      },
+      "smol": {
+        "position": 809,
+        "target": 957,
+        "prefix_sha256": "508cf0ed8dad82cefc1789dd17c2de6767747eb6994800ce73d46c491499e311"
+      }
+    }
+  },
+  {
+    "corpus": "news",
+    "doc": 6978,
+    "char": 4470,
+    "article_sha256": "6a19c0612ce8e6028df092f2c6bfb7c16b47bf65e8749500bb54319046908cf1",
+    "models": {
+      "pythia": {
+        "position": 979,
+        "target": 697,
+        "prefix_sha256": "f90f22de3457df44342440be21a754d551995d2a36a307be60a0e79b3cc67960"
+      },
+      "opt": {
+        "position": 948,
+        "target": 63,
+        "prefix_sha256": "0a3615b82b8ad5e2f6257d438083408a28c16fc545072719fac743821f523dbe"
+      },
+      "smol": {
+        "position": 995,
+        "target": 624,
+        "prefix_sha256": "2da6958ec602dbbdef71dceb1c7263e6124cf8b512df0dbfab25170da0f5fed8"
+      }
+    }
+  },
+  {
+    "corpus": "news",
+    "doc": 1359,
+    "char": 1209,
+    "article_sha256": "fd025f7b9936cf29ffd8d20f9cff9c8fe7a9460608ff9ffb80d938ce7f37a529",
+    "models": {
+      "pythia": {
+        "position": 278,
+        "target": 253,
+        "prefix_sha256": "79ab4b12172aacd2c5176acdf149f2097bfc1dc32baadc66451fd19992d09f92"
+      },
+      "opt": {
+        "position": 262,
+        "target": 5,
+        "prefix_sha256": "593a2ad23e107d6461287dd46411d3557214e83aea28d4419d8214844af03235"
+      },
+      "smol": {
+        "position": 279,
+        "target": 260,
+        "prefix_sha256": "9d2bb203601746d84ff07863991003b50a9ece8a514e73418167f9eda0cee035"
+      }
+    }
+  },
+  {
+    "corpus": "news",
+    "doc": 10368,
+    "char": 1383,
+    "article_sha256": "75a1111fc0456025f72e303c5dab7141c76ede10c96585a66302be206038713c",
+    "models": {
+      "pythia": {
+        "position": 313,
+        "target": 5769,
+        "prefix_sha256": "d4c571d531523e1d428250567a8ff3bdb55f3a013f8cc0998d64d732ab5524da"
+      },
+      "opt": {
+        "position": 310,
+        "target": 1960,
+        "prefix_sha256": "ccb798c23b8c9c1f11f7b9c45105c741041a2b149eea2a3064877ea563ae6fc2"
+      },
+      "smol": {
+        "position": 324,
+        "target": 5457,
+        "prefix_sha256": "251ba501575b7ec118df2787b58c47cc6bb9af6d380d0aaab69d007d3341aadd"
+      }
+    }
+  },
+  {
+    "corpus": "news",
+    "doc": 7002,
+    "char": 1896,
+    "article_sha256": "25e0c17d97f624cad8ebf02e6e66f4d432e9c1a5841b4510d5d85bed528bf46b",
+    "models": {
+      "pythia": {
+        "position": 446,
+        "target": 275,
+        "prefix_sha256": "484743b9000e589eb567610351bcef1f729bb5f15a6ee996faccf54f1cac4870"
+      },
+      "opt": {
+        "position": 432,
+        "target": 11,
+        "prefix_sha256": "6d5ecc4bd6c6313d630cd0d25e848ae610e916daa29e809a5a1d18d63f3ae674"
+      },
+      "smol": {
+        "position": 453,
+        "target": 281,
+        "prefix_sha256": "74cb412e2e281dac3bbf3f34c398aaed1efbbe47fabcbce9e2d1d5bf867cd808"
+      }
+    }
+  },
+  {
+    "corpus": "news",
+    "doc": 8597,
+    "char": 2726,
+    "article_sha256": "1351914cc0a921b5a03e698cdc8a411189d67579ecaaf7f2b149a9132633ff62",
+    "models": {
+      "pythia": {
+        "position": 544,
+        "target": 17552,
+        "prefix_sha256": "04582074cf83bfe925ef37c8b5e91d545bb9056e21bc3067a53a121f4bc953f2"
+      },
+      "opt": {
+        "position": 534,
+        "target": 7824,
+        "prefix_sha256": "e821dd01ea06d9f6d3dd8e45afe369e389bac1789adf8f561a9f2d9291e04fc9"
+      },
+      "smol": {
+        "position": 558,
+        "target": 19773,
+        "prefix_sha256": "849ec744ed3bdd8d7c8789b7f1e8257ae9338bc0e63213e595c0cf61bbf62530"
+      }
+    }
+  },
+  {
+    "corpus": "news",
+    "doc": 4639,
+    "char": 2143,
+    "article_sha256": "0e54ec58155ed906913605dacf1bc354def8c5693e428fd1ec8fe5c5968682e4",
+    "models": {
+      "pythia": {
+        "position": 477,
+        "target": 281,
+        "prefix_sha256": "36557a2ed5f993f7e8fc432793fc67a12bf3b96bb7f068599b8691a8b16adb0b"
+      },
+      "opt": {
+        "position": 468,
+        "target": 7,
+        "prefix_sha256": "fd6e025b5cec8b4d47f84d338f5c4b7efb71440fe7f5d0a975696097a1db864e"
+      },
+      "smol": {
+        "position": 469,
+        "target": 288,
+        "prefix_sha256": "83780be4b1a35a1397000775e1d20b402b24634b234d2d9d1c1305f2026ba54e"
+      }
+    }
+  },
+  {
+    "corpus": "news",
+    "doc": 1660,
+    "char": 3053,
+    "article_sha256": "efdadfb9e74bdd7fe81fd64feb8a30f965caf730ddc6b4be915dc3985afe849b",
+    "models": {
+      "pythia": {
+        "position": 719,
+        "target": 285,
+        "prefix_sha256": "c52e7568bcd917c6fee02fa7bd61d9bcb82264e1878b15c14f12c59bc257f415"
+      },
+      "opt": {
+        "position": 710,
+        "target": 8,
+        "prefix_sha256": "cdb3a8314883e54a527da1ca55939f553f1f6f99f04e10b27d75fb85a0e1b24d"
+      },
+      "smol": {
+        "position": 784,
+        "target": 284,
+        "prefix_sha256": "574172209e5e43a402eedd509d1e585f690b98a762be3fb406aabc7609ddd7fd"
+      }
+    }
+  },
+  {
+    "corpus": "news",
+    "doc": 2099,
+    "char": 1159,
+    "article_sha256": "cdfeb46a338fe88212b21af61bd3d08383c741ecbf7ab3894eed64b28ccae55b",
+    "models": {
+      "pythia": {
+        "position": 275,
+        "target": 7017,
+        "prefix_sha256": "ede51f180d74b65f8bec1860e3e4d02434b73fa1ef5ca3e9b8d0e748e8c29841"
+      },
+      "opt": {
+        "position": 261,
+        "target": 2289,
+        "prefix_sha256": "f126905c22e4f7faa826642a4180eb1397b0de50a0437d0ffb48f5cc03c53921"
+      },
+      "smol": {
+        "position": 284,
+        "target": 8427,
+        "prefix_sha256": "cdbbd13e0ef236f202053072bef936ca39ecefd6bd6f3be84b96cedb3a22a2cc"
+      }
+    }
+  },
+  {
+    "corpus": "news",
+    "doc": 652,
+    "char": 1527,
+    "article_sha256": "84faef64ef28b5ec7b7be0e7b659cbbc27ed4f1db32d1617d14a75e639056970",
+    "models": {
+      "pythia": {
+        "position": 332,
+        "target": 2908,
+        "prefix_sha256": "85b63251e89162beaaf868c4b41912e4893677dfd3b34c293008d13a9411359c"
+      },
+      "opt": {
+        "position": 320,
+        "target": 1165,
+        "prefix_sha256": "9df8badfb215f1671b01ebd92101e404b16dfe4d210a351fb8e29224eb6ec786"
+      },
+      "smol": {
+        "position": 345,
+        "target": 3249,
+        "prefix_sha256": "dfa6fa4856f6123ed639272effb7f45115a67755cbf1c88020afa4215a8d697e"
+      }
+    }
+  }
+]
