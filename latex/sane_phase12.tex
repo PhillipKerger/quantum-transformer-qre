@@ -1,0 +1,160 @@
+\clearpage
+\section{When does a query advantage survive data access?}
+\label{sec:sane12}
+For a single attention row, the score range determines the worst-case
+number of queries under ideal access. An implementation must also supply
+those queries, maintain the cache and return the required output.
+We separate the oracle result from the cost of the specific lookup
+schedule and the predictive quality of a simulated readout.
+\subsection{Query complexity of one attention row}
+Let $N\ge1$, $z_i\in[L,U]$, $\|v_i\|_2\le1$, and
+\[
+  \mu=\frac{\sum_i e^{z_i}v_i}{\sum_i e^{z_i}},\qquad
+  R=U-L,\qquad M=\min\{N,e^R\}.
+\]
+The interval is public. A query returns the finite encoding of one pair
+$(z_i,v_i)$ or applies the reversible XOR oracle for the same record.
+We count inverse calls and allow free arithmetic. The algorithm receives
+no data-dependent advice. The endpoints are representable.
+
+\paragraph{Proposition.}
+For a classical vector output with Euclidean error at most $1/8$ and
+success probability at least $2/3$ on each input, the worst-case randomized
+and quantum query complexities are $\Theta(M)$ and $\Theta(\sqrt M)$.
+
+\paragraph{Upper bounds.}
+Given $B\ge\max_i z_i$, accept a uniform index with probability $e^{z_i-B}$.
+Success has probability $a=\sum_i e^{z_i}/(Ne^B)$ and yields the desired
+softmax law. For $s=1024$ independent successes the sample mean has
+mean squared error at most $1/s$, so its error exceeds $1/16$ with
+probability at most $1/4$. If $e^R\le N$, using $B=U$ gives $a\ge1/M$.
+The classical procedure caps its attempts at $\lceil32sM\rceil$, with
+failure probability at most $1/32$ by Markov's inequality. For $e^R>N$
+it scans the input.
+
+In the quantum case, when $e^R>N$ use maximum finding
+(D\"urr and H{\o}yer, quant-ph/9607014) to set $B=\max_i z_i$
+with failure probability at most $1/64$ in $O(\sqrt N)$ queries.
+Clip the acceptance probability to one on every branch.
+Conditional on a correct bound we again have $a\ge1/M$.
+Let $D=\lceil2\sqrt M\rceil$ and $\sin^2\theta=a$.
+In each attempt use direct measurement with probability $1/2$.
+Otherwise apply a uniformly random number of amplification iterations
+from $0$ to $D-1$ before measurement
+(Boyer et al., quant-ph/9605034, and Brassard et al., quant-ph/0005055).
+For $a\ge1/2$ the direct branch contributes at least $1/4$ to success.
+For $a<1/2$ the amplified branch has conditional success probability
+\[
+ \frac{1}{D}\sum_{j=0}^{D-1}\sin^2((2j+1)\theta)
+ =\frac12-\frac{\sin(4D\theta)}{4D\sin(2\theta)}
+ \ge \frac12-\frac{1}{8\sqrt2}.
+\]
+The direction of the accepted component is unchanged. Each fresh attempt
+succeeds with probability at least $1/5$ and costs at most $2D-1$ calls.
+A cap of $160s$ attempts adds failure probability at most $1/32$.
+For encoded data, allow $1/16$ for rounding the returned vector and
+$1/64$ total variation for circuit approximation. The latter follows
+by approximating each of $H$ unitary steps to operator error at most
+$1/(64H)$ and telescoping. The total failure probability is at most
+$1/4+1/32+2/64<1/3$.
+
+\paragraph{Lower bounds.}
+Distinguish the empty set from a uniformly hidden set $S$ of
+$m=\lceil Ne^{-R}\rceil$ positions. For membership bits $x_i$ set
+$z_i=L+Rx_i$ and $v_i=x_i e_1$. The first coordinate is zero in the
+empty case and $me^R/(N-m+me^R)\ge1/2$ otherwise. Threshold the
+estimate at $1/4$. Coupling on the empty transcript bounds the classical
+decision gap by $Tm/N$ for $T$ calls. For quantum algorithms, let
+$w_t(S)$ be the probability mass on $S$ before call $t$ on the empty input.
+Purify the computation and telescope the oracle differences.
+The expected final vector distance is at most
+$2\sum_t\mathbb{E}_S\sqrt{w_t(S)}\le2T\sqrt{m/N}$.
+Each decision gap is at least $1/3$ and cannot exceed this vector
+distance for its instance. Thus the classical and quantum lower bounds
+are $N/(3m)$ and $\sqrt{N/m}/6$, respectively.
+Since $M/2\le N/m\le M$, the orders match. \hfill$\square$
+
+\paragraph{Implication for cached access.}
+At fixed range and precision neither query count grows with $N$.
+At $R\ge\log N$ a quadratic query gap is possible. If a coherent call
+costs $\Omega(\sqrt M)$ classical calls, its worst-case access work
+already reaches $\Omega(M)$ in classical units. A finite comparison
+must price construction, reuse, updates and output. A model with
+precomputed summaries or a coherent final output requires a separate analysis.
+
+\subsection{From query counts to implementation costs}
+A cache of repeated keys illustrates the role of preprocessing.
+After one scan, storing each class count and sum of values gives
+the exact attention output with one score per distinct key.
+For 12 synthetic examples with 2 to 64 classes, a Nystr\"om
+reconstruction with one landmark per class also recovered the
+output up to rounding. Omitting the queried class gave error
+above $1/8$ in 7 cases. Such examples depend on landmark
+coverage. They do not bound general low-rank algorithms.
+
+For the fixed SelectSwap schedule, let $C_N$ be the CCX floor per
+preparation and $A_N$ the exact classical scalar count.
+At 435 preparations, $435C_N/A_N$ ranges from 1,198 to 1,855
+for $N\in\{256,512,1024\}$. A CCX price of at least
+$8.35\times10^{-4}$ times the mean scalar price suffices to
+exclude strict work savings at all three lengths for this schedule.
+These counts do not predict hardware runtime. Fusion or reuse would
+require new accounting.
+
+\subsection{Observed attention rows and numerical precision}
+For an upper bound $B$ and $Z=\sum_i e^{z_i}$, uniform rejection
+sampling needs $G=Ne^B/Z$ proposals in expectation for one success.
+The tight choice $B=\max_i z_i$ yields $G=N\max_i p_i$, but finding
+that maximum has a cost. We centered the keys on the mean of the
+first $7N/8$ keys and bounded each score by the scaled query norm
+times the largest centered key norm. On 64 previously evaluated
+articles, $G>N$ on 212,440 of 214,272 rows across three models
+and three lengths. Even $\sqrt G>N$ on 201,572 rows. This is a
+diagnostic for this envelope, not a lower bound for all samplers.
+
+For Pythia, recomputing scores with fixed single-precision inputs
+gave 102 of 55,296 rows above attention total variation (TV)
+$10^{-3}$. Recomputing the entire cached forward pass in double
+precision increased this count to 1,317. All 384 greedy next-token
+predictions remained unchanged.
+
+\subsection{Held-out check at 256 tokens}
+We excluded previously selected articles from the three earlier
+anchor sets and used one shared target per new article from the
+same news corpus. For each of 64 articles, we simulated two
+independent runs with 435 draws per head at the last position
+across layers, retaining the native prefix. We averaged runs
+within article and resampled articles 10,000 times.
+All marginal 95\% upper endpoints met the limits of 0.10 nat
+for mean change in negative log likelihood and 0.05 for mean
+predictive TV. These intervals do not provide simultaneous coverage.
+
+\begin{center}
+\small
+\begin{tabular}{lrrrrr}
+\toprule
+Model & $\Delta$NLL & Upper & TV & Upper & Top-1 match\\
+\midrule
+Pythia-160M & 0.00002 & 0.01334 & 0.02620 & 0.02953 & 96.88\%\\
+OPT-125M & 0.00955 & 0.02346 & 0.03394 & 0.03970 & 91.41\%\\
+SmolLM2-135M & 0.00220 & 0.01896 & 0.03000 & 0.03380 & 95.31\%\\
+\bottomrule
+\end{tabular}
+\end{center}
+
+On these native trajectories we also split keys into 16 blocks of
+16. Within each block, maximize each coordinate contribution using
+the sign of the query. Take the largest block sum and cap it by
+the norm bound. This requires 32 stored summary vectors per key
+head and 16 additional dot products per query head, plus construction,
+maintenance and comparisons. The number of rows with $G>N$ fell
+from 35,423 to 35,290 out of 35,712. For $\sqrt G>N$ the count
+fell from 34,204 to 30,689. These diagnostics exclude the extra
+work and do not reprice perturbed trajectories. The held-out check
+does not establish a minimum draw count or validate longer contexts.
+
+\paragraph{Reproducibility.}
+The \href{https://github.com/sane-wu-berkeley/quantum-transformer-qre/tree/main/Phase12}{Phase 12 repository}
+contains the proof, figures, numerical arrays, scripts and a separate
+validation directory. The \href{https://github.com/sane-wu-berkeley/quantum-transformer-qre/tree/main/docs}{paper outline and evidence notes}
+identify the timing assumptions that remain to be checked.
