@@ -1,0 +1,21 @@
+{
+  "seed": 20261223,
+  "draws": 10000,
+  "lengths": [
+    256,
+    512,
+    1024,
+    2048,
+    4096,
+    8192,
+    16384
+  ],
+  "thresholds": {
+    "delta_native": 0.1,
+    "tv_native": 0.05,
+    "tv_mean": 0.01,
+    "tv_linear": 0.01
+  },
+  "joint_multiplier": 3.391934878765665,
+  "nonconstant_means": 158
+}

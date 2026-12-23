@@ -1,0 +1,41 @@
+{
+  "seconds": 176.23723192900002,
+  "checks": [
+    {
+      "kind": "native",
+      "n": 256,
+      "mean_tv": 1.1923522716491178e-06,
+      "max_tv": 4.2661698121101584e-06,
+      "match": 32,
+      "targets": 32,
+      "hidden_norm_ratio": 9.195399002237536e-07
+    },
+    {
+      "kind": "exact",
+      "n": 256,
+      "mean_tv": 1.192645485538426e-05,
+      "max_tv": 5.8325455077841304e-05,
+      "match": 32,
+      "targets": 32,
+      "hidden_norm_ratio": 9.511720236332621e-06
+    },
+    {
+      "kind": "mean",
+      "n": 256,
+      "mean_tv": 5.395248606071807e-06,
+      "max_tv": 2.338081729240372e-05,
+      "match": 32,
+      "targets": 32,
+      "hidden_norm_ratio": 6.355723598971963e-06
+    },
+    {
+      "kind": "linear",
+      "n": 256,
+      "mean_tv": 4.48815955854764e-06,
+      "max_tv": 1.4748411403287334e-05,
+      "match": 32,
+      "targets": 32,
+      "hidden_norm_ratio": 6.285833478614222e-06
+    }
+  ]
+}

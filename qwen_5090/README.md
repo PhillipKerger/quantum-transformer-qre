@@ -1,5 +1,8 @@
 # Qwen3-4B-Base on one RTX 5090
 
+For the full-prefix comparison on PG-19, see
+[normalized attention, streaming Taylor and the temperature sweep](scale/README.md).
+
 **435 independent draws per query head passed both predictive thresholds at all
 three lengths.** It was the smallest passing budget among 64, 435 and 15,625.
 The experiment changes one decoding position. It does not measure free-running

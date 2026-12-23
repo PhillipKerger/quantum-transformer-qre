@@ -1,0 +1,64 @@
+{
+  "revision": "906bfd4b4dc7f14ee4320094d8b41684abff8539",
+  "python": "3.12.3",
+  "torch": "2.8.0+cu128",
+  "transformers": "4.53.3",
+  "numpy": "2.5.5",
+  "cuda": "12.8",
+  "gpu": "NVIDIA GeForce RTX 5090",
+  "dtype": "float32",
+  "tf32": false,
+  "load_and_check_seconds": 72.53151120300001,
+  "lengths": {
+    "256": {
+      "modes": 12,
+      "books": 32,
+      "batch_size": 4,
+      "seconds": 36.950983275,
+      "peak_allocated_gib": 15.47716236114502
+    },
+    "512": {
+      "modes": 2,
+      "books": 32,
+      "batch_size": 4,
+      "seconds": 10.643624946000045,
+      "peak_allocated_gib": 15.579491138458252
+    },
+    "1024": {
+      "modes": 12,
+      "books": 32,
+      "batch_size": 4,
+      "seconds": 134.942288446,
+      "peak_allocated_gib": 15.941314697265625
+    },
+    "2048": {
+      "modes": 2,
+      "books": 32,
+      "batch_size": 2,
+      "seconds": 43.98855906099999,
+      "peak_allocated_gib": 15.831292629241943
+    },
+    "4096": {
+      "modes": 12,
+      "books": 32,
+      "batch_size": 1,
+      "seconds": 596.2542672890004,
+      "peak_allocated_gib": 15.777759552001953
+    },
+    "8192": {
+      "modes": 2,
+      "books": 32,
+      "batch_size": 1,
+      "seconds": 205.6396651099992,
+      "peak_allocated_gib": 16.499013900756836
+    },
+    "16384": {
+      "modes": 2,
+      "books": 32,
+      "batch_size": 1,
+      "seconds": 486.57749049200015,
+      "peak_allocated_gib": 17.944612503051758
+    }
+  },
+  "elapsed_seconds": 1592.573948493
+}

@@ -34,7 +34,7 @@ def verify(path, expected):
             raise ValueError(f"Checksum mismatch in {path}")
 
 
-def download(cache):
+def download_model(cache):
     """Fetch the public files only, with no dataset or model code execution."""
     from huggingface_hub import hf_hub_download
 
@@ -45,6 +45,12 @@ def download(cache):
         if not dest.exists():
             hf_hub_download(MODEL, filename, revision=REVISION, local_dir=dest.parent)
         verify(dest, digest)
+
+
+def download(cache):
+    from huggingface_hub import hf_hub_download
+
+    download_model(cache)
     news = cache / "news.parquet"
     if not news.exists():
         path = hf_hub_download("abisee/cnn_dailymail", "3.0.0/test-00000-of-00001.parquet",
@@ -116,8 +122,14 @@ def prepare(cache):
 if __name__ == "__main__":
     parser = argparse.ArgumentParser()
     parser.add_argument("--cache", type=Path, default=ROOT / "tmp")
-    parser.add_argument("--download", action="store_true")
+    group = parser.add_mutually_exclusive_group()
+    group.add_argument("--download", action="store_true")
+    group.add_argument("--download-model", action="store_true",
+                       help="Fetch and verify only the Qwen checkpoint and tokenizer")
     args = parser.parse_args()
-    if args.download:
-        download(args.cache)
-    prepare(args.cache)
+    if args.download_model:
+        download_model(args.cache)
+    else:
+        if args.download:
+            download(args.cache)
+        prepare(args.cache)
