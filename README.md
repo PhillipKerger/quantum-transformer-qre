@@ -2,6 +2,13 @@
 
 **A sourced, logical-level resource estimate of the single-layer quantum transformer, extended to next-token prediction.** Sane's independent track, part of the Phillip / Zitian / Sane collaboration.
 
+## Qwen3-4B-Base extension
+
+The [RTX 5090 study](qwen_5090/README.md) adds a frozen 4B-parameter checkpoint to
+the [held-out validation](qwen_5090/results/validation.md) and
+[four-model comparisons](qwen_5090/results/comparisons.md). The original studies
+below retain their cohorts and confidence intervals.
+
 ## Phase 12 and paper preparation
 
 Start with the [outline](docs/Quantum_Attention_Outline.md) and [evidence notes](docs/Quantum_Attention_Evidence.md). The [Phase 12 study](Phase12/README.md) covers the ideal query model, the fixed lookup schedule and diagnostics across three context lengths. The [held-out validation](Phase12/validation/README.md) uses 64 separate articles at 256 tokens. The [manuscript section](latex/sane_phase12.tex) combines both studies. Timing ratios in the planning notes remain provisional.

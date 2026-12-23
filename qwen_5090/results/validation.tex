@@ -1,0 +1,15 @@
+\begin{table}[htbp]
+\centering\small
+\caption{Held-out predictions at 256 tokens and 435 draws per head. Upper limits are marginal 95\% bootstrap endpoints over 64 articles.}
+\label{tab:phase12-qwen-validation}
+\begin{tabular}{lrrrrr}
+\toprule
+Model & $\Delta$NLL & Upper & TV & Upper & Top-1 match\\
+\midrule
+Pythia-160M & 0.00002 & 0.01334 & 0.02620 & 0.02953 & 96.88\%\\
+OPT-125M & 0.00955 & 0.02346 & 0.03394 & 0.03970 & 91.41\%\\
+SmolLM2-135M & 0.00220 & 0.01896 & 0.03000 & 0.03380 & 95.31\%\\
+Qwen3-4B-Base & 0.00779 & 0.02422 & 0.02677 & 0.03088 & 99.22\%\\
+\bottomrule
+\end{tabular}
+\end{table}
