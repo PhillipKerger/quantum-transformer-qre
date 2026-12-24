@@ -8,6 +8,10 @@ The [training experiments](training_5090/README.md) compare causal attention
 rules trained from scratch on associative recall, counting and WikiText-103.
 Each final checkpoint is evaluated under five attention rules.
 
+The [tighter normalization study](tight_5090/README.md) varies input and
+weight bounds separately and compares them with models trained at fixed
+fractions of standard attention scores.
+
 ## Qwen3-4B-Base extension
 
 The [RTX 5090 study](qwen_5090/README.md) adds a frozen 4B-parameter checkpoint to

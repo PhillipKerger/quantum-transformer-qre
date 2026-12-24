@@ -43,7 +43,7 @@ def blocks(tokens, seed, updates, b, t):
     return tokens.unfold(0, t+1, t), index, hashlib.sha256(picked.tobytes()).hexdigest()
 
 
-def run(task, mode, seed, tokens, folder, env):
+def run(task, mode, seed, tokens, folder, env, attention=None):
     key = f"{task}_{mode}_{seed}"
     path = folder / f"{key}.json"
     checkpoint = folder / f"{key}.pt"
@@ -68,7 +68,7 @@ def run(task, mode, seed, tokens, folder, env):
     start = perf_counter()
     print("Start", key, flush=True)
     for updates, b, t in plan:
-        step = Step(model, opt, mode)
+        step = Step(model, opt, mode if attention is None else attention)
         for j in range(updates):
             if language:
                 z = windows[order[it]].long()

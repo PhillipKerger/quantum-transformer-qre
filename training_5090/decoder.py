@@ -29,6 +29,8 @@ def scales(mode, x, w, q, k):
 
 
 def attend(mode, x, w, q, k, v, count):
+    if callable(mode):
+        return mode(x, w, q, k, v, count)
     if mode == "standard":
         return F.scaled_dot_product_attention(q, k, v, is_causal=True)
     if mode == "mean":

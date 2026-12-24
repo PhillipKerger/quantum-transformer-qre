@@ -21,7 +21,7 @@ CHECKS = ("max_abs_logit_gap", "mean_tv_fp32_fp64", "max_tv_fp32_fp64",
           "mean_tv_guo_fp64", "max_tv_guo_fp64")
 
 
-def lm_windows(cache):
+def lm_windows(cache, device=DEVICE):
     """Score every test target once. Use EOS to start an article, never cross articles."""
     from textdata import verify
     meta = verify(cache)["splits"]["test"]
@@ -40,8 +40,8 @@ def lm_windows(cache):
     # Put full windows first so probes never include right padding.
     order = np.argsort(-np.asarray(sizes), kind="stable")
     doc, sizes = np.asarray(doc)[order], np.asarray(sizes)[order]
-    z = torch.as_tensor(np.stack(examples)[order], device=DEVICE)
-    mask = torch.arange(256, device=DEVICE)[None] < torch.as_tensor(sizes, device=DEVICE)[:, None]
+    z = torch.as_tensor(np.stack(examples)[order], device=device)
+    mask = torch.arange(256, device=device)[None] < torch.as_tensor(sizes, device=device)[:, None]
     assert sum(sizes) == meta["tokens"]
     return z[:, :-1], z[:, 1:], mask, np.array(doc), np.array(sizes)
 
