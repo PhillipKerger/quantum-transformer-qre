@@ -126,6 +126,49 @@ Adding pre-gain noise at 10⁻⁶ times the value RMS gave 0.023 TV and
 at 10⁻⁴ gave 0.720. These perturbation checks use a small subset and
 do not estimate hardware error rates.
 
+## Scaling at a fixed token budget
+
+**Every model improved with scale, and the gap to standard attention
+persisted.** All training runs used 100,663,296 targets. Each cell below
+averages three final checkpoints. FF uses Frobenius bounds on the
+causal input and shared per-head projection weights. R1 sets each
+nonzero score row to unit Euclidean norm. The last column subtracts
+standard NLL from R1 NLL on paired articles, in nats per token.
+
+| Layers × width | Parameters | FF perplexity | R1 perplexity | Standard perplexity | R1 gap [95% interval] |
+|---|---:|---:|---:|---:|---:|
+| 6 × 256 | 8.92M | 72.64 | 65.85 | 37.99 | 0.5501 [0.5242, 0.5768] |
+| 10 × 256 | 12.07M | 67.48 | 61.87 | 35.59 | 0.5531 [0.5266, 0.5812] |
+| 6 × 512 | 27.28M | 57.44 | 49.83 | 28.21 | 0.5690 [0.5420, 0.5968] |
+| 10 × 512 | 39.87M | 52.03 | 46.02 | 26.47 | 0.5531 [0.5252, 0.5816] |
+| 14 × 768 | 111.72M | 44.06 | 39.20 | 22.94 | 0.5357 [0.5083, 0.5647] |
+
+![Loss and frozen attention substitutions over five model sizes](results/scale.png)
+
+Increasing depth from 6 to 10 layers changed the R1 gap by +0.0030
+nats at width 256 and −0.0160 at width 512. The largest point changes
+both dimensions. Across all five sizes, the FF loss gap ranged from
+0.6400 to 0.7112 nats. In all 15 shape-seed pairs standard attention
+had the lowest NLL, R1 came second and FF came third.
+Neither the training compute nor the number of
+tokens per parameter is constant. The [paired intervals](results/paired.csv)
+condition on the three fits and do not establish an asymptotic trend.
+
+At 111.72M parameters Taylor produced 0.0000171 predictive TV on FF
+and 0.0268 on R1. A mean substitution gave 0.00111 and 0.1804,
+respectively. The R1 Taylor substitution changed 3.99% of top tokens.
+Replacing R1 by Taylor increased NLL by 0.01267 nats per token
+(paired 95% interval 0.01204–0.01329). The corresponding change
+on FF was −0.00000072. Here the higher-order terms mattered more
+to the model trained at unit radius.
+
+[LaTeX model table](results/language.tex) · [All metrics](results/summary.csv) ·
+[Within-model intervals](results/swaps.csv) · [Fit audit](results/runs.csv)
+
+Vector figures for the manuscript include [scaling](results/scale.pdf),
+[the 40M comparison](results/boundary.pdf), [retrieval](results/retrieval.pdf)
+and [the balanced example](results/witness.pdf).
+
 ## Reproduction
 
 Run from the repository root in the [matched training](../training_5090/README.md)

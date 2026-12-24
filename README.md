@@ -2,6 +2,13 @@
 
 **A sourced, logical-level resource estimate of the single-layer quantum transformer, extended to next-token prediction.** Sane's independent track, part of the Phillip / Zitian / Sane collaboration.
 
+## Limitations and classical simulability
+
+The [six follow-up studies](experiments_5090.md) cover score-row constraints,
+value cancellation and amplification, generation on Qwen and Gemma,
+matched Guo blocks, classical sampling, and width and depth scaling.
+The overview links to the methods, numerical checks, figures and data.
+
 ## Matched training on one RTX 5090
 
 The [training experiments](training_5090/README.md) compare causal attention

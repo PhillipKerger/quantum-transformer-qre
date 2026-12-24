@@ -52,6 +52,8 @@ def frame(labels):
 
 def save(fig,path):
     fig.savefig(path,dpi=180,bbox_inches="tight")
+    with plt.rc_context({"pdf.fonttype":42}):
+        fig.savefig(path.with_suffix(".pdf"),bbox_inches="tight",metadata={"CreationDate":None})
     plt.close(fig)
 
 
