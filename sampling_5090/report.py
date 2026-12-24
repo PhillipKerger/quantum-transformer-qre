@@ -274,7 +274,7 @@ def plot(folder, metrics, samples, times):
                 y = [r["relative_rmse"] for r in samples if r["law"] == law
                      and r["envelope"] == "tight" and r["m"] == (435 if label == "435 draws" else 15625)]
             ax[0, j].plot(n, y, "o-", color=colors[label], markersize=4, label=label)
-        for label, key in [("Exact", "exact"), ("Taylor", "taylor"),
+        for label, key in [("Exact", "exact"), ("Taylor", "taylor"), ("Mean", "mean"),
                            ("435 draws", "sample_tight_435"),
                            ("15,625 draws", "sample_tight_15625")]:
             us = [r["median_us"] for r in times if r["law"] == law and r["stage"] == key]

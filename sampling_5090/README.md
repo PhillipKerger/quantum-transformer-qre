@@ -11,6 +11,17 @@ exact softmax, the mean and a first-order Taylor approximation. Only the
 sampling algorithms draw random indices. All methods use the same projected
 inputs in each row.
 
+Across 3,360 heads and queries, the tight proposal counts agreed with
+the predictions to within 0.068% when aggregated by law, length and
+budget. At 131,072 tokens with direct spectral scales, each accepted
+index required 1.000045 proposals on average. Even with 15,625 draws
+the relative vector RMS error was **5.31%**. The cached mean and
+first-order estimates had errors of 5.03 × 10⁻⁶ and 1.45 × 10⁻¹¹.
+The Taylor query took 147 µs for eight heads, versus 2,113 µs for an
+exact query, but its moment construction alone cost 26,591 µs.
+The cached comparison is relevant when the summaries can be reused
+or maintained incrementally. It excludes the shared scale calculation.
+
 ## What the experiment covers
 
 * We use the three [FF checkpoints](../training_5090/README.md) and the
