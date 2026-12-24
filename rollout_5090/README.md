@@ -6,6 +6,56 @@ model generates its own inputs? This study extends the
 [Gemma 4 E4B](../gemma_5090/README.md) teacher-forced comparisons. Each law
 intervenes at every attention layer, including during prompt processing.
 
+## Findings after 1,024 generated tokens
+
+**The Taylor approximation tracked the normalized softmax continuation
+distribution more closely than the mean in all four comparisons.**
+The reference here is the checkpoint with projected normalization applied.
+The test addresses agreement with that intervention. The greedy reference
+itself became highly repetitive, making exact token agreement an incomplete
+measure of fidelity.
+
+| Checkpoint | Prompt tokens | Taylor path TV | Mean path TV | Paired Taylor − mean, 95% interval | Greedy survivors, Taylor / mean |
+|---|---:|---:|---:|---:|---:|
+| Qwen3-4B | 1,024 | 0.0415 | 0.3663 | −0.3248 [−0.3958, −0.2528] | 34 / 3 |
+| Qwen3-4B | 4,096 | 0.0216 | 0.1731 | −0.1515 [−0.2021, −0.1058] | 37 / 14 |
+| Gemma 4 E4B | 1,024 | 0.0062 | 0.0702 | −0.0640 [−0.0919, −0.0391] | 63 / 46 |
+| Gemma 4 E4B | 4,096 | 0.0018 | 0.0341 | −0.0324 [−0.0455, −0.0210] | 62 / 43 |
+
+Each survival count is out of 64. Path TV estimates the total variation
+distance between distributions of complete continuations, averaged over
+prompts. Each prompt contributes one sampled path. See the
+[per-horizon estimates](results/summary.csv) and [paired book intervals](results/paired.csv).
+
+![Estimated continuation TV and paired differences across horizons](results/path_tv.png)
+
+[Vector figure](results/path_tv.pdf). True path TV cannot decrease with
+the horizon. Small empirical reversals reflect Monte Carlo uncertainty.
+In a [post-hoc check](results/influence.csv), omitting any single book
+preserved the direction of all four differences at 1,024 steps. The
+absolute estimates are less stable. One sampled path supplied 18–32%
+of the total Taylor TV contribution in each setting.
+
+* **Accumulation.** On Qwen with 4,096-token prompts, Taylor's mean
+  conditional TV was 0.000611 per step. Estimated full-path TV reached
+  0.0216. Sequential maximal coupling kept the entire path identical
+  with estimated probability 0.670. These two path measures answer
+  different questions and need not sum to one.
+* **Repetition.** At that prompt length, exact normalized greedy Qwen
+  produced 5.28 distinct token IDs on average in 1,024 steps. Six prompts
+  repeated just one token. Gemma averaged 3.33 distinct IDs with a maximum
+  of seven. Neither the long exact matches nor the distributional
+  comparison establishes useful language generation.
+* **Numerics.** No top choice changed in 384 fresh-prefix checks on the
+  test split. The maximum cached-versus-fresh TV was 0.000101 for Qwen
+  and 0.0000109 for Gemma. On the checked sampled blocks the triangle
+  bound on the change in mean conditional Taylor TV reached 13.2% and
+  15.1% of the observed signal, respectively. This calculation is local
+  to the sampled blocks. It gives no full-path rounding guarantee.
+
+The two test jobs including loading and fresh-prefix checks took 18m 35s
+and 22m 38s on the RTX 5090, respectively.
+
 ## Design
 
 Use 64 prompts from [32 PG-19 test books](../qwen_5090/scale/books.csv),
@@ -173,6 +223,9 @@ the following command with NumPy installed.
 
 ~~~bash
 python -m rollout_5090.report --from-public
+python -m rollout_5090.influence
+# Figure also requires Matplotlib
+python -m rollout_5090.plot
 ~~~
 
 * [Per-prompt records](results/paths.csv) use the one-based position of
