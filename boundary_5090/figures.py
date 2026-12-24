@@ -9,7 +9,7 @@ import matplotlib.pyplot as plt
 import numpy as np
 from matplotlib.ticker import PercentFormatter
 
-from design import BASE, RADII, RESULTS, SHAPES
+from design import RADII, RESULTS, SHAPES
 
 
 NAVY,TEAL,RED,GOLD,MUTED = "#203951","#007d74","#bf4c34","#986109","#65768b"
@@ -79,7 +79,8 @@ def retrieval(folder,out):
     bx.set_xscale("log")
     bx.set_xticks([1e-10,1e-8,1e-6,1e-4,1e-2])
     bx.set_xlabel("Pre-gain noise SD / value RMS  ·  aligned recall")
-    bx.legend(loc="lower left",bbox_to_anchor=(0,.12),ncol=2)
+    bx.minorticks_off()
+    bx.legend(loc="center left",bbox_to_anchor=(0,.65),ncol=2)
     save(fig,out/"retrieval.png")
 
 
@@ -107,7 +108,7 @@ def construction(out):
 
 
 def language(folder,out):
-    fig,(ax,bx) = frame(["A    Trained test loss","B    Frozen Taylor substitution"])
+    fig,(ax,bx) = frame(["A    Trained test loss","B    Frozen attention substitutions"])
     work = [("FF",TEAL,"o"),("R1",RED,"D"),("standard",NAVY,"s")]
     labels = list(SHAPES)
     keys = sorted(labels,key=lambda q:SHAPES[q][1]**2*SHAPES[q][0])
@@ -128,7 +129,6 @@ def language(folder,out):
     for a in (ax,bx):
         a.set_xticks(x,ticks,rotation=16)
         a.set_xlabel("Layers × width  ·  fixed training targets")
-    bx.set_title("B    Frozen attention substitutions",loc="left")
     ax.set_ylabel("Nats per token")
     bx.set_ylabel("Predictive total variation")
     bx.set_yscale("log")
