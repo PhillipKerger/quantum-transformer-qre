@@ -2,13 +2,12 @@
 import sys
 
 import torch
-from torch.nn import functional as F
 if __package__:
     from .design import ROOT, SHAPES, RADII, ESCAPE
 else:
     from design import ROOT, SHAPES, RADII, ESCAPE
-sys.path.insert(0,str(ROOT/"training_5090"))
-sys.path.insert(0,str(ROOT))
+# Keep the study itself first so test discovery finds its own report module.
+sys.path[1:1] = [str(ROOT),str(ROOT/"training_5090")]
 from decoder import Decoder
 from tight_5090.norms import scales
 
@@ -33,7 +32,7 @@ def centered(z, count, linear):
 
 
 def guard_linear(z):
-    # Use the smallest common shift to ensure positive weights when R > 1.
+    # Rescale the whole row to ensure positive weights when R > 1.
     return z/(-z.amin(-1,keepdim=True)/.999).clamp_min(1.)
 
 

@@ -2,17 +2,25 @@
 import argparse
 from functools import partial
 import gc
+from hashlib import sha256
 import json
 from time import perf_counter
 
 import torch
 
-from design import (BASE, CACHE, GROUPS, RESULTS, SEEDS, SHAPES, jobs, key)
+from design import CACHE, GROUPS, RESULTS, ROOT, SEEDS, SHAPES, identifier, jobs, key
 from laws import build, Law
 from decoder import CURRICULUM, LANGUAGE
 from engine import init, Step, configure, schedule, training_stream
 from synthetic import batch
 from train import run, lm_data
+
+
+def signature():
+    files = ("boundary_5090/study.py", "boundary_5090/laws.py", "boundary_5090/design.py",
+             "training_5090/train.py", "training_5090/decoder.py", "training_5090/synthetic.py",
+             "training_5090/engine.py", "tight_5090/norms.py")
+    return sha256("".join((ROOT/p).read_text(encoding="utf8") for p in files).encode()).hexdigest()
 
 
 def spec(job):
@@ -103,9 +111,13 @@ def main():
             data = dict(**env,rows=rows,projected_training_seconds=groups)
             (RESULTS/"pilot.json").write_text(json.dumps(data,indent=2)+"\n")
         else:
+            env["training_source_sha256"] = signature()
             tokens = lm_data(CACHE/"training_text") if any(j[0]=="lm" for j in work) else None
             for job in work:
                 for seed in SEEDS:
+                    path = folder/(identifier(job,seed)+".json")
+                    if path.exists() and json.loads(path.read_text()).get("training_source_sha256") != signature():
+                        raise RuntimeError(f"Incompatible cached protocol at {path}")
                     factory,attention = spec(job)
                     run(job[0],key(job),seed,tokens,folder,env,attention,factory,job[3])
                     gc.collect()

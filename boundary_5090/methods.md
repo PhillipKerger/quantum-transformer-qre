@@ -22,7 +22,9 @@ accuracy at 256 tokens, the maximum seen during training. Also report
 compare R1, R4, R8 and R16 with earlier matched standard, mean, FF and SS
 controls. Primary endpoint is held-out negative log likelihood in nats
 per token. FF and SS use [earlier norm conventions](../tight_5090/README.md)
-with per-prefix input and shared Q/K/V per-head weight scales.
+with per-prefix input and shared Q/K/V per-head weight scales. SS uses
+the earlier numerical upper estimates, including the stopped gradient
+through the input power-iteration vector.
 
 ## Cancellation and precision
 
@@ -52,6 +54,46 @@ precision and direct subtraction where applicable. Perturb the head output
 independently per component **before** amplification using Gaussian noise
 scaled by the visible value RMS. Record predictive TV and accuracy. These
 are controlled numerical perturbations, without a quantum noise model.
+Take the first 128 synthetic episodes and two full LM windows at 256
+tokens for precision checks. Perturb aligned recall except for the pure
+mean baseline, plus the 40M SSgain LM. Use four paired normal draws per
+training seed and scales 10⁻¹⁰, 10⁻⁸, 10⁻⁶, 10⁻⁴ and 10⁻².
+The FP64 check increases arithmetic precision on the stored checkpoint
+and fixed position buffers. The SS estimator is unchanged. The naive
+variant subtracts directly in FP32, including under mixed precision.
+
+### An explicit balanced example
+
+The [construction](witness.py) isolates the direction lost in uniform
+averaging. Use m memory rows with orthogonal keys, one final query and
+N = m + 1. Each memory input is the concatenation of its unit key and
+a unit, centered 16-class simplex vertex, divided by √2. Each class
+appears exactly m/16 times. The query is a unit vector in a third
+subspace encoding the index of the requested key. A centered orthonormal
+basis can be chosen in each key and query subspace. Q and K project the
+query and memory key subspaces to the same coordinates. V projects
+the value subspace. These maps have operator norm one. All input rows
+have norm one, so the input Frobenius scale is √N. The common **operator**
+weight scale is 1. This mixed choice differs from the FF training rule.
+
+The final score vector has one entry δ = 1/(√2 N) with other entries
+zero. The query value is zero and the memory values sum to zero.
+Writing v for the selected projected value, the output is
+
+$$
+\frac{\exp(\delta)-1}{N+\exp(\delta)-1}v.
+$$
+
+Taylor replaces exp(δ) − 1 by δ, preserving the argmax. Uniform attention
+gives zero. The pairwise margin decays as N⁻², and its Euclidean distance
+to the nearest class tie is that margin divided by √2. We test direct
+softmax against removing the analytically zero constant term before
+reduction. Try all 16 classes with the selected cell in the first 16
+rows. The floating-point failures can depend on reduction order. Noise
+here uses 4,096 draws per class and **absolute** standard deviation per
+component of the exact output. This construction uses growing width,
+an attention-only readout and an ideal matched query. It provides no
+fixed-width retrieval result or full quantum readout algorithm.
 
 ## Width and depth
 
@@ -71,9 +113,11 @@ attention at all layers using the same weights and inputs. Mean removes
 the entire signed branch for cancellation models. Taylor uses normalized
 weights 1 + z. For standard and r > 1 only, divide z by
 max(1, −min(z)/0.999) first to preserve positivity. This guarded extension
-is a separate comparison. At length one the output is the only value.
+is a separate comparison. At length one each average returns the only value,
+so the signed differences vanish.
 Recompute hidden states and norms throughout. Report predictive total
-variation, top-1 changes and loss. Diagnostics use final visible rows.
+variation, top-1 changes and loss. Diagnostics use the underlying softmax
+on final visible rows of the first evaluation batch, all layers and heads.
 
 Use the original 2,048 held-out synthetic sequences per task and length,
 and all 322,009 targets across 60 WikiText test articles, with no
