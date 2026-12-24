@@ -9,7 +9,7 @@ import matplotlib.pyplot as plt
 import numpy as np
 from matplotlib.ticker import PercentFormatter
 
-from design import RADII, RESULTS, SHAPES
+from design import BASE, RADII, RESULTS, SHAPES
 
 
 NAVY,TEAL,RED,GOLD,MUTED = "#203951","#007d74","#bf4c34","#986109","#65768b"
@@ -107,6 +107,34 @@ def construction(out):
     save(fig,out/"witness.png")
 
 
+def boundary(folder,out):
+    fig,(ax,bx) = frame(["A    Loss above standard attention","B    Prediction changes on frozen weights"])
+    order = ["FF","SS","SSgain","R1","R4","R8","R16"]
+    rows = read(folder,"paired",shape=BASE,reference="standard")
+    swaps = read(folder,"swaps",shape=BASE,metric="tv")
+    def interval(a,records,dy,color,label):
+        data = {r["rule"]: r for r in records}
+        selected = [data[k] for k in order]
+        x = values(selected,"estimate")
+        err = np.array([x-values(selected,"lo"),values(selected,"hi")-x])
+        a.errorbar(x,np.arange(len(x))+dy,xerr=err,fmt="o",color=color,label=label,
+                   capsize=3,markersize=5,lw=1.3)
+    for a in (ax,bx):
+        a.set_yticks(np.arange(len(order)),order)
+        a.set_ylim(len(order)-.4,-.6)
+        a.axhspan(1.58,2.42,color="#e5f4f0",zorder=-1)
+    interval(ax,rows,0,NAVY,None)
+    ax.set_xlim(0,.75)
+    ax.set_xlabel("Nats per test token")
+    for rule,dy,color,label in [("mean",-.12,RED,"Mean"),("taylor",.12,TEAL,"Taylor")]:
+        interval(bx,[r for r in swaps if r["inference"]==rule],dy,color,label)
+    bx.set_xscale("log")
+    bx.set_xlim(1e-5,1.)
+    bx.legend(loc="lower left")
+    bx.set_xlabel("Predictive total variation")
+    save(fig,out/"boundary.png")
+
+
 def language(folder,out):
     fig,(ax,bx) = frame(["A    Trained test loss","B    Frozen attention substitutions"])
     work = [("FF",TEAL,"o"),("R1",RED,"D"),("standard",NAVY,"s")]
@@ -140,12 +168,14 @@ def language(folder,out):
 def main():
     p = argparse.ArgumentParser(description=__doc__)
     p.add_argument("--tables",type=Path,default=RESULTS)
-    p.add_argument("--only",choices=("witness","retrieval","language"))
+    p.add_argument("--only",choices=("witness","retrieval","boundary","language"))
     args = p.parse_args()
     if args.only in (None,"witness"):
         construction(RESULTS)
     if args.only in (None,"retrieval"):
         retrieval(args.tables,RESULTS)
+    if args.only in (None,"boundary"):
+        boundary(args.tables,RESULTS)
     if args.only in (None,"language"):
         language(args.tables,RESULTS)
 

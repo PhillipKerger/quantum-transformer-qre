@@ -79,6 +79,53 @@ It shows why a bound on attention flatness alone cannot rule out retrieval.
 
 ![Balanced retrieval, rounding and noise](results/witness.png)
 
+## Language modeling at 40M parameters
+
+At fixed training order and token budget, SSgain recovered **39.0%**
+of the SS loss gap to standard attention. Its remaining gap was 0.4106
+nats per token (paired 95% article interval 0.3915–0.4338). The three
+individual seed gaps were 0.4055, 0.4110 and 0.4153. The comparisons
+use 322,009 test targets across 60 WikiText-103 articles per seed.
+
+| Trained rule | Nats/token | Perplexity | Taylor TV | Mean TV |
+|---|---:|---:|---:|---:|
+| Mean | 3.95124 | 52.00 | 0 | 0 |
+| FF | 3.95175 | 52.03 | 0.000030 | 0.00113 |
+| SS | 3.94913 | 51.89 | 0.000272 | 0.01790 |
+| **SSgain** | **3.68665** | **39.91** | **0.001012** | **0.60945** |
+| R1 | 3.82913 | 46.02 | 0.02522 | 0.16996 |
+| R4 | 3.62462 | 37.51 | 0.20312 | 0.42186 |
+| R8 | 3.44381 | 31.31 | 0.37918 | 0.52621 |
+| R16 | 3.32408 | 27.77 | 0.51705 | 0.59417 |
+| Standard | 3.27608 | 26.47 | 0.55955 | 0.61452 |
+
+![Held-out loss above standard and predictive errors on fixed weights](results/boundary.png)
+
+Intervals resample articles, holding the three fitted seeds fixed.
+Some are narrower than the plotting symbols. The TV columns refer to
+frozen replacements. For R4, R8, R16 and standard, Taylor rescales
+each row where necessary to preserve positivity. This guard uses
+the observed minimum score, unlike the conservative Cauchy guard
+in the earlier temperature study. At R16, the guard was active on
+94.9% of the final rows in the diagnostic batch.
+
+### A mean replacement loses information that Taylor preserves
+
+On SSgain, Taylor changed 1,441 of 966,027 top predictions. Its NLL
+change was +0.000010 nats per token, with a paired 95% interval of
+−0.000002 to +0.000020. The mean changed 692,784 top predictions
+and increased NLL by 1.7623. The mean substitution here removes the
+signed attention branch, unlike training a mean model from scratch.
+The modified block can exploit a nonuniform signal that is well
+approximated by a first-order term.
+
+On two numerical-check windows per seed, stable FP32 inference differed
+from FP64 by 0.00000088 TV. Subtracting the two FP32 averages directly
+gave 0.0040 TV, larger than the FP64 Taylor effect of 0.00097.
+Adding pre-gain noise at 10⁻⁶ times the value RMS gave 0.023 TV and
+at 10⁻⁴ gave 0.720. These perturbation checks use a small subset and
+do not estimate hardware error rates.
+
 ## Reproduction
 
 Run from the repository root in the [matched training](../training_5090/README.md)
