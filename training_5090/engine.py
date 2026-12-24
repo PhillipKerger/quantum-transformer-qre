@@ -33,9 +33,9 @@ def schedule(task, step, total):
     return base*(.55+.45*math.cos(math.pi*(step-warm)/(total-1-warm)))
 
 
-def init(task, seed):
+def init(task, seed, factory=Decoder):
     torch.manual_seed(seed)
-    model = Decoder("paired" if task == "aligned" else task).to(DEVICE)
+    model = factory("paired" if task == "aligned" else task).to(DEVICE)
     if task == "aligned":
         # Same starting Q and K maps, then independent learnable parameters.
         with torch.no_grad():
@@ -51,16 +51,17 @@ def init(task, seed):
 
 class Step:
     """First update eager to initialize Adam. Record the next update, then replay."""
-    def __init__(self, model, optimizer, mode):
+    def __init__(self, model, optimizer, mode, amp=True):
         self.model = model
         self.opt = optimizer
         self.mode = mode
+        self.amp = amp
         self.graph = None
         self.it = 0
 
     def update(self, x, y):
         self.opt.zero_grad(set_to_none=True)
-        with torch.autocast("cuda", dtype=torch.bfloat16):
+        with torch.autocast("cuda", dtype=torch.bfloat16, enabled=self.amp):
             logits = self.model(x, self.mode)
             loss = F.cross_entropy(logits.flatten(0, -2), y.flatten())
         loss.backward()

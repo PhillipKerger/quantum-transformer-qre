@@ -74,12 +74,16 @@ class Block(nn.Module):
 
 
 class Decoder(nn.Module):
-    def __init__(self, task):
+    def __init__(self, task, shape=None):
         super().__init__()
         self.task = task
         self.lm = task == "lm"
         if self.lm:
             depth, width, heads, vocab, classes = 10, 512, 8, 8192, 8192
+            if shape is not None:
+                depth, width, heads = shape
+                if min(shape) < 1 or width % 2 or width % heads:
+                    raise ValueError("Invalid decoder dimensions")
         else:
             from synthetic import VOCAB, CLASSES
             depth, width, heads, vocab, classes = 3, 128, 4, VOCAB, CLASSES[

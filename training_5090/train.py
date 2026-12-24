@@ -43,7 +43,7 @@ def blocks(tokens, seed, updates, b, t):
     return tokens.unfold(0, t+1, t), index, hashlib.sha256(picked.tobytes()).hexdigest()
 
 
-def run(task, mode, seed, tokens, folder, env, attention=None):
+def run(task, mode, seed, tokens, folder, env, attention=None, factory=None, amp=True):
     key = f"{task}_{mode}_{seed}"
     path = folder / f"{key}.json"
     checkpoint = folder / f"{key}.pt"
@@ -53,10 +53,19 @@ def run(task, mode, seed, tokens, folder, env, attention=None):
     language = task == "lm"
     plan = LANGUAGE if language else CURRICULUM
     total = sum(s for s, b, t in plan)
-    model, opt, lr = init(task, seed)
+    model, opt, lr = init(task, seed) if factory is None else init(task, seed, factory)
     record = dict(**env, task=task, mode=mode, seed=seed,
                   parameters=sum(p.numel() for p in model.parameters()),
                   init_sha256=digest(model), plan=plan, history=[])
+    if factory is not None:
+        if hasattr(attention, "bind"):
+            attention.bind(model)
+        record["amp"] = amp
+        h = hashlib.sha256()
+        for name, p in model.named_parameters():
+            if name != "log_gain":
+                h.update(p.detach().cpu().numpy().tobytes())
+        record["base_sha256"] = h.hexdigest()
     if language:
         windows, order, record["order_sha256"] = blocks(tokens, seed, *plan[0])
     else:
@@ -68,7 +77,7 @@ def run(task, mode, seed, tokens, folder, env, attention=None):
     start = perf_counter()
     print("Start", key, flush=True)
     for updates, b, t in plan:
-        step = Step(model, opt, mode if attention is None else attention)
+        step = Step(model, opt, mode if attention is None else attention, amp=amp)
         for j in range(updates):
             if language:
                 z = windows[order[it]].long()
