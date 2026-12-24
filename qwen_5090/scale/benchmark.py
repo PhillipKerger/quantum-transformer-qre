@@ -8,10 +8,16 @@ from time import perf_counter
 
 import torch
 
-from capture import verify_books
-from model import ROOT, load, forward
-from attention import Attention
-from design import LENGTHS
+if __package__:
+    from .capture import verify_books
+    from .model import ROOT, load, forward
+    from .attention import Attention
+    from .design import LENGTHS
+else:
+    from capture import verify_books
+    from model import ROOT, load, forward
+    from attention import Attention
+    from design import LENGTHS
 
 STEPS = 8
 KINDS = ("exact", "mean", "linear")
@@ -74,20 +80,20 @@ def bytes_in_cache(obj):
     return sum({s.data_ptr(): s.nbytes() for s in tensors(obj)}.values())
 
 
-def timed(model, ids, kind):
+def timed(model, ids, kind, hook_type=Attention, run=forward):
     n = ids.size(1)
-    hook = Attention("norm", kind, cache=True)
+    hook = hook_type("norm", kind, cache=True)
     split = n-STEPS
     torch.cuda.synchronize()
     torch.cuda.reset_peak_memory_stats()
     tic = perf_counter()
-    lp = [forward(model, ids[:, :split], hook, count=1)[0]]
+    lp = [run(model, ids[:, :split], hook, count=1)[0]]
     torch.cuda.synchronize()
     mid = perf_counter()
     peak = torch.cuda.max_memory_allocated()
     torch.cuda.reset_peak_memory_stats()
     for i in range(split, n):
-        lp.append(forward(model, ids[:, i:i+1], hook, offset=i, count=1)[0])
+        lp.append(run(model, ids[:, i:i+1], hook, offset=i, count=1)[0])
     torch.cuda.synchronize()
     end = perf_counter()
     results = dict(n=n, kind=kind, prefill_tokens=split, steps=STEPS,

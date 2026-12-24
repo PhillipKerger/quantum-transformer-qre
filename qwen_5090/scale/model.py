@@ -7,9 +7,13 @@ import numpy as np
 import torch
 from transformers import AutoModelForCausalLM
 
-from attention import Attention
-sys.path.insert(0, str(Path(__file__).resolve().parent.parent))
-from inputs import ROOT, REVISION, WEIGHTS, FILES, verify
+if __package__:
+    from .attention import Attention
+    from ..inputs import ROOT, REVISION, WEIGHTS, FILES, verify
+else:
+    from attention import Attention
+    sys.path.insert(0, str(Path(__file__).resolve().parent.parent))
+    from inputs import ROOT, REVISION, WEIGHTS, FILES, verify
 
 
 def load(cache):

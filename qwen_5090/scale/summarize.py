@@ -6,8 +6,12 @@ from pathlib import Path
 
 import numpy as np
 
-from design import LENGTHS, SWEEP, GRID, METRICS, FIELDS, COLUMNS
-from resources import write_summary
+if __package__:
+    from .design import LENGTHS, SWEEP, GRID, METRICS, FIELDS, COLUMNS
+    from .resources import write_summary
+else:
+    from design import LENGTHS, SWEEP, GRID, METRICS, FIELDS, COLUMNS
+    from resources import write_summary
 
 HERE = Path(__file__).resolve().parent
 SEED = 20261223
@@ -38,15 +42,34 @@ def validate(results, n, keys):
                 and tuple(q["reductions"]) == ("mean", "max", "min"), "Schema mismatch")
         v, diag, native, mean = q["values"], q["diag"], q["native_nll"], q["mean_nll"]
         stats = rows["stats"]
-    m, b = len(modes), len(keys)
+    require(len(native) == len(keys) and stats.shape == (len(modes), len(keys), 36, 32, len(FIELDS))
+            and np.isfinite(stats).all(), f"Invalid row statistics at {n}")
+    np.testing.assert_allclose(stats[0, ..., FIELDS.index("beta")], 1., atol=2e-7)
+    np.testing.assert_allclose(stats[-1, ..., FIELDS.index("scale")], 128**-.5, atol=1e-7)
+    yield from quality_rows(n, modes, v, diag, native, mean)
+
+
+def head_diagnostics(mode, diag):
+    """Summarize one setting, given [book, reduction, metric]."""
+    local = {f"local_{metric}": float(diag[:, 0, i].astype(float).mean())
+             for i, metric in enumerate(METRICS)
+             if mode == "norm" or metric != "taylor_tv_bound"}
+    local.update(local_linear_tv_max=float(diag[:, 1, 1].max()),
+                 local_norm_z_max=float(diag[:, 1, 4].max()),
+                 local_weight_min=float(diag[:, 2, 6].min()))
+    return local
+
+
+def quality_rows(n, modes, v, diag, native, mean):
+    """Shared predictive comparisons and per-head diagnostics for paired books."""
+    m, b = len(modes), len(native)
     require(v.shape == (m, b, 16, len(COLUMNS)) and native.shape == mean.shape == (b, 16)
-            and diag.shape == (m, b, 3, len(METRICS))
-            and stats.shape == (m, b, 36, 32, len(FIELDS)), f"Shape error at {n}")
+            and diag.shape == (m, b, 3, len(METRICS)), f"Shape error at {n}")
     missing = np.zeros(v.shape, dtype=bool)
-    if n not in SWEEP:
+    if len(modes) == 2:
         missing[-1, ..., -4:] = True
     require(np.isnan(v[missing]).all() and np.isfinite(v[~missing]).all()
-            and np.isfinite(diag).all() and np.isfinite(stats).all(), "Missing or invalid values")
+            and np.isfinite(diag).all(), "Missing or invalid values")
     np.testing.assert_allclose(v[..., 0]-native, v[..., 1], atol=1e-12)
     np.testing.assert_allclose(v[..., 0]-mean, v[..., 5], atol=1e-12)
     np.testing.assert_allclose(v[-1, ..., 0], native, atol=1e-12)
@@ -61,8 +84,6 @@ def validate(results, n, keys):
     require((diag[0, :, 1, 4] <= 1.00001).all() and (diag[0, :, 1, 5] == 0).all()
             and (diag[0, :, 1, 1] <= diag[0, :, 1, 8]+1e-6).all()
             and diag[:, :, 2, 6].min() >= 0, "Local weight or bound check failed")
-    np.testing.assert_allclose(stats[0, ..., FIELDS.index("beta")], 1., atol=2e-7)
-    np.testing.assert_allclose(stats[-1, ..., FIELDS.index("scale")], 128**-.5, atol=1e-7)
     for j, mode in enumerate(modes):
         a = dict(zip(COLUMNS, np.moveaxis(v[j], -1, 0), strict=True))
         a.update(native_nll=native, mean_nll=mean)
@@ -70,13 +91,7 @@ def validate(results, n, keys):
         a["linear_minus_exact"] = -a.pop("delta_linear")
         a["linear_nll"] = a["linear_minus_exact"] + a["nll"]
         agg = {k: x.mean(1) for k, x in a.items() if np.isfinite(x).all()}
-        local = {f"local_{metric}": float(diag[j, :, 0, i].astype(float).mean())
-                 for i, metric in enumerate(METRICS)
-                 if mode == "norm" or metric != "taylor_tv_bound"}
-        local.update(local_linear_tv_max=float(diag[j, :, 1, 1].max()),
-                     local_norm_z_max=float(diag[j, :, 1, 4].max()),
-                     local_weight_min=float(diag[j, :, 2, 6].min()))
-        yield dict(n=n, mode=mode, books=b, targets=b*16), agg, local
+        yield dict(n=n, mode=mode, books=b, targets=b*16), agg, head_diagnostics(mode, diag[j])
 
 
 def summarize(results, lengths=LENGTHS):
@@ -84,41 +99,50 @@ def summarize(results, lengths=LENGTHS):
         keys = tuple(row["book_id"] for row in csv.DictReader(f) if row["split"] == "test")
     b = len(keys)
     require(b == len(set(keys)) == 32, "Unexpected test manifest")
-    draws = np.random.default_rng(SEED).integers(b, size=(10000, b))
+    settings = (item for n in lengths for item in validate(results, n, keys))
+    return aggregate(results, lengths, b, settings)
+
+
+def aggregate(results, lengths, b, settings):
+    """Use one paired bootstrap across every setting of the same ordered cohort."""
+    draws = np.random.default_rng(SEED).integers(b, size=(10000 if b > 1 else 0, b))
     freq = np.array([np.bincount(ix, minlength=b) for ix in draws])
     records, family, diagnostics = [], [], []
-    for n in lengths:
-        for desc, x, local in validate(results, n, keys):
-            row = {**desc, **{k: v.mean() for k, v in x.items()}, **local}
-            records.append(row)
-            for name in ("delta_native", "tv_native", "tv_mean", "tv_linear",
-                         "mean_minus_exact", "linear_minus_exact"):
-                if name not in x:
-                    continue
-                means = freq @ x[name] / b
-                row[name+"_lo"], row[name+"_hi"] = np.quantile(means, [.025, .975])
-                if name in THRESHOLDS:
-                    error = x[name].std(ddof=1)/np.sqrt(b)
-                    family.append((row, name, error))
-                    if error > 0:
-                        diagnostics.append(x[name])
-            for name in ("tv_mean", "tv_linear"):
-                if name in x:
-                    row[name+"_max_book"] = x[name].max()
+    for desc, x, local in settings:
+        require(desc["books"] == b, "Paired comparisons require the same book count")
+        row = {**desc, **{k: v.mean() for k, v in x.items()}, **local}
+        records.append(row)
+        for name in ("delta_native", "tv_native", "tv_mean", "tv_linear",
+                     "mean_minus_exact", "linear_minus_exact"):
+            if name not in x or b < 2:
+                continue
+            means = freq @ x[name] / b
+            row[name+"_lo"], row[name+"_hi"] = np.quantile(means, [.025, .975])
+            if name in THRESHOLDS:
+                error = x[name].std(ddof=1)/np.sqrt(b)
+                family.append((row, name, error))
+                if error > 0:
+                    diagnostics.append(x[name])
+        for name in ("tv_mean", "tv_linear"):
+            if name in x:
+                row[name+"_max_book"] = x[name].max()
     # One paired resample for the entire family. Deterministic self-comparisons
     # have zero standard error and do not enter the maximum.
-    x = np.stack(diagnostics, axis=1)
-    se = x.std(axis=0, ddof=1)/np.sqrt(b)
-    z = np.quantile(np.abs((freq@x/b-x.mean(0))/se).max(1), .95)
+    z = 0.0 if b > 1 else None
+    if diagnostics:
+        x = np.stack(diagnostics, axis=1)
+        se = x.std(axis=0, ddof=1)/np.sqrt(b)
+        z = np.quantile(np.abs((freq@x/b-x.mean(0))/se).max(1), .95)
     for row, name, error in family:
         row[name+"_joint_lo"] = row[name]-z*error
         row[name+"_joint_hi"] = row[name]+z*error
         row[name+"_pass"] = int(row[name+"_joint_hi"] <= THRESHOLDS[name])
-    for row in records:
-        row["native_pass"] = int(row["tv_native_pass"] and row["delta_native_pass"])
+    if b > 1:
+        for row in records:
+            row["native_pass"] = int(row["tv_native_pass"] and row["delta_native_pass"])
     write(results/"quality.csv", records)
     details = dict(seed=SEED, draws=len(freq), lengths=list(lengths), thresholds=THRESHOLDS,
-                   joint_multiplier=z, nonconstant_means=x.shape[1])
+                   joint_multiplier=z, nonconstant_means=len(diagnostics))
     (results/"bootstrap.json").write_text(json.dumps(details, indent=2)+"\n")
     return records
 

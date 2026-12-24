@@ -18,17 +18,20 @@ ANGLE_LAYERS = 2 * (WIDTH.bit_length() - 1) + 1  # two direction trees and one m
 LN10 = np.log(10.0)
 
 
-def centered(n, B, logZ_lower, logZ):
-    """Phase 10D SelectSwap budget adapted to 128 features, per row."""
-    bits = np.maximum(26, np.ceil(np.log2(4 * ANGLE_LAYERS * np.pi * B / EPS))).astype(int)
-    delta = ANGLE_LAYERS * np.pi * B * np.exp2(-bits)
+def centered(n, B, logZ_lower, logZ, width=WIDTH):
+    """Phase 10D SelectSwap budget for a power-of-two head width, per row."""
+    if width <= 0 or width & (width - 1):
+        raise ValueError("Expected a power of two for head width")
+    layers = 2 * (width.bit_length() - 1) + 1
+    bits = np.maximum(26, np.ceil(np.log2(4 * layers * np.pi * B / EPS))).astype(int)
+    delta = layers * np.pi * B * np.exp2(-bits)
     cost = estimate(n, B, logZ_lower - delta, EPS, route="QSVT", direct=True)
     measured = estimate(n, B, logZ - delta, EPS, route="QSVT", direct=True)
     d = cost["degree"]
     calls = cost["log10_calls_fixed"]
     ccx = np.empty_like(calls)
     for b in np.unique(bits):
-        loader = plan(n, WIDTH, int(b), cap=512)
+        loader = plan(n, width, int(b), cap=512)
         mask = bits == b
         # Each polynomial uses d ordinary signals and one controlled signal.
         per_call = loader["lookup_toffoli"] + loader["extra_control_toffoli"] / (d[mask] + 1)
@@ -46,12 +49,12 @@ def bounded(x, low, high, label):
     return clipped
 
 
-def summarize(n, mode, stats):
+def summarize(n, mode, stats, layers=36, heads=32, width=WIDTH):
     """Summarize one setting with dimensions book, layer, query head, field."""
     if n < 16 or n & (n - 1):
         raise ValueError("Expected a power of two with complete 16-key groups")
-    if stats.ndim != 4 or stats.shape[1:] != (36, 32, 10) or not len(stats):
-        raise ValueError("Expected [books, 36, 32, 10] row statistics")
+    if stats.ndim != 4 or stats.shape[1:] != (layers, heads, 10) or not len(stats):
+        raise ValueError(f"Expected [books, {layers}, {heads}, 10] row statistics")
     if not np.isfinite(stats).all():
         raise ValueError("Nonfinite row statistics")
     lo, hi, logZ, B, entropy, pmax, beta, scale, raw_logZ, lower = np.moveaxis(
@@ -68,7 +71,7 @@ def summarize(n, mode, stats):
     entropy = bounded(entropy, 0, log_n, "entropy")
     pmax = bounded(pmax, 1 / n, 1, "maximum probability")
 
-    metrics = centered(n, B, lower, logZ)
+    metrics = centered(n, B, lower, logZ, width)
     # Oracle controls use measured partition sums, without loader rounding.
     matrix = estimate(n, beta, raw_logZ, EPS, route="LCU")
     matrix_qsvt = estimate(n, beta, raw_logZ, EPS, route="QSVT")
