@@ -1,0 +1,1189 @@
+{
+  "rows": [
+    {
+      "gpu": "NVIDIA GeForce RTX 5090",
+      "torch": "2.8.0+cu128",
+      "cuda": "12.8",
+      "source_sha256": "4d2203f4f094c7bf65fb2628bae04eb1f759ef35a16246ee4f181cea0e133b50",
+      "task": "recall",
+      "width": 64,
+      "depth": 10,
+      "seed": 8301,
+      "law": "guo",
+      "parameters": 300032,
+      "init_sha256": "911b92d7f6f4892d6e2a9b5014bfd27909f08f76011147dc870e224783d24feb",
+      "plan": [
+        [
+          768,
+          32,
+          64
+        ],
+        [
+          640,
+          32,
+          128
+        ],
+        [
+          128,
+          32,
+          256
+        ]
+      ],
+      "test_seed": 96256,
+      "test_sha256": "3a17554387720f89c0ad290ab0ca8074a716713846b08b2ee8a48eff0a6961df",
+      "stages": [
+        {
+          "length": 64,
+          "batch": 32,
+          "updates": 48,
+          "warmup_seconds": 0.46277042000002666,
+          "seconds": 0.06578031099999748,
+          "timed_updates": 40,
+          "projected_seconds": 1.7125963289999788
+        },
+        {
+          "length": 128,
+          "batch": 32,
+          "updates": 48,
+          "warmup_seconds": 0.153933434999999,
+          "seconds": 0.08722873400000708,
+          "timed_updates": 40,
+          "projected_seconds": 1.532147432200111
+        },
+        {
+          "length": 256,
+          "batch": 32,
+          "updates": 48,
+          "warmup_seconds": 0.11939033000001587,
+          "seconds": 0.1341722720000007,
+          "timed_updates": 40,
+          "projected_seconds": 0.521907146000018
+        }
+      ],
+      "history": [
+        {
+          "step": 48,
+          "n": 64,
+          "loss": 2.7948867082595825,
+          "grad_norm": 2.832735334833463,
+          "max_norm": 3.2953169345855713
+        },
+        {
+          "step": 96,
+          "n": 128,
+          "loss": 2.79417622089386,
+          "grad_norm": 2.8230087185899415,
+          "max_norm": 3.745718240737915
+        },
+        {
+          "step": 144,
+          "n": 256,
+          "loss": 2.794315919280052,
+          "grad_norm": 2.862560421228409,
+          "max_norm": 4.028321266174316
+        }
+      ],
+      "steps": 144,
+      "train_seconds": 1.026076073000013,
+      "projected_train_seconds": 3.7666509072001078,
+      "final_sha256": "9708f2cc57e20da7379161dfac228e2eed5bacf2c2d096a9724ff02b0cd97c92",
+      "seconds": 3.194464087,
+      "peak_gib": 0.299501895904541,
+      "projected_seconds": 5.9350389212000945
+    },
+    {
+      "gpu": "NVIDIA GeForce RTX 5090",
+      "torch": "2.8.0+cu128",
+      "cuda": "12.8",
+      "source_sha256": "4d2203f4f094c7bf65fb2628bae04eb1f759ef35a16246ee4f181cea0e133b50",
+      "task": "recall",
+      "width": 64,
+      "depth": 10,
+      "seed": 8301,
+      "law": "standard",
+      "parameters": 300032,
+      "init_sha256": "911b92d7f6f4892d6e2a9b5014bfd27909f08f76011147dc870e224783d24feb",
+      "plan": [
+        [
+          768,
+          32,
+          64
+        ],
+        [
+          640,
+          32,
+          128
+        ],
+        [
+          128,
+          32,
+          256
+        ]
+      ],
+      "test_seed": 96256,
+      "test_sha256": "3a17554387720f89c0ad290ab0ca8074a716713846b08b2ee8a48eff0a6961df",
+      "stages": [
+        {
+          "length": 64,
+          "batch": 32,
+          "updates": 48,
+          "warmup_seconds": 0.13530560000000946,
+          "seconds": 0.0548041899999987,
+          "timed_updates": 40,
+          "projected_seconds": 1.1765852099999847
+        },
+        {
+          "length": 128,
+          "batch": 32,
+          "updates": 48,
+          "warmup_seconds": 0.13994278800001325,
+          "seconds": 0.07471694599999523,
+          "timed_updates": 40,
+          "projected_seconds": 1.320470534799938
+        },
+        {
+          "length": 256,
+          "batch": 32,
+          "updates": 48,
+          "warmup_seconds": 0.1397520360000044,
+          "seconds": 0.11785958900000537,
+          "timed_updates": 40,
+          "projected_seconds": 0.4933308030000205
+        }
+      ],
+      "history": [
+        {
+          "step": 48,
+          "n": 64,
+          "loss": 2.2554002006848655,
+          "grad_norm": 3.431102767586708,
+          "max_norm": 4.003032684326172
+        },
+        {
+          "step": 96,
+          "n": 128,
+          "loss": 0.4845215881553789,
+          "grad_norm": 1.6027415860444307,
+          "max_norm": 3.3862178325653076
+        },
+        {
+          "step": 144,
+          "n": 256,
+          "loss": 0.027129012082392972,
+          "grad_norm": 0.13634092337451875,
+          "max_norm": 0.3678717613220215
+        }
+      ],
+      "steps": 144,
+      "train_seconds": 0.6644896459999927,
+      "projected_train_seconds": 2.990386547799943,
+      "final_sha256": "31f20e58c0b3b14b397f4d8d09c48243fba91401fb8c28fb9cc8b2f2fecd6686",
+      "seconds": 1.1542964329999847,
+      "peak_gib": 0.2994875907897949,
+      "projected_seconds": 3.480193334799935
+    },
+    {
+      "gpu": "NVIDIA GeForce RTX 5090",
+      "torch": "2.8.0+cu128",
+      "cuda": "12.8",
+      "source_sha256": "4d2203f4f094c7bf65fb2628bae04eb1f759ef35a16246ee4f181cea0e133b50",
+      "task": "count",
+      "width": 64,
+      "depth": 11,
+      "seed": 8301,
+      "law": "guo",
+      "parameters": 348672,
+      "init_sha256": "79849b8785faee7d959ee3697f0bea52f6eac1f3820df66b15200f52fc0db1b4",
+      "plan": [
+        [
+          768,
+          32,
+          64
+        ],
+        [
+          640,
+          32,
+          128
+        ],
+        [
+          128,
+          32,
+          256
+        ]
+      ],
+      "test_seed": 98304,
+      "test_sha256": "e224f2ee18eb004ff03c7af63dd1deb237b3a91a971cbf37bf17775be5a74fa8",
+      "stages": [
+        {
+          "length": 64,
+          "batch": 32,
+          "updates": 48,
+          "warmup_seconds": 0.16906490499999904,
+          "seconds": 0.07103056500000093,
+          "timed_updates": 40,
+          "projected_seconds": 1.5186456400000168
+        },
+        {
+          "length": 128,
+          "batch": 32,
+          "updates": 48,
+          "warmup_seconds": 0.16599032000002012,
+          "seconds": 0.09307749900000317,
+          "timed_updates": 40,
+          "projected_seconds": 1.6366148042000703
+        },
+        {
+          "length": 256,
+          "batch": 32,
+          "updates": 48,
+          "warmup_seconds": 0.15824561799999515,
+          "seconds": 0.13494590799999173,
+          "timed_updates": 40,
+          "projected_seconds": 0.5630833419999703
+        }
+      ],
+      "history": [
+        {
+          "step": 48,
+          "n": 64,
+          "loss": 1.7114342500766118,
+          "grad_norm": 3.1617234870791435,
+          "max_norm": 4.7675347328186035
+        },
+        {
+          "step": 96,
+          "n": 128,
+          "loss": 0.8104977756738663,
+          "grad_norm": 4.206706049541633,
+          "max_norm": 7.9588823318481445
+        },
+        {
+          "step": 144,
+          "n": 256,
+          "loss": 0.34317950780193013,
+          "grad_norm": 4.356103551884492,
+          "max_norm": 9.714314460754395
+        }
+      ],
+      "steps": 144,
+      "train_seconds": 0.7954902110000148,
+      "projected_train_seconds": 3.7183437862000575,
+      "final_sha256": "f364babb3630332896b0b451d68e7dff15d06b415f042dddf54d32d4355315b5",
+      "seconds": 1.2889733760000013,
+      "peak_gib": 0.32705020904541016,
+      "projected_seconds": 4.2118269512000435
+    },
+    {
+      "gpu": "NVIDIA GeForce RTX 5090",
+      "torch": "2.8.0+cu128",
+      "cuda": "12.8",
+      "source_sha256": "4d2203f4f094c7bf65fb2628bae04eb1f759ef35a16246ee4f181cea0e133b50",
+      "task": "count",
+      "width": 64,
+      "depth": 11,
+      "seed": 8301,
+      "law": "standard",
+      "parameters": 348672,
+      "init_sha256": "79849b8785faee7d959ee3697f0bea52f6eac1f3820df66b15200f52fc0db1b4",
+      "plan": [
+        [
+          768,
+          32,
+          64
+        ],
+        [
+          640,
+          32,
+          128
+        ],
+        [
+          128,
+          32,
+          256
+        ]
+      ],
+      "test_seed": 98304,
+      "test_sha256": "e224f2ee18eb004ff03c7af63dd1deb237b3a91a971cbf37bf17775be5a74fa8",
+      "stages": [
+        {
+          "length": 64,
+          "batch": 32,
+          "updates": 48,
+          "warmup_seconds": 0.12956096899998215,
+          "seconds": 0.05863611300000571,
+          "timed_updates": 40,
+          "projected_seconds": 1.2436471160000906
+        },
+        {
+          "length": 128,
+          "batch": 32,
+          "updates": 48,
+          "warmup_seconds": 0.1392103889999987,
+          "seconds": 0.07990780500000483,
+          "timed_updates": 40,
+          "projected_seconds": 1.401753708000075
+        },
+        {
+          "length": 256,
+          "batch": 32,
+          "updates": 48,
+          "warmup_seconds": 0.1374440849999985,
+          "seconds": 0.12486032600000385,
+          "timed_updates": 40,
+          "projected_seconds": 0.51202506300001
+        }
+      ],
+      "history": [
+        {
+          "step": 48,
+          "n": 64,
+          "loss": 1.6649082005023956,
+          "grad_norm": 3.4028673569361367,
+          "max_norm": 5.7016425132751465
+        },
+        {
+          "step": 96,
+          "n": 128,
+          "loss": 0.598641878614823,
+          "grad_norm": 6.007181028525035,
+          "max_norm": 25.481395721435547
+        },
+        {
+          "step": 144,
+          "n": 256,
+          "loss": 0.3596590554031233,
+          "grad_norm": 8.346527514358362,
+          "max_norm": 28.150949478149414
+        }
+      ],
+      "steps": 144,
+      "train_seconds": 0.6724166310000044,
+      "projected_train_seconds": 3.1574258870001755,
+      "final_sha256": "d910673c4498211403c4270d03409ffdd68364441ef56d2765e6aa654db91127",
+      "seconds": 1.1688611730000105,
+      "peak_gib": 0.32703447341918945,
+      "projected_seconds": 3.6538704290001816
+    },
+    {
+      "gpu": "NVIDIA GeForce RTX 5090",
+      "torch": "2.8.0+cu128",
+      "cuda": "12.8",
+      "source_sha256": "4d2203f4f094c7bf65fb2628bae04eb1f759ef35a16246ee4f181cea0e133b50",
+      "task": "recall",
+      "width": 128,
+      "depth": 10,
+      "seed": 8301,
+      "law": "guo",
+      "parameters": 1173504,
+      "init_sha256": "8ecf23db01e1513f0433f027d3da84b7b9842f73b50706f4bb7888af60679ea8",
+      "plan": [
+        [
+          768,
+          32,
+          64
+        ],
+        [
+          640,
+          32,
+          128
+        ],
+        [
+          128,
+          32,
+          256
+        ]
+      ],
+      "test_seed": 96256,
+      "test_sha256": "3a17554387720f89c0ad290ab0ca8074a716713846b08b2ee8a48eff0a6961df",
+      "stages": [
+        {
+          "length": 64,
+          "batch": 32,
+          "updates": 48,
+          "warmup_seconds": 0.1765992640000036,
+          "seconds": 0.09331001600000377,
+          "timed_updates": 40,
+          "projected_seconds": 1.9494895680000752
+        },
+        {
+          "length": 128,
+          "batch": 32,
+          "updates": 48,
+          "warmup_seconds": 0.1515034849999779,
+          "seconds": 0.13414989399998944,
+          "timed_updates": 40,
+          "projected_seconds": 2.2710718101998113
+        },
+        {
+          "length": 256,
+          "batch": 32,
+          "updates": 48,
+          "warmup_seconds": 0.17932527299998924,
+          "seconds": 0.2661758289999909,
+          "timed_updates": 40,
+          "projected_seconds": 0.977852759999962
+        }
+      ],
+      "history": [
+        {
+          "step": 48,
+          "n": 64,
+          "loss": 2.798546572526296,
+          "grad_norm": 2.9181865602731705,
+          "max_norm": 3.847184896469116
+        },
+        {
+          "step": 96,
+          "n": 128,
+          "loss": 2.8006466825803122,
+          "grad_norm": 2.8615406826138496,
+          "max_norm": 3.7419140338897705
+        },
+        {
+          "step": 144,
+          "n": 256,
+          "loss": 2.8012597362200418,
+          "grad_norm": 2.8992416709661484,
+          "max_norm": 4.020748615264893
+        }
+      ],
+      "steps": 144,
+      "train_seconds": 1.0038159400000097,
+      "projected_train_seconds": 5.1984141381998485,
+      "final_sha256": "ebb312fd20d75435679a77cd9ee8d1335f8cfc104ff40fe4cc90a767bff2e590",
+      "seconds": 1.7131179840000073,
+      "peak_gib": 0.5676312446594238,
+      "projected_seconds": 5.907716182199846
+    },
+    {
+      "gpu": "NVIDIA GeForce RTX 5090",
+      "torch": "2.8.0+cu128",
+      "cuda": "12.8",
+      "source_sha256": "4d2203f4f094c7bf65fb2628bae04eb1f759ef35a16246ee4f181cea0e133b50",
+      "task": "recall",
+      "width": 128,
+      "depth": 10,
+      "seed": 8301,
+      "law": "standard",
+      "parameters": 1173504,
+      "init_sha256": "8ecf23db01e1513f0433f027d3da84b7b9842f73b50706f4bb7888af60679ea8",
+      "plan": [
+        [
+          768,
+          32,
+          64
+        ],
+        [
+          640,
+          32,
+          128
+        ],
+        [
+          128,
+          32,
+          256
+        ]
+      ],
+      "test_seed": 96256,
+      "test_sha256": "3a17554387720f89c0ad290ab0ca8074a716713846b08b2ee8a48eff0a6961df",
+      "stages": [
+        {
+          "length": 64,
+          "batch": 32,
+          "updates": 48,
+          "warmup_seconds": 0.15006989299999418,
+          "seconds": 0.08605073100000027,
+          "timed_updates": 40,
+          "projected_seconds": 1.7850337819999993
+        },
+        {
+          "length": 128,
+          "batch": 32,
+          "updates": 48,
+          "warmup_seconds": 0.16794211199999154,
+          "seconds": 0.12081757699999685,
+          "timed_updates": 40,
+          "projected_seconds": 2.076859828599942
+        },
+        {
+          "length": 256,
+          "batch": 32,
+          "updates": 48,
+          "warmup_seconds": 0.17282801299998596,
+          "seconds": 0.2510385540000186,
+          "timed_updates": 40,
+          "projected_seconds": 0.9259436750000418
+        }
+      ],
+      "history": [
+        {
+          "step": 48,
+          "n": 64,
+          "loss": 1.8829472313324611,
+          "grad_norm": 3.2601291636625924,
+          "max_norm": 3.8678953647613525
+        },
+        {
+          "step": 96,
+          "n": 128,
+          "loss": 0.14087664923863485,
+          "grad_norm": 0.5986299464323869,
+          "max_norm": 2.3203811645507812
+        },
+        {
+          "step": 144,
+          "n": 256,
+          "loss": 0.005468511454334172,
+          "grad_norm": 0.028255277158071596,
+          "max_norm": 0.05517912283539772
+        }
+      ],
+      "steps": 144,
+      "train_seconds": 0.9507148440000037,
+      "projected_train_seconds": 4.7878372855999825,
+      "final_sha256": "ea8cc4ba4a0e7946f400f97a095a26aa0f50600fd1c24e79c7880b7ce118d122",
+      "seconds": 1.7054837279999902,
+      "peak_gib": 0.5676169395446777,
+      "projected_seconds": 5.542606169599969
+    },
+    {
+      "gpu": "NVIDIA GeForce RTX 5090",
+      "torch": "2.8.0+cu128",
+      "cuda": "12.8",
+      "source_sha256": "4d2203f4f094c7bf65fb2628bae04eb1f759ef35a16246ee4f181cea0e133b50",
+      "task": "count",
+      "width": 128,
+      "depth": 11,
+      "seed": 8301,
+      "law": "guo",
+      "parameters": 1328128,
+      "init_sha256": "462ffe4093f41d7543c94298ce878f16a3f26b5042ecdf810b874dadfa27b038",
+      "plan": [
+        [
+          768,
+          32,
+          64
+        ],
+        [
+          640,
+          32,
+          128
+        ],
+        [
+          128,
+          32,
+          256
+        ]
+      ],
+      "test_seed": 98304,
+      "test_sha256": "e224f2ee18eb004ff03c7af63dd1deb237b3a91a971cbf37bf17775be5a74fa8",
+      "stages": [
+        {
+          "length": 64,
+          "batch": 32,
+          "updates": 48,
+          "warmup_seconds": 0.16754058699999064,
+          "seconds": 0.09951197600000228,
+          "timed_updates": 40,
+          "projected_seconds": 2.058268131000034
+        },
+        {
+          "length": 128,
+          "batch": 32,
+          "updates": 48,
+          "warmup_seconds": 0.16860175600001526,
+          "seconds": 0.1468821939999998,
+          "timed_updates": 40,
+          "projected_seconds": 2.489340421200012
+        },
+        {
+          "length": 256,
+          "batch": 32,
+          "updates": 48,
+          "warmup_seconds": 0.20671798399999375,
+          "seconds": 0.28464004400001386,
+          "timed_updates": 40,
+          "projected_seconds": 1.0606381160000353
+        }
+      ],
+      "history": [
+        {
+          "step": 48,
+          "n": 64,
+          "loss": 1.5725036387642224,
+          "grad_norm": 3.1464612732330957,
+          "max_norm": 4.619141578674316
+        },
+        {
+          "step": 96,
+          "n": 128,
+          "loss": 0.5810892650236686,
+          "grad_norm": 3.495305615166823,
+          "max_norm": 7.485241889953613
+        },
+        {
+          "step": 144,
+          "n": 256,
+          "loss": 0.2207468420577546,
+          "grad_norm": 4.287256744379799,
+          "max_norm": 10.488850593566895
+        }
+      ],
+      "steps": 144,
+      "train_seconds": 1.0766585729999747,
+      "projected_train_seconds": 5.608246668200081,
+      "final_sha256": "0d36e3c83e4bb996e30e9252b78956facbe6a4740acac2dab800c5836d3510a0",
+      "seconds": 1.834007698000022,
+      "peak_gib": 0.6232156753540039,
+      "projected_seconds": 6.365595793200129
+    },
+    {
+      "gpu": "NVIDIA GeForce RTX 5090",
+      "torch": "2.8.0+cu128",
+      "cuda": "12.8",
+      "source_sha256": "4d2203f4f094c7bf65fb2628bae04eb1f759ef35a16246ee4f181cea0e133b50",
+      "task": "count",
+      "width": 128,
+      "depth": 11,
+      "seed": 8301,
+      "law": "standard",
+      "parameters": 1328128,
+      "init_sha256": "462ffe4093f41d7543c94298ce878f16a3f26b5042ecdf810b874dadfa27b038",
+      "plan": [
+        [
+          768,
+          32,
+          64
+        ],
+        [
+          640,
+          32,
+          128
+        ],
+        [
+          128,
+          32,
+          256
+        ]
+      ],
+      "test_seed": 98304,
+      "test_sha256": "e224f2ee18eb004ff03c7af63dd1deb237b3a91a971cbf37bf17775be5a74fa8",
+      "stages": [
+        {
+          "length": 64,
+          "batch": 32,
+          "updates": 48,
+          "warmup_seconds": 0.1457495749999964,
+          "seconds": 0.08518393599999285,
+          "timed_updates": 40,
+          "projected_seconds": 1.7642443589998607
+        },
+        {
+          "length": 128,
+          "batch": 32,
+          "updates": 48,
+          "warmup_seconds": 0.1415597160000175,
+          "seconds": 0.12976462500000707,
+          "timed_updates": 40,
+          "projected_seconds": 2.1918407910001294
+        },
+        {
+          "length": 256,
+          "batch": 32,
+          "updates": 48,
+          "warmup_seconds": 0.1643816490000063,
+          "seconds": 0.2667087650000042,
+          "timed_updates": 40,
+          "projected_seconds": 0.9645079440000188
+        }
+      ],
+      "history": [
+        {
+          "step": 48,
+          "n": 64,
+          "loss": 1.4583300600449245,
+          "grad_norm": 3.9379201928774514,
+          "max_norm": 11.214692115783691
+        },
+        {
+          "step": 96,
+          "n": 128,
+          "loss": 0.7784464166810116,
+          "grad_norm": 8.998563175400099,
+          "max_norm": 29.68785285949707
+        },
+        {
+          "step": 144,
+          "n": 256,
+          "loss": 0.3810057671119769,
+          "grad_norm": 6.635864774386088,
+          "max_norm": 26.477792739868164
+        }
+      ],
+      "steps": 144,
+      "train_seconds": 0.9357670680000183,
+      "projected_train_seconds": 4.920593094000009,
+      "final_sha256": "7e4277ec241685387ec1dade31fa83aa5a72473c29da6f87fafb004008a97412",
+      "seconds": 1.6951824260000024,
+      "peak_gib": 0.6231999397277832,
+      "projected_seconds": 5.680008451999993
+    },
+    {
+      "gpu": "NVIDIA GeForce RTX 5090",
+      "torch": "2.8.0+cu128",
+      "cuda": "12.8",
+      "source_sha256": "4d2203f4f094c7bf65fb2628bae04eb1f759ef35a16246ee4f181cea0e133b50",
+      "task": "recall",
+      "width": 256,
+      "depth": 10,
+      "seed": 8301,
+      "law": "guo",
+      "parameters": 4640768,
+      "init_sha256": "974a2662906faa314ce9e1d72d516c1fe5e24006e319c977040bed71d42aebb1",
+      "plan": [
+        [
+          768,
+          32,
+          64
+        ],
+        [
+          640,
+          32,
+          128
+        ],
+        [
+          128,
+          32,
+          256
+        ]
+      ],
+      "test_seed": 96256,
+      "test_sha256": "3a17554387720f89c0ad290ab0ca8074a716713846b08b2ee8a48eff0a6961df",
+      "stages": [
+        {
+          "length": 64,
+          "batch": 32,
+          "updates": 48,
+          "warmup_seconds": 0.19116388999998435,
+          "seconds": 0.20790133200000582,
+          "timed_updates": 40,
+          "projected_seconds": 4.141289198000095
+        },
+        {
+          "length": 128,
+          "batch": 32,
+          "updates": 48,
+          "warmup_seconds": 0.22745062699999608,
+          "seconds": 0.28372871600001304,
+          "timed_updates": 40,
+          "projected_seconds": 4.710364339800202
+        },
+        {
+          "length": 256,
+          "batch": 32,
+          "updates": 48,
+          "warmup_seconds": 0.23064891399999965,
+          "seconds": 0.45500219299998435,
+          "timed_updates": 40,
+          "projected_seconds": 1.5956554929999527
+        }
+      ],
+      "history": [
+        {
+          "step": 48,
+          "n": 64,
+          "loss": 2.812745581070582,
+          "grad_norm": 3.056505704919497,
+          "max_norm": 3.7661783695220947
+        },
+        {
+          "step": 96,
+          "n": 128,
+          "loss": 2.809508810440699,
+          "grad_norm": 2.9115584020813308,
+          "max_norm": 3.8249943256378174
+        },
+        {
+          "step": 144,
+          "n": 256,
+          "loss": 2.8104459742705026,
+          "grad_norm": 2.9417473723491034,
+          "max_norm": 4.115052700042725
+        }
+      ],
+      "steps": 144,
+      "train_seconds": 1.5990174439999976,
+      "projected_train_seconds": 10.44730903080025,
+      "final_sha256": "996440bfcc28f99706b9fc56bcc9f57403cadb0e246f339801c0c0319352a15b",
+      "seconds": 3.276992618999998,
+      "peak_gib": 1.1229438781738281,
+      "projected_seconds": 12.12528420580025
+    },
+    {
+      "gpu": "NVIDIA GeForce RTX 5090",
+      "torch": "2.8.0+cu128",
+      "cuda": "12.8",
+      "source_sha256": "4d2203f4f094c7bf65fb2628bae04eb1f759ef35a16246ee4f181cea0e133b50",
+      "task": "recall",
+      "width": 256,
+      "depth": 10,
+      "seed": 8301,
+      "law": "standard",
+      "parameters": 4640768,
+      "init_sha256": "974a2662906faa314ce9e1d72d516c1fe5e24006e319c977040bed71d42aebb1",
+      "plan": [
+        [
+          768,
+          32,
+          64
+        ],
+        [
+          640,
+          32,
+          128
+        ],
+        [
+          128,
+          32,
+          256
+        ]
+      ],
+      "test_seed": 96256,
+      "test_sha256": "3a17554387720f89c0ad290ab0ca8074a716713846b08b2ee8a48eff0a6961df",
+      "stages": [
+        {
+          "length": 64,
+          "batch": 32,
+          "updates": 48,
+          "warmup_seconds": 0.1516351639999982,
+          "seconds": 0.19081699699998467,
+          "timed_updates": 40,
+          "projected_seconds": 3.777158106999707
+        },
+        {
+          "length": 128,
+          "batch": 32,
+          "updates": 48,
+          "warmup_seconds": 0.16120752899999502,
+          "seconds": 0.2668300130000034,
+          "timed_updates": 40,
+          "projected_seconds": 4.377121734400049
+        },
+        {
+          "length": 256,
+          "batch": 32,
+          "updates": 48,
+          "warmup_seconds": 0.20669267799999602,
+          "seconds": 0.43632840999998734,
+          "timed_updates": 40,
+          "projected_seconds": 1.515677907999958
+        }
+      ],
+      "history": [
+        {
+          "step": 48,
+          "n": 64,
+          "loss": 1.2874377941091855,
+          "grad_norm": 2.6316363687316575,
+          "max_norm": 3.8821494579315186
+        },
+        {
+          "step": 96,
+          "n": 128,
+          "loss": 0.02365610331374531,
+          "grad_norm": 0.12390935805160552,
+          "max_norm": 0.5931785106658936
+        },
+        {
+          "step": 144,
+          "n": 256,
+          "loss": 0.0018357625837476614,
+          "grad_norm": 0.009594981170569858,
+          "max_norm": 0.01715753600001335
+        }
+      ],
+      "steps": 144,
+      "train_seconds": 1.4160261449999894,
+      "projected_train_seconds": 9.669957749399714,
+      "final_sha256": "7ce830af0f7898464ec996e12d7afaa69d678c58f09f9e0cd412e41d07159083",
+      "seconds": 3.0900900309999884,
+      "peak_gib": 1.122929573059082,
+      "projected_seconds": 11.344021635399713
+    },
+    {
+      "gpu": "NVIDIA GeForce RTX 5090",
+      "torch": "2.8.0+cu128",
+      "cuda": "12.8",
+      "source_sha256": "4d2203f4f094c7bf65fb2628bae04eb1f759ef35a16246ee4f181cea0e133b50",
+      "task": "count",
+      "width": 256,
+      "depth": 11,
+      "seed": 8301,
+      "law": "guo",
+      "parameters": 5179392,
+      "init_sha256": "57d2ca321c33d1f5a381264a29956e5d2661e7c036d147a7a5d0169f6de3f983",
+      "plan": [
+        [
+          768,
+          32,
+          64
+        ],
+        [
+          640,
+          32,
+          128
+        ],
+        [
+          128,
+          32,
+          256
+        ]
+      ],
+      "test_seed": 98304,
+      "test_sha256": "e224f2ee18eb004ff03c7af63dd1deb237b3a91a971cbf37bf17775be5a74fa8",
+      "stages": [
+        {
+          "length": 64,
+          "batch": 32,
+          "updates": 48,
+          "warmup_seconds": 0.1850291469999945,
+          "seconds": 0.22099392600000556,
+          "timed_updates": 40,
+          "projected_seconds": 4.3839137410001
+        },
+        {
+          "length": 128,
+          "batch": 32,
+          "updates": 48,
+          "warmup_seconds": 0.1908752090000121,
+          "seconds": 0.30699722399998564,
+          "timed_updates": 40,
+          "projected_seconds": 5.041431348199785
+        },
+        {
+          "length": 256,
+          "batch": 32,
+          "updates": 48,
+          "warmup_seconds": 0.2658037939999929,
+          "seconds": 0.48896105299999704,
+          "timed_updates": 40,
+          "projected_seconds": 1.732686952999984
+        }
+      ],
+      "history": [
+        {
+          "step": 48,
+          "n": 64,
+          "loss": 1.4005416420598824,
+          "grad_norm": 3.5846304520964622,
+          "max_norm": 5.818403720855713
+        },
+        {
+          "step": 96,
+          "n": 128,
+          "loss": 0.6454570281008879,
+          "grad_norm": 3.758994405468305,
+          "max_norm": 8.008333206176758
+        },
+        {
+          "step": 144,
+          "n": 256,
+          "loss": 0.20696522140254578,
+          "grad_norm": 3.3616394959390163,
+          "max_norm": 7.743281364440918
+        }
+      ],
+      "steps": 144,
+      "train_seconds": 1.6635708860000022,
+      "projected_train_seconds": 11.158032042199869,
+      "final_sha256": "8c417352cd085b372a93af876bedba1e19218153269e494f366f41f1ccde2581",
+      "seconds": 3.4026477859999886,
+      "peak_gib": 1.2365241050720215,
+      "projected_seconds": 12.897108942199855
+    },
+    {
+      "gpu": "NVIDIA GeForce RTX 5090",
+      "torch": "2.8.0+cu128",
+      "cuda": "12.8",
+      "source_sha256": "4d2203f4f094c7bf65fb2628bae04eb1f759ef35a16246ee4f181cea0e133b50",
+      "task": "count",
+      "width": 256,
+      "depth": 11,
+      "seed": 8301,
+      "law": "standard",
+      "parameters": 5179392,
+      "init_sha256": "57d2ca321c33d1f5a381264a29956e5d2661e7c036d147a7a5d0169f6de3f983",
+      "plan": [
+        [
+          768,
+          32,
+          64
+        ],
+        [
+          640,
+          32,
+          128
+        ],
+        [
+          128,
+          32,
+          256
+        ]
+      ],
+      "test_seed": 98304,
+      "test_sha256": "e224f2ee18eb004ff03c7af63dd1deb237b3a91a971cbf37bf17775be5a74fa8",
+      "stages": [
+        {
+          "length": 64,
+          "batch": 32,
+          "updates": 48,
+          "warmup_seconds": 0.15679530799999952,
+          "seconds": 0.20649366700001792,
+          "timed_updates": 40,
+          "projected_seconds": 4.08017498100034
+        },
+        {
+          "length": 128,
+          "batch": 32,
+          "updates": 48,
+          "warmup_seconds": 0.16313528800000654,
+          "seconds": 0.2902769509999814,
+          "timed_updates": 40,
+          "projected_seconds": 4.749511113799713
+        },
+        {
+          "length": 256,
+          "batch": 32,
+          "updates": 48,
+          "warmup_seconds": 0.252296532999992,
+          "seconds": 0.470580837,
+          "timed_updates": 40,
+          "projected_seconds": 1.664039043999992
+        }
+      ],
+      "history": [
+        {
+          "step": 48,
+          "n": 64,
+          "loss": 1.3045617528259754,
+          "grad_norm": 5.162719363967578,
+          "max_norm": 14.86109447479248
+        },
+        {
+          "step": 96,
+          "n": 128,
+          "loss": 0.9564593881368637,
+          "grad_norm": 7.642539252837499,
+          "max_norm": 22.36192512512207
+        },
+        {
+          "step": 144,
+          "n": 256,
+          "loss": 0.7140891284992298,
+          "grad_norm": 5.293748930096626,
+          "max_norm": 16.92431640625
+        }
+      ],
+      "steps": 144,
+      "train_seconds": 1.5427974460000087,
+      "projected_train_seconds": 10.493725138800045,
+      "final_sha256": "3abb0bd21c438f3405bfc99a2acdc7e6fe70fdb77424dee61f0f0d3af078a115",
+      "seconds": 3.279472112999997,
+      "peak_gib": 1.2365083694458008,
+      "projected_seconds": 12.230399805800033
+    },
+    {
+      "gpu": "NVIDIA GeForce RTX 5090",
+      "torch": "2.8.0+cu128",
+      "cuda": "12.8",
+      "source_sha256": "4d2203f4f094c7bf65fb2628bae04eb1f759ef35a16246ee4f181cea0e133b50",
+      "task": "recall",
+      "width": 256,
+      "depth": 32,
+      "seed": 8301,
+      "law": "guo",
+      "parameters": 14733312,
+      "init_sha256": "3231e651d287855e05451d0d4c723fc80c5e0a6e535be6f8132835c8afec4bb7",
+      "plan": [
+        [
+          768,
+          32,
+          64
+        ],
+        [
+          640,
+          32,
+          128
+        ],
+        [
+          128,
+          32,
+          256
+        ]
+      ],
+      "test_seed": 96256,
+      "test_sha256": "3a17554387720f89c0ad290ab0ca8074a716713846b08b2ee8a48eff0a6961df",
+      "stages": [
+        {
+          "length": 64,
+          "batch": 32,
+          "updates": 48,
+          "warmup_seconds": 0.29618693099999405,
+          "seconds": 0.6291718509999953,
+          "timed_updates": 40,
+          "projected_seconds": 12.250452099999904
+        },
+        {
+          "length": 128,
+          "batch": 32,
+          "updates": 48,
+          "warmup_seconds": 0.38676816800000324,
+          "seconds": 0.8797403629999963,
+          "timed_updates": 40,
+          "projected_seconds": 14.286665903399944
+        },
+        {
+          "length": 256,
+          "batch": 32,
+          "updates": 48,
+          "warmup_seconds": 0.5578982350000103,
+          "seconds": 1.4136883190000162,
+          "timed_updates": 40,
+          "projected_seconds": 4.798963192000059
+        }
+      ],
+      "history": [
+        {
+          "step": 48,
+          "n": 64,
+          "loss": 2.811561028162638,
+          "grad_norm": 3.1606152579188347,
+          "max_norm": 4.183228492736816
+        },
+        {
+          "step": 96,
+          "n": 128,
+          "loss": 2.806166594227155,
+          "grad_norm": 2.8957681184013686,
+          "max_norm": 3.82353138923645
+        },
+        {
+          "step": 144,
+          "n": 256,
+          "loss": 2.8109235813220343,
+          "grad_norm": 2.9455314750472703,
+          "max_norm": 4.20806884765625
+        }
+      ],
+      "steps": 144,
+      "train_seconds": 4.176504819000002,
+      "projected_train_seconds": 31.336081195399906,
+      "final_sha256": "b7db2c72885399d00cf3d54d63e1a85d85001952f7f10783b7f41351fd79386a",
+      "seconds": 9.589569806000014,
+      "peak_gib": 3.473552703857422,
+      "projected_seconds": 36.74914618239992
+    }
+  ],
+  "projected_seconds": 1608.7260748032006,
+  "runs": 216
+}
