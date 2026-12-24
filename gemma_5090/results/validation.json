@@ -1,0 +1,65 @@
+{
+  "checkpoint": "google/gemma-4-E4B",
+  "revision": "11b8250ef59eb3ebc5dae7b21144d7b84f2c06dd",
+  "anchors_sha256": "587a3bf238968d4ec74c058caa834e84d489c8fa653420350177f04f02995957",
+  "gpu": "NVIDIA GeForce RTX 5090",
+  "torch": "2.8.0+cu128",
+  "cuda": "12.8",
+  "python": "3.12.3",
+  "transformers": "5.5.4",
+  "numpy": "2.5.5",
+  "dtype": "float32",
+  "tf32": false,
+  "layers": 42,
+  "heads": 8,
+  "kv_heads": 2,
+  "width": 256,
+  "global_width": 512,
+  "shared_layers": 18,
+  "lookup_rows": 28444,
+  "window": 512,
+  "load_and_check_seconds": 128.74739219499952,
+  "native_parity": [
+    {
+      "n": 256,
+      "max_abs_hidden": 0.0009307861328125,
+      "max_abs_logp": 0.00021933092945580768,
+      "max_tv": 1.0363624851466412e-05,
+      "cache_max_abs_hidden": 0.00011444091796875,
+      "cache_max_abs_logp": 0.00015621397190734854,
+      "cache_max_tv": 1.8998587046373815e-07
+    },
+    {
+      "n": 2048,
+      "max_abs_hidden": 0.0032901763916015625,
+      "max_abs_logp": 0.00031459002159905936,
+      "max_tv": 1.2640787413001983e-05,
+      "cache_max_abs_hidden": 0.0002636909484863281,
+      "cache_max_abs_logp": 0.0001888291204679149,
+      "cache_max_tv": 2.8018991287179025e-08
+    }
+  ],
+  "explicit_fp64": [
+    {
+      "kind": "exact",
+      "n": 256,
+      "mean_tv": 1.853712334389849e-06,
+      "max_tv": 3.213673070648129e-06,
+      "targets": 32
+    },
+    {
+      "kind": "mean",
+      "n": 256,
+      "mean_tv": 2.051640962388424e-06,
+      "max_tv": 3.587794585402446e-06,
+      "targets": 32
+    },
+    {
+      "kind": "linear",
+      "n": 256,
+      "mean_tv": 2.0317591208971363e-06,
+      "max_tv": 3.3568354465527528e-06,
+      "targets": 32
+    }
+  ]
+}

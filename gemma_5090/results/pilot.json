@@ -1,0 +1,88 @@
+{
+  "checkpoint": "google/gemma-4-E4B",
+  "revision": "11b8250ef59eb3ebc5dae7b21144d7b84f2c06dd",
+  "anchors_sha256": "587a3bf238968d4ec74c058caa834e84d489c8fa653420350177f04f02995957",
+  "gpu": "NVIDIA GeForce RTX 5090",
+  "torch": "2.8.0+cu128",
+  "cuda": "12.8",
+  "python": "3.12.3",
+  "transformers": "5.5.4",
+  "numpy": "2.5.5",
+  "dtype": "float32",
+  "tf32": false,
+  "layers": 42,
+  "heads": 8,
+  "kv_heads": 2,
+  "width": 256,
+  "global_width": 512,
+  "shared_layers": 18,
+  "lookup_rows": 28444,
+  "window": 512,
+  "load_and_check_seconds": 128.74739219499952,
+  "rows": [
+    {
+      "n": 256,
+      "batch": 4,
+      "books": 32,
+      "modes": 12,
+      "seconds": 5.621145019999858,
+      "peak_gib": 19.242570400238037,
+      "expected_seconds": 44.969160159998864
+    },
+    {
+      "n": 512,
+      "batch": 4,
+      "books": 32,
+      "modes": 2,
+      "seconds": 1.5024603130004834,
+      "peak_gib": 19.307424545288086,
+      "expected_seconds": 12.019682504003868
+    },
+    {
+      "n": 1024,
+      "batch": 4,
+      "books": 32,
+      "modes": 12,
+      "seconds": 18.69516856700011,
+      "peak_gib": 19.787518978118896,
+      "expected_seconds": 149.56134853600088
+    },
+    {
+      "n": 2048,
+      "batch": 2,
+      "books": 32,
+      "modes": 2,
+      "seconds": 2.9754223230002026,
+      "peak_gib": 19.605175018310547,
+      "expected_seconds": 47.60675716800324
+    },
+    {
+      "n": 4096,
+      "batch": 1,
+      "books": 32,
+      "modes": 12,
+      "seconds": 19.420233312000164,
+      "peak_gib": 19.523218631744385,
+      "expected_seconds": 621.4474659840052
+    },
+    {
+      "n": 8192,
+      "batch": 1,
+      "books": 32,
+      "modes": 2,
+      "seconds": 6.352054348999445,
+      "peak_gib": 20.49967861175537,
+      "expected_seconds": 203.26573916798225
+    },
+    {
+      "n": 16384,
+      "batch": 1,
+      "books": 32,
+      "modes": 2,
+      "seconds": 13.246980392000296,
+      "peak_gib": 22.45292568206787,
+      "expected_seconds": 423.90337254400947
+    }
+  ],
+  "estimated_test_seconds": 1502.7735260640038
+}
