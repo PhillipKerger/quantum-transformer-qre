@@ -1,0 +1,26 @@
+% Test accuracy (\%) averaged over three seeds under the training law.
+\begin{tabular}{llrrrrr}
+\toprule
+Task & Attention & 64 & 128 & 256 & 512 & 1024 \\
+\midrule
+Sequential & Standard & 5.91 & 5.75 & 5.55 & 7.28 & 5.66 \\
+Sequential & Guo & 6.07 & 5.40 & 5.65 & 7.16 & 5.92 \\
+Sequential & Mean & 6.25 & 6.10 & 5.91 & 6.07 & 6.07 \\
+Sequential & Projected & 5.94 & 5.49 & 6.15 & 6.35 & 5.70 \\
+\midrule
+Paired & Standard & 68.54 & 68.34 & 67.95 & 60.06 & 55.81 \\
+Paired & Guo & 6.02 & 6.25 & 5.94 & 6.10 & 6.62 \\
+Paired & Mean & 6.05 & 6.28 & 5.86 & 6.01 & 6.12 \\
+Paired & Projected & 6.17 & 6.20 & 5.97 & 5.86 & 6.27 \\
+\midrule
+Aligned & Standard & 99.98 & 100.00 & 99.98 & 73.00 & 76.84 \\
+Aligned & Guo & 6.54 & 6.14 & 5.71 & 6.01 & 6.10 \\
+Aligned & Mean & 6.05 & 6.28 & 5.86 & 6.01 & 6.12 \\
+Aligned & Projected & 6.23 & 6.10 & 5.91 & 6.07 & 6.07 \\
+\midrule
+Counting & Standard & 63.02 & 85.30 & 100.00 & 99.98 & 99.67 \\
+Counting & Guo & 91.44 & 100.00 & 100.00 & 100.00 & 100.00 \\
+Counting & Mean & 88.09 & 96.26 & 100.00 & 100.00 & 100.00 \\
+Counting & Projected & 83.07 & 96.76 & 100.00 & 100.00 & 100.00 \\
+\bottomrule
+\end{tabular}

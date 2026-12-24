@@ -2,6 +2,12 @@
 
 **A sourced, logical-level resource estimate of the single-layer quantum transformer, extended to next-token prediction.** Sane's independent track, part of the Phillip / Zitian / Sane collaboration.
 
+## Matched training on one RTX 5090
+
+The [training experiments](training_5090/README.md) compare causal attention
+rules trained from scratch on associative recall, counting and WikiText-103.
+Each final checkpoint is evaluated under five attention rules.
+
 ## Qwen3-4B-Base extension
 
 The [RTX 5090 study](qwen_5090/README.md) adds a frozen 4B-parameter checkpoint to
