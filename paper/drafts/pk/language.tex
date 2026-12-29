@@ -1,0 +1,107 @@
+\section{Which language model are we simulating?}\label{sec:language}
+
+The room example lets us specify exactly which information a query needs. In language modeling there is no comparably simple description. One word may depend on a name mentioned far back in a passage, another on the topic of the entire passage. We use two complementary experiments. Training from scratch gives the model a chance to adapt. Changing a pretrained model gives access to much larger networks, but also exposes them to a computation they did not learn.
+
+For an observed next token $y$ to which a model assigns probability $P(y)$, the loss is $-\log P(y)$, in natural logarithmic units called \emph{nats}. The exponential of average loss is \emph{perplexity}. Lower is better for both. To ask whether two models behave alike, we instead measure total variation between their entire next-token distributions. Two models can give the observed token the same probability and still allocate the remaining probability quite differently.
+
+\subsection{Training on the same text}
+
+We trained causal decoders on the same 100,663,296 prediction targets from WikiText-103 \cite{wikitext}. At each size we paired the starting parameters and order of examples across rules for three random seeds, each of which specifies an independent training run. We call the saved parameters of a trained model a \emph{checkpoint}. Each test run scored 322,009 tokens from 60 held-out articles. Here Frobenius scales are computed for each head and visible prefix. The unit-row rule uses the relaxed constraint $r=1$ from Section~\ref{sec:weak}. Both differ from the single-head global rule of Table~\ref{tab:train}.
+
+\begin{table}[htbp]
+\centering
+\caption{Language modeling at a fixed token budget. The middle columns give test perplexity. The final column gives excess loss of the unit-row rule over standard attention in nats per token, with a paired 95\% interval from resampling articles.}\label{tab:scale}
+\small
+\begin{tabular*}{\linewidth}{@{\extracolsep{\fill}}lrrrrr@{}}
+\toprule
+Layers $\times$ width & Parameters & Frobenius & Unit row & Standard & Excess loss\\
+\midrule
+$6\times256$  & 8.92M   & 72.64 & 65.85 & 37.99 & .550 $[.524,.577]$\\
+$10\times256$ & 12.07M  & 67.48 & 61.87 & 35.59 & .553 $[.527,.581]$\\
+$6\times512$  & 27.28M  & 57.44 & 49.83 & 28.21 & .569 $[.542,.597]$\\
+$10\times512$ & 39.87M  & 52.03 & 46.02 & 26.47 & .553 $[.525,.582]$\\
+$14\times768$ & 111.72M & 44.06 & 39.20 & 22.94 & .536 $[.508,.565]$\\
+\bottomrule
+\end{tabular*}
+\end{table}
+
+Larger networks improve under every rule. Standard attention has the lowest loss in all 15 paired comparisons. Using the full unit row norm recovers part of the gap, but leaves at least 0.535 nats per token in each size average. This is a comparison at the same number of training tokens. Larger models do more work on each token, and the results give little basis for extrapolating to a different training budget.
+
+\paragraph{Does tighter scaling help?}
+At 39.87 million parameters, switching from Frobenius scales to numerical spectral estimates moves perplexity from 52.03 to 51.89. Amplifying the centered output as in \eqref{eq:gain} brings it to 39.91. Allowing a score row norm of 16 brings it to 27.77, much closer to the standard model's 26.47. These interventions illustrate two distinct ways to improve prediction. The last exceeds the row norm allowed by the encoded matrix product.
+
+\paragraph{Does the recovered information survive approximation?}
+In the amplified model, the linear substitution changed 1,441 of 966,027 most-probable tokens across the three trained networks (0.15\%). Replacing attention by its mean, which removes the amplified term, changed 692,784 (71.71\%). The respective changes in mean loss were $0.000010$ and $1.7623$ nats. As in retrieval, the linear term preserved much of the useful information. On the simpler prefix Frobenius model the same linear substitution changed just 42 choices.
+
+\subsection{Changing a pretrained model}\label{sec:frozen}
+
+For a fixed passage write $P_{\rm orig}$ for the original next-token distribution, $P_{\rm scaled}$ for the distribution after rescaling attention scores, and $P_{\rm approx}$ for the result of a classical approximation to the rescaled model. The triangle inequality gives
+\begin{equation}\label{eq:three}
+ \big|\TV(P_{\rm orig},P_{\rm approx})-\TV(P_{\rm orig},P_{\rm scaled})\big|
+ \le\TV(P_{\rm scaled},P_{\rm approx}).
+\end{equation}
+If the right side is small, the approximation reproduces almost all of the discrepancy caused by rescaling. A small approximation error can coexist with a large loss of predictive ability.
+
+Modern checkpoints transform queries and keys after projection, for example by rotating them according to position. To retain those transformations we intervene on the resulting vectors. For each head at position $t$, let $I_t$ be its visible positions. Stack their transformed queries and associated keys into matrices $Q_{I_t}$ and $K_{I_t}$. Our scores are
+\begin{equation}\label{eq:projected}
+ z_{ti}=\frac{q_t k_i^\top}{\norm{Q_{I_t}}_F\norm{K_{I_t}}_F},\qquad i\in I_t .
+\end{equation}
+This \emph{projected normalization} gives $\norm{z_t}\le1$ by Cauchy--Schwarz. It need not give $|z_{ti}|\le1/|I_t|$. The calculation tests a related rescaling of a complete language model. It does not instantiate the common linear projections assumed in Theorem~\ref{th:head}. Every variant starts at the beginning of the passage and recomputes its own hidden states in every layer.
+
+We used the base checkpoints Qwen3-4B-Base and Gemma 4 E4B \cite{qwen,gemma} on 32 test books from PG-19 \cite{pg}. We supplied the observed preceding tokens for every prediction. Figure~\ref{fig:pred} compares all three alternatives with exact projected attention.
+
+\begin{figure}[htbp]
+\centering
+\includegraphics[width=\linewidth]{predictions.pdf}
+\caption{Mean total variation from the model with projected normalization at seven input lengths. Each panel uses the same 32 books and the same 16 prediction targets per book at every length. The vertical axis is logarithmic. The gap between the original model and the two approximations persists across lengths.}\label{fig:pred}
+\end{figure}
+
+At an input length of 4,096, the linear approximation chose the same most probable token as exact projected attention in all 512 comparisons for each model. Yet rescaling raised mean loss by 9.85 nats in Qwen and 4.25 in Gemma.
+
+\begin{table}[htbp]
+\centering
+\caption{Mean next-token total variation from exact projected attention, followed by the increase in loss from original to projected attention. News rows use one target in each of 32 articles at length 256. Book rows use 512 targets per model at length 4,096. Each comparison uses one model's own vocabulary.}\label{tab:frozen}
+\small
+\begin{tabular*}{\linewidth}{@{\extracolsep{\fill}}llrrrr@{}}
+\toprule
+Model & Corpus & Original & Mean & Linear & Extra nats\\
+\midrule
+Pythia-160M & News & .77691 & .002365 & .000306 & 3.45\\
+OPT-125M & News & .90381 & .026329 & .004692 & 5.75\\
+SmolLM2-135M & News & .87299 & .015170 & .001663 & 5.44\\
+\midrule
+Qwen3-4B-Base & Books & .99000 & .008671 & .000711 & 9.85\\
+Gemma 4 E4B & Books & .80801 & .001056 & .000081 & 4.25\\
+\bottomrule
+\end{tabular*}
+\end{table}
+
+The smaller models in Table~\ref{tab:frozen} show the same ordering on news articles. For Qwen, \eqref{eq:three} and the unrounded measurements give a mean distance of at least 0.989 between the original distribution and the linear approximation of the rescaled model. Total variation cannot exceed one. Thus perfect agreement with the rescaled model on the most likely token says very little about preservation of the original model.
+
+\subsection{What happens when predictions become inputs?}
+
+A small error in one prediction can affect the next thousand. We therefore compare distributions over entire continuations. For each model we used two passages per book, 64 prompts in total, and sampled 1,024 successive tokens from the exact projected model. Each approximation computed its own probabilities along the same sampled history. Denote the full continuation distributions by $P_*$ and $Q_*$, respectively. For a continuation $X$ drawn from $P_*$, let
+\[
+ L(X)=\sum_t\log\frac{Q_*(X_t\mid X_{<t})}{P_*(X_t\mid X_{<t})}.
+\]
+Since $e^{L(X)}=Q_*(X)/P_*(X)$, summing the positive differences $P_*(X)-Q_*(X)$ gives $\TV(P_*,Q_*)=\E_{P_*}\max(0,1-e^{L(X)})$. This permits estimation with a sampled continuation per prompt without enumerating possible texts.
+
+\begin{table}[htbp]
+\centering
+\caption{Estimated total variation over 1,024 generated tokens. The last column gives the paired difference with a pointwise 95\% interval from 10,000 book resamples keeping both prompts together.}\label{tab:paths}
+\small
+\begin{tabular*}{.95\linewidth}{@{\extracolsep{\fill}}lrrrr@{}}
+\toprule
+Model & Prompt length & Linear & Mean & Linear minus mean\\
+\midrule
+Qwen & 1,024 & .0415 & .3663 & $-.3248\;[-.3958,-.2528]$\\
+Qwen & 4,096 & .0216 & .1731 & $-.1515\;[-.2021,-.1058]$\\
+Gemma & 1,024 & .0062 & .0702 & $-.0640\;[-.0919,-.0391]$\\
+Gemma & 4,096 & .0018 & .0341 & $-.0324\;[-.0455,-.0210]$\\
+\bottomrule
+\end{tabular*}
+\end{table}
+
+The linear approximation was closer in all four comparisons. The absolute estimates are sensitive to individual draws. The largest single contribution accounted for 18--32\% of the estimated linear distance, depending on the setting.
+
+A separate experiment always took the most probable token and let each model continue from its own choices. With a 4,096-token prompt, the linear rule reproduced all 1,024 choices on 37 of 64 Qwen prompts and 62 of 64 Gemma prompts. The rescaled references produced on average just 5.28 and 3.33 distinct tokens over those 1,024 steps. Six Qwen prompts led to one token repeated throughout. This is one way a faithful simulation can be easy.

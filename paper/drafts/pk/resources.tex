@@ -1,0 +1,53 @@
+\section{What must a quantum implementation deliver?}\label{sec:cost}
+
+Suppose we want to avoid the prediction cost of rescaling and compute attention at its original scale. Can a quantum algorithm do so more cheaply? The answer depends on what happens to the result. A quantum subroutine might use the state $\sum_i\sqrt{p_i}\,|i\rangle$ directly, where $|i\rangle$ denotes the state encoding index $i$. Measuring that state gives one index $i$ with probability $p_i$. A classical decoder needs a vector such as $\sum_i p_i v_i$, or ultimately a prediction. One measured index gives an unbiased estimate $v_i$ of the vector. The error of that estimate may still be large.
+
+We separate the price of querying a record, the number of records needed, and the cost of converting an output into usable form. The calculations below concern one new query unless indicated otherwise. All timings for quantum devices are hypothetical. No experiment used quantum hardware.
+
+\subsection{If reading a record costs one query}
+
+Consider an idealized memory. A classical query returns one record $(z_i,v_i)$. A quantum query can read the same records in a superposition of indices, preserving the relative phases needed for subsequent operations. We charge one call for either form of access. The $n$ scores belong to a known interval $[l,u]$ of width $R=u-l$ and $\norm{v_i}\le1$. There is no precomputed information about the specific list.
+
+Why should the range $R$ matter? Draw an index uniformly and accept it with probability $e^{z_i-u}$. Conditional on acceptance, its distribution is exactly the softmax distribution. The chance of acceptance is at least $e^{-R}$. If this is very small, scanning all $n$ entries may be preferable. In the other direction, a sufficiently large score gap lets a rare entry control the answer, so finding it becomes a search problem.
+
+\begin{prop}[One classical vector from ideal queries]\label{th:query}
+For Euclidean error at most $1/8$ and success probability at least $2/3$ on every input, write $M=\min(n,e^R)$. The worst-case numbers of queries are $\Theta(M)$ for randomized classical algorithms and $\Theta(\sqrt M)$ for quantum algorithms.
+\end{prop}
+
+Appendix~\ref{app:queries} gives a proof using search and amplitude amplification, a quantum procedure that boosts the probability of an accepted outcome \cite{duerr,boyer,amplify}. At fixed score range both counts are constant in $n$. If $R\ge\log n$ the worst cases allow a quadratic separation. At length 1,024 the median measured score ranges in the original Pythia, OPT and SmolLM2 heads of Section~\ref{sec:memory} were 30.9, 20.0 and 17.7. All exceed $\log 1024\simeq6.93$. A large observed range alone cannot tell us that a particular instance is hard. A model with data-dependent preprocessing, as in the approach of Song et al.~\cite{song}, also has different access assumptions.
+
+\subsection{How many samples preserve a prediction?}
+
+The fixed vector tolerance above is convenient for a theorem. Its effect on token predictions depends on the network. We therefore ran a separate classical sampling test. We processed the prefix with the original model. At the final position in each head and layer we drew $K$ independent indices from the current exact attention distribution and used the average of their values. Later layers saw the perturbed row. This gives the sampler exact probabilities for free and isolates the error from sampling.
+
+In an exploratory comparison, 435 was the smallest of the three tested budgets (64, 435 and 15,625) meeting two mean error targets across three small models and three lengths. We fixed that budget for a fresh set of 64 articles at length 256. The targets were mean total variation at most 0.05 and mean excess loss at most 0.10 nat. All four models met both targets even at the upper endpoints of their individual 95\% intervals.
+
+\begin{table}[htbp]
+\centering
+\caption{Sampling at original score scale. Each entry averages two trials at a common target offset in each of 64 articles. Parentheses give upper endpoints from resampling articles. Agreement compares the most likely token with ordinary inference.}\label{tab:draws}
+\small
+\begin{tabular*}{.95\linewidth}{@{\extracolsep{\fill}}lrrr@{}}
+\toprule
+Model & Excess loss (nats) & Total variation & Agreement\\
+\midrule
+Pythia-160M & .00002 (.01334) & .02620 (.02953) & 96.88\%\\
+OPT-125M & .00955 (.02346) & .03394 (.03970) & 91.41\%\\
+SmolLM2-135M & .00220 (.01896) & .03000 (.03380) & 95.31\%\\
+Qwen3-4B-Base & .00779 (.02422) & .02677 (.03088) & 99.22\%\\
+\bottomrule
+\end{tabular*}
+\end{table}
+
+At 256 positions, 435 draws already exceed the number of available entries. The purpose of Table~\ref{tab:draws} is to calibrate the accuracy of independent sampling. A classical decoder with the entries in memory can evaluate their weighted sum directly. Other estimators could need fewer calls, and the wide spacing of our tested budgets leaves the smallest sufficient count unresolved.
+
+\subsection{Paying for the queries and reading out the result}
+
+A lookup that preserves a superposition of addresses, called a \emph{coherent lookup}, requires a circuit. We study one explicit circuit that retrieves stored data by selecting a block of entries and swapping the desired entry into an output register \cite{low}. Our comparison starts from the same classical query, keys and values on both sides, and excludes projections and previously computed prefixes. We consider width 64 and the ordinary divisor eight. At 1,024 positions an exact classical scan uses 267,198 scalar operations under the convention of Appendix~\ref{app:loader}. A Toffoli gate flips a target bit if two control bits are set. The specified circuit uses at least 736,100 such gates just to load data for one state preparation, before accounting for error correction.
+
+These are different units. Write $A_n$ for the classical count, $C_n$ for the loading count and $w$ for the price of a Toffoli relative to an average scalar operation. If every independent draw requires a fresh preparation, loading alone exhausts the cost of the scan whenever
+\begin{equation}\label{eq:price}
+ w\ge A_n/(K C_n).
+\end{equation}
+At $K=435$, $w\ge8.35\times10^{-4}$ suffices at all three tabulated lengths. This is a conditional comparison for one implementation. It assumes separate lookups and preparations. A different memory, a different estimator or a quantum operation that can consume a state directly would require its own comparison.
+
+Finally, consider converting a row encoded in a quantum state back into a list of numbers between layers. This conversion is called \emph{readout}. If a procedure reconstructs all rows to feed the next layer, its work scales with the number of rows reconstructed and the copies per row. For a 12-layer decoder with 128 tokens and one final prediction, that means $11\cdot128+1=1,409$ vectors. Appendix~\ref{app:loader} works through a possible two-stage readout. Its samples estimate vector coordinates, whereas the draws in Table~\ref{tab:draws} select attention indices. Confusing the two budgets would radically change the cost estimate.

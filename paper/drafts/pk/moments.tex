@@ -1,0 +1,103 @@
+\section{How much of the difference must a simulation retain?}\label{sec:moments}
+
+For a single match, the first-order term in the exponential contained the answer. We now ask whether this is always true. To allow for several scales and different ways of computing keys, write $z_i=x^\top k_i$, with the scale absorbed into the query $x$. In this section we use column vectors, $n$ visible tokens and values with $\norm{v_i}\le V$. We approximate $F=g(\mu-\bar v)$ for a known gain $g>0$. Ordinary attention is recovered by setting $g=1$ and adding back the mean.
+
+\subsection{Computing a correction without revisiting every value}
+
+The linear approximation has a useful property. Three sums suffice to answer a query.
+\[
+ \mu_1(x)=
+ \frac{\sum_i v_i+\bigl(\sum_i v_i k_i^\top\bigr)x}
+ {n+x^\top\sum_i k_i}.
+\]
+Each sum can be updated as a token arrives. The middle sum records how coordinates of a key vary with coordinates of its associated value. Exchanging two room assignments can change this sum even when the separate totals of keys and values remain identical. This way of reordering the calculation is familiar from linear attention \cite{linear}.
+
+Higher orders store sums of products of more key coordinates, with or without a factor of the associated value. We call these sums \emph{moments}. Each product of key coordinates, allowing repetitions, is a monomial. Its degree counts the factors. Let $P_b(z)=\sum_{j=0}^b z^j/j!$ be the degree-$b$ Taylor polynomial. Define $p^{(b)}$ by replacing $\exp$ in \eqref{eq:head} by $P_b$ and normalizing the weights. Let $\mu_b$ be the corresponding output and $F_b=g(\mu_b-\bar v)$. We require nonnegative weights with positive sum, which holds for $|z_i|<1$. In particular $F_0=0$. Taylor approximations to attention have been studied as efficient architectures in their own right \cite{vitality,shift}. Our question concerns the error after amplification.
+
+\begin{lemma}[Error from truncating the exponential]\label{lem:taylor}
+Let $a=\max(0,\max_i z_i)$ and $\bar z=n^{-1}\sum_i z_i$. Then
+\[
+ \TV(p,p^{(b)})\le
+ \frac{e^{a-\bar z}}{(b+1)!}\frac1n\sum_i |z_i|^{b+1},
+ \qquad \norm{F-F_b}\le2gV\TV(p,p^{(b)}).
+\]
+\end{lemma}
+\begin{proof}
+For two nonnegative vectors of positive mass, the total variation after normalization is at most their unnormalized $\ell_1$ distance divided by the mass of the first vector. This follows by adding and subtracting the second vector divided by the first mass and using the triangle inequality. The first mass is $\sum_i e^{z_i}\ge ne^{\bar z}$. Taylor's remainder bounds each entry error by $e^a|z_i|^{b+1}/(b+1)!$. The common mean cancels in the output difference.
+\end{proof}
+
+For $g=n^2$ and $|z_i|\le 1/n$, the linear error bound is proportional to $n\sum_i z_i^2$. With one nonzero score of size $1/n$ it vanishes. With $n$ scores of that size it need not. The quadratic bound is always at most $Ve^{2/n}/(3n)$ in this regime. The entrywise hypothesis holds for global Frobenius loading on the full prefix. Theorem~\ref{th:head} alone does not imply it for spectral scales.
+
+\subsection{Two lists that a linear summary confuses}
+
+Take equally many copies of four records with scalar keys and values. The second list reverses every value sign.
+\[
+\begin{array}{c|rrrr}
+ \text{Key}&-1&0&0&1\\ \hline
+ \text{Value in list A}&1&-1&-1&1\\
+ \text{Value in list B}&-1&1&1&-1
+\end{array}
+\]
+In either list $\sum_i v_i=\sum_i k_i v_i=0$. Even a decoder that knows the entire key list sees identical linear summaries. For scores $k_i/n$ the amplified output of list A is
+\[
+ n^2\frac{\cosh(1/n)-1}{\cosh(1/n)+1}\longrightarrow\frac14 .
+\]
+List B gives the negative. The missing statistic is $\sum_i k_i^2 v_i$. The positive values lie at the two extremes in list A and at the center in list B. A first-order association cannot distinguish the two arrangements. We write $\Theta_b$ below for matching upper and lower bounds up to positive factors depending on $b$, for sufficiently large $n$.
+
+\begin{theorem}[Fixed moments]\label{th:moments}
+Fix a nonnegative integer $b$. Give the decoder the keys, query, length and gain $g_n>0$. Its only information about the values consists of all sums of $v_i$ times monomials in $k_i$ of degrees zero through $b$. For $\norm{v_i}\le1$ and $|x^\top k_i|\le 1/n$, the smallest worst-case expected Euclidean error in estimating $F$ is
+\[
+ \inf_{\widehat F}\ \sup_{\rm inputs}\ \E\norm{\widehat F-F}
+ =\Theta_b(g_n n^{-(b+1)}).
+\]
+The expectation is over any randomness in the decoder.
+\end{theorem}
+
+The upper bound follows from Lemma~\ref{lem:taylor}. For the lower bound we construct pairs that agree in every stored sum but disagree in the next degree. Appendix~\ref{app:fixed} realizes these pairs using unit input rows and a final query token. Allowing an arbitrary nonlinear use of the stored numbers cannot distinguish the pair.
+
+\subsection{Could a different choice of numbers do better?}
+
+The previous theorem restricts \emph{which} numbers are kept. Suppose instead that a compression algorithm, called the encoder, may select any continuous function of the values after seeing the keys. Continuity requires that arbitrarily small changes of the values cannot cause a jump in the stored numbers. It writes down $s$ real numbers before learning the query. Here the decoder is simply the algorithm that reconstructs an answer from the stored numbers, the query and the original keys. We allow it to read those keys again at no charge to isolate the storage needed for values. This is an information question about a completed list. A running algorithm also has to pay for updates and for whatever access to keys it uses.
+
+For keys in $\R^h$, there are $D_b=\binom{h+b}{b}$ monomials of degree at most $b$, including the constant. Writing $p$ here for the dimension of a value vector, we can store a $p$-vector for each nonconstant monomial, multiplying by $v_i-\bar v$ before summing over $i$. The constant term vanishes. From the keys we can compute the polynomial denominator, so these $p(D_b-1)$ numbers suffice to recover $F_b$.
+
+\begin{theorem}[Continuous summaries]\label{th:continuous}
+Fix $h,p\ge1$ and $s\ge0$. Keys, queries and values lie in their Euclidean unit balls, with scores $q^\top k_i/n$. For each fixed key list the encoder is continuous in the values, and the decoder is deterministic. If
+\[
+ p(D_b-1)\le s<p(D_{b+1}-1),
+\]
+the smallest worst-case Euclidean error in recovering $F$ is
+$\Theta_{h,p,b}(g_n n^{-(b+1)})$ as $n$ grows.
+\end{theorem}
+
+For example, with scalar keys and scalar values, a single continuously stored number achieves the linear rate. A second number is necessary for the quadratic rate. The proof in Appendix~\ref{app:continuous} adapts the fixed-key argument of He and Yu \cite[Theorems 10 and 12]{he}. Their method forces two opposite value assignments to share a summary. Here the response to the query shrinks with $n$. We quantify that shrinkage using a finite matrix of exponential evaluations, in the spirit of the kernel analysis of Barthelm\'e and Usevich \cite{flat}. Centering removes one feature and vector values contribute $p$ coordinates per remaining feature.
+
+Counting exact real numbers can conceal the cost of precision. Appendix~\ref{app:bits} gives a related bound in bits when the decoder may receive additional tokens after the summary is written. This addresses a question related to the effect of future observations studied by He and Yu \cite{horizon}. The constants are too large for that bound to predict storage requirements in the next experiment.
+
+\subsection{What fits in the same memory?}\label{sec:memory}
+
+A decoder ordinarily saves past keys and values for the next query. This saved list is the \emph{key--value cache}. At width 64 for both keys and values, 1,024 tokens require 131,072 numbers. A full quadratic summary in our implementation needs 139,360 before compression. Replacing a long list by a fixed-size summary is attractive only once one accounts for the size and precision of the summary.
+
+We compared three families at equal bit budgets. One retained first-order moments, one allowed second-order moments, and the third compressed the original cache, for example by rounding its entries or keeping a recent window \cite{kivi,streaming}. For each family we chose a method and precision on 16 news articles and measured error on 16 others. A setting fixes a pretrained model (a network whose learned parameters we keep fixed), a prefix length and a budget. We used Pythia-160M, OPT-125M and SmolLM2-135M, five lengths from 64 to 1,024, and 13 budgets. The same articles recur across settings. To keep a few large errors from dominating, we average logarithms of relative errors, equivalent to ranking by geometric means.
+
+The first target is the original head output. For the other two targets we scale each query, key and value separately to unit length and set $z_i=q^\top k_i/n$, matching the hypotheses of Theorem~\ref{th:continuous}. We calculate the rescaled output and its difference from the mean on recorded vectors.
+
+\begin{table}[htbp]
+\centering
+\caption{Which family gives the lowest geometric mean relative head error? Counts include only budgets at which all three families fit. The final row lets all methods reread the exact keys, so the cache need store only values.}\label{tab:cache}
+\small
+\begin{tabular*}{.96\linewidth}{@{\extracolsep{\fill}}llrrrr@{}}
+\toprule
+Quantity approximated & Keys & Settings & Cache & Linear & Quadratic\\
+\midrule
+Original head & Stored & 135 & 135 & 0 & 0\\
+Rescaled head & Stored & 135 & 77 & 28 & 30\\
+Rescaled head minus mean & Stored & 135 & 55 & 30 & 50\\
+Rescaled head minus mean & Free & 111 & 78 & 6 & 27\\
+\bottomrule
+\end{tabular*}
+\end{table}
+
+The cache family won every comparison on the original heads, including all 60 below the storage needed for uncompressed 16-bit keys and values. Quadratic summaries were more useful when the target was the small difference from the mean. Multiplying that difference by $n^2$ cancels in relative error. The change in rankings reflects which information we ask to preserve.
+
+These settings provide descriptive comparisons of head errors. The selection of precisions and a separate screen for sizable improvements were exploratory (Appendix~\ref{app:cache}). They leave open the effect of compression on actual language predictions.

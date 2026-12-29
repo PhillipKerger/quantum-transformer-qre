@@ -1,0 +1,2 @@
+# Preserve byte offsets in PDF cross-reference tables on every platform.
+*.pdf binary

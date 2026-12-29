@@ -1,0 +1,109 @@
+\section{From a quantum representation to a classical average}\label{sec:average}
+
+\subsection{Where the scale enters}
+
+Write $S\in\R^{N\times d}$ for the input to a layer. Its $N$ rows $s_i$ represent tokens, each by a vector of width $d$. Each head has three learned matrices, called projections because they map the input into the spaces used for comparison and averaging. At position $j$ the row $q=s_jW_q$ is the \emph{query}. Each visible position supplies a \emph{key} $k_i=s_iW_k$ to compare with $q$ and a \emph{value} $v_i=s_iW_v$ to be averaged. In the opening example, a key represents a name and a value represents a room. Several heads can perform different lookups in parallel.
+
+Let $I$ be the set of positions the query may use, with $m=|I|\ge1$. In causal attention, where a token may use only itself and its predecessors, $I=\{1,\ldots,j\}$. For a divisor $a>0$, the head forms scores $z_i$ and converts them to probabilities $p_i$ by an operation called \emph{softmax}. Its output is the vector $\mu$ below.
+\begin{equation}\label{eq:head}
+ z_i=qk_i^\top/a,\qquad
+ p_i=\frac{\exp(z_i)}{\sum_{r\in I}\exp(z_r)},\qquad
+ \mu=\sum_{i\in I}p_i v_i .
+\end{equation}
+Ordinary scaled dot-product attention takes $a=\sqrt h$ for keys of width $h$ \cite{vaswani}. A difference of $\log 10$ between two scores makes one position ten times as influential as the other. If one position beats all $m-1$ others by the same gap $\Delta$, its weight is $1/(1+(m-1)e^{-\Delta})$. It needs a gap of $\log(m-1)$ just to receive half the weight.
+
+An exact \emph{block encoding} of a matrix $A$ at scale $\alpha>0$ is a unitary matrix with a designated block equal to $A/\alpha$ \cite{qsvt}. We use $\norm{\cdot}$ for Euclidean vector norm and its induced matrix norm, the spectral norm. Restricting a unitary to a block gives $\norm{A}\le\alpha$. The Frobenius norm $\norm{A}_F$, the square root of the sum of squared entries, is one convenient upper bound. Choosing the spectral norm itself is the tightest choice allowed by this inequality, regardless of the cost of implementing it.
+
+In Guo et al.'s formulation, $S$ has scale $\alpha_s$ and the projection matrices share scale $\alpha_w$. Forming the product of the encoded query and key matrices gives
+\begin{equation}\label{eq:guo}
+ \frac{SW_q}{\alpha_s\alpha_w}
+ \left(\frac{SW_k}{\alpha_s\alpha_w}\right)^\top
+ =\frac{QK^\top}{\alpha_s^2\alpha_w^2},
+ \qquad Q=SW_q,\quad K=SW_k .
+\end{equation}
+Equation~(B.9) of \cite{guo} applies the exponential to entries of this product. Thus $a=\alpha_s^2\alpha_w^2$ in \eqref{eq:head}. We consider exact scales, linear projections, and a mask that simply removes invisible positions. Extra additive scores or a further multiplier inside the exponential would require a separate analysis.
+
+\subsection{A first bound and its apparent weakness}
+
+Assume each row of $S$ has norm one, as in the unit-length normalization considered in \cite[Appendix B]{guo}. Let $\alpha_w\ge\max(\norm{W_q},\norm{W_k})$. For the \emph{global Frobenius scale}, meaning $\alpha_s=\norm{S}_F=\sqrt N$ for the entire sequence, Cauchy--Schwarz gives $|z_i|\le1/N$. At length 256 even the best entry can outweigh the worst by a factor of at most $e^{2/256}\simeq1.00784$.
+
+To compare probability vectors we use \emph{total variation distance}, $\TV(p,u)=\frac12\sum_i|p_i-u_i|$. It is the largest discrepancy in probability assigned to any event. Let $u_i=1/m$ and $\bar v=m^{-1}\sum_{i\in I}v_i$.
+
+\begin{prop}[Global Frobenius scale]\label{th:frob}
+Under these assumptions,
+\[
+ \TV(p,u)\le\tanh(1/(2N)),\qquad
+ \norm{\mu-\bar v}\le \norm{W_v}/N .
+\]
+\end{prop}
+\begin{proof}
+Write $R=\max_i z_i-\min_i z_i$. A set of uniform mass $b$ receives the most probability if its scores take the upper endpoint and the others the lower endpoint. Its excess mass is at most
+\[
+ \max_{0\le b\le1}\left(\frac{be^R}{1-b+be^R}-b\right)
+ =\tanh(R/4),
+\]
+with maximum at $b=(1+e^{R/2})^{-1}$. Use $R\le 2/N$ and the triangle inequality $\norm{\mu-\bar v}\le2\norm{W_v}\TV(p,u)$.
+\end{proof}
+
+There is a reason to be wary of this argument. If the $N$ rows are orthonormal, $\norm{S}=1$ even though $\norm{S}_F=\sqrt N$. Using spectral scales and identity projections, the score of a token against itself is then one. The bound $|z_i|\le1/N$ has disappeared. Does a tighter implementation also remove the averaging effect?
+
+\subsection{Tighter encodings still give an average}
+
+A score vector can have a large entry only if its other entries collectively leave room for it. A second restriction comes from the values. The same matrix of visible rows $S_I$ generates both keys and values, so it controls how strongly changes in the weights can move the output.
+
+\begin{theorem}[Averaging at every admissible scale]\label{th:head}
+Let the input rows have unit norm and let $a$ be as in \eqref{eq:guo}, with $\alpha_s\ge\norm{S}$ and $\alpha_w\ge\max(\norm{W_q},\norm{W_k})$. For $C_m=(e-1)\exp(1/\sqrt m)$,
+\begin{equation}\label{eq:avg}
+ \norm{\mu-\bar v}
+ \le \frac{C_m\norm{W_v}}{m}\frac{\norm{S_I}^2}{\alpha_s^2}
+ \le \frac{C_m\norm{W_v}}{m}.
+\end{equation}
+The order $1/m$ cannot be improved uniformly, even at fixed width.
+\end{theorem}
+\begin{proof}
+In column notation $z=S_I W_k W_q^\top s_j^\top/a$, so
+$\norm{z}\le\norm{S_I}/\alpha_s^2\le1/\alpha_s\le1$.
+Write $D=\sum_i e^{z_i}$. By Jensen's inequality $D\ge m\exp(\sum_i z_i/m)\ge m e^{-1/\sqrt m}$. Let $P$ subtract the mean from the coordinates of a vector and let $\one$ denote the vector of ones. This is an orthogonal projection. Since $|e^x-1|\le(e-1)|x|$ on $[-1,1]$, applying the exponential entry by entry gives
+\[
+ \norm{p-u}=\frac{\norm{P(\exp z-\one)}}{D}
+ \le\frac{C_m}{m}\norm{z}.
+\]
+The output difference is $(p-u)^\top S_I W_v$. Multiplication by $\norm{S_I}\norm{W_v}$ gives \eqref{eq:avg}.
+
+For sharpness at fixed width, take equal numbers of identical and opposite copies of a unit vector $x$, all visible, with identity projections and scales $\sqrt m$ and one. For query $x$ the mean is zero and the output is $\tanh(1/m)x$. If width may grow, the orthonormal example above gives error $(e-1)\sqrt{1-1/m}/(m+e-1)$, attaining even the leading constant asymptotically.
+\end{proof}
+
+The two bounds play different roles. Proposition~\ref{th:frob} controls the probabilities sharply for a convenient encoding. Theorem~\ref{th:head} controls the vector passed to the next operation even when a few probabilities deviate substantially from their uniform proportions.
+
+\subsection{Replacing every head in a sequence of layers}\label{sec:stack}
+
+A small head error alone says little about the final prediction. A transformer typically adds the attention output to the current row, forming a \emph{residual}, then centers and normalizes the result. Two centered residuals $\eta x$ and $-\eta x$ with $\norm{x}=1$ are $2\eta$ apart. Normalizing them to unit length makes the distance two for every $\eta>0$. We therefore make the needed stability condition explicit.
+
+Consider $L$ layers with one causal head each. Let $B_\ell(x,a)$ denote the rest of layer $\ell$ at one position, taking the incoming row $x$ and head output $a$ to a new unit row. Assume a constant $K$ bounds the sensitivity of this map on the pairs of inputs being compared,
+\begin{equation}\label{eq:stable}
+ \norm{B_\ell(x,a)-B_\ell(y,b)}
+ \le K(\norm{x-y}+\norm{a-b}).
+\end{equation}
+Such a bound is called a Lipschitz bound. For the residuals above, it suffices to bound their centered norms away from zero and control the other maps in the layer (Appendix~\ref{app:stability}).
+
+\begin{theorem}[Conditional classical simulation]\label{th:stack}
+Suppose \eqref{eq:stable} holds, $\norm{W_{v,\ell}}\le B$, and each exact layer satisfies Theorem~\ref{th:head} with either whole-sequence or prefix scales. With $L,K,B$ fixed, replacing each head by the mean of its own visible values gives error at the last position
+\[
+ O_{K,B,L}\bigl((1+\log N)^{L-1}/N\bigr).
+\]
+With whole-sequence scales the error is $O_{K,B,L}(d/N)$ at every position. Given classical input rows and fixed layer dimensions and depth, the approximation uses $O(N)$ arithmetic operations for a forward pass.
+\end{theorem}
+\begin{proof}
+Let $E_\ell(t)$ be the distance between exact and approximate rows at position $t$ after layer $\ell$, with $E_0(t)=0$. Insert the mean computed on the exact input between the two head outputs. Theorem~\ref{th:head} controls the first difference. The second is the difference between two means of linear projections. With $C=e(e-1)$,
+\[
+ E_\ell(t)\le K\left(E_{\ell-1}(t)+
+ \frac{B}{t}\sum_{i=1}^t E_{\ell-1}(i)+\frac{CB}{t}\right).
+\]
+The first layer gives $KCB/t$. At each subsequent layer the sum costs at most one extra factor $1+\log t$, by $\sum_{i=1}^t 1/i\le 1+\log t$. This proves the first rate by induction. For global scales, $\norm{S_I}^2\le t$ and $\alpha_s^2\ge\norm{S}^2\ge\norm{S}_F^2/d=N/d$. Equation~\eqref{eq:avg} improves the last term inside parentheses to $CBd/N$. Take the maximum over positions and iterate.
+
+The approximating decoder maintains a sum $s^{(\ell)}$ for each layer, initialized to zero. At position $t$ it visits the layers in order. In layer $\ell$ it adds the current approximate row times $W_{v,\ell}$ to $s^{(\ell)}$ and passes $s^{(\ell)}/t$ to $B_\ell$ together with that row. This takes constant work per layer at fixed dimensions, including the fixed row operations, in real arithmetic.
+\end{proof}
+
+A prefix scale uses only rows up to the current position. A global spectral scale computed from the whole sequence may depend on later tokens even with a causal mask. The global bound concerns a forward pass on a given input. For online prediction one can use prefix scales, or the global Frobenius scale when the length is known and all rows are unit vectors.
+
+A model chooses a token by comparing output scores, called \emph{logits}. If a row error $E$ changes each logit by at most $AE$, a gap larger than $2AE$ between the two largest exact logits preserves the winner. Neither a uniform gap nor a small $K$ is automatic. The constants can grow rapidly with depth. We next measure the errors on actual trained weights.

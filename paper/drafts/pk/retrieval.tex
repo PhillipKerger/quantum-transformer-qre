@@ -1,0 +1,64 @@
+\section{Can a model trained at this scale learn to select?}\label{sec:training}
+
+A model that has learned to use large score gaps may fail if those gaps are suddenly removed. Such an experiment says little about what a model could learn if it encountered small gaps throughout training. We therefore train the two rules from the same starting parameters on the same examples. We also change the rule \emph{after} training, holding the learned parameters fixed. The first comparison tests learning under a common budget. The second tests how a particular solution uses attention.
+
+\subsection{Counting and retrieving with one head}
+
+Our counting problem asks for the fraction of marked items among markers interleaved with separators. There are eight equally likely answers. The retrieval problem implements the room example. A list contains 64 distinct keys, each associated with one of 16 values. Each value occurs exactly four times. A final query names a uniformly chosen key. The answer is the associated value, so counting frequencies gives no advantage over guessing.
+
+To isolate selection we give the model two advantages. Each value position already contains a representation of its key, and the first head initially scores the correct pair highest. We vary the width from 64 to 256 and depth from one to 32 layers. After attention, we add the incoming row, subtract the mean of its coordinates and normalize it to length one. A feed-forward network applies the same nonlinear map separately at each position, followed by a second residual addition and normalization. The two score rules are the usual divisor $\sqrt h$ and Eq.~\eqref{eq:guo} with global Frobenius scales for the input and a common Frobenius bound for the three projections. We call the latter the \emph{global rule}. All runs are classical. Appendix~\ref{app:experiments} gives the training and evaluation details.
+
+\begin{table}[htbp]
+\centering
+\caption{Accuracy at 256 tokens. Each entry averages over 18 architectures and three initializations, with 2,048 held-out examples per task. The last two rows change only the evaluation rule. Chance is 6.25\% for retrieval and 12.50\% for counting.}\label{tab:train}
+\begin{tabular*}{.87\linewidth}{@{\extracolsep{\fill}}llrr@{}}
+\toprule
+Training & Evaluation & Retrieval & Counting\\
+\midrule
+Standard & Standard & 99.87\% & 93.18\%\\
+Global & Global & 6.03\% & 95.82\%\\
+\midrule
+Standard & Global & 6.38\% & 25.68\%\\
+Global & Standard & 6.07\% & 24.84\%\\
+\bottomrule
+\end{tabular*}
+\end{table}
+
+The retrieval gap in Table~\ref{tab:train} persists across architectures. The three-run means range from 5.79\% to 6.32\% for the global rule and from 97.71\% to 100\% for the standard rule. The global models count perfectly in 17 of 18 settings. Both families have trouble training some of their largest models, making their small difference in average counting accuracy difficult to interpret.
+
+Compare the two rows evaluated with the global rule. The jump from 25.68\% to 95.82\% on counting illustrates why retraining matters. Changing the rule while keeping the learned parameters fixed would have suggested that even counting is difficult under the global rule. Retraining resolves most of that problem. In retrieval, restoring standard scores after global training recovers almost nothing. The learned parameters matter as well as the inference rule.
+
+\paragraph{Does the running mean follow the trained network?}
+We replaced attention by a mean at every layer and let the resulting network compute all its own intermediate rows. For the first 32 test examples per task, we repeated the calculation in double precision. Across the globally trained models, the largest observed total variation distance between the final predicted class distributions with exact and mean attention was $3.54\times10^{-7}$. This is a direct test of the substitution in Theorem~\ref{th:stack}, including on successful counting models. In retrieval, 40 of 54 globally trained models chose one class on every test example. Agreement on such a model is a weak test of simulation quality.
+
+\subsection{How a nearly uniform head can still give the right answer}\label{sec:weak}
+
+Imagine that the values sum to zero and that one matching position has score $\delta>0$ while all other scores are zero. Write $v_*$ for the matched value and $n$ for the number of visible positions. The output is exactly
+\begin{equation}\label{eq:spike}
+ \mu=\frac{e^\delta-1}{n+e^\delta-1}\,v_* .
+\end{equation}
+Its direction identifies the match for every positive $\delta$. A mean returns zero. For $\delta=1/(\sqrt2\,n)$, which is realizable with unit inputs (Appendix~\ref{app:stability}), the coefficient is asymptotic to $1/(\sqrt2\,n^2)$. Multiplying by $n^2$ restores a signal of constant size. The same limit follows if we replace $e^\delta$ by $1+\delta$.
+
+This calculation suggests two ways to recover retrieval. We can enlarge score differences before softmax, or subtract the average and amplify the small remainder afterwards. The distinction matters. Only the second approach leaves the probabilities nearly uniform.
+
+\paragraph{Changing the scores.}
+For these tests we use a separate three-layer, four-head decoder. It receives the key together with its value. Unless otherwise specified, the query and key matrices start equal and then train independently. We call this an \emph{aligned} initialization. This model normalizes its inputs before attention and uses a separate scale for each visible prefix. We compare the following interventions within this decoder to avoid attributing differences between architectures to the score rule.
+
+Let $u$ now denote the vector of raw dot products for one query. A product of matrices of norm at most one has each row norm at most one. We relax this matrix restriction by enforcing only a chosen row norm $r$, setting $z=ru/\max(\norm{u},10^{-12})$. Even $r=1$ gives each row the full allowed norm, without enforcing consistency between rows. At $r=1$ retrieval reaches 6.10\%. At $r=4$ it reaches 85.03\% (Figure~\ref{fig:recall}). The latter value of $r$ falls outside the restriction in Eq.~\eqref{eq:guo}.
+
+\paragraph{Changing what the head returns.}
+For the second approach we use numerical estimates of the spectral scales for the visible input and each head's projection matrices. The head now returns
+\begin{equation}\label{eq:gain}
+ F=g(\mu-\bar v),\qquad g=\gamma n^2 ,
+\end{equation}
+where $\gamma>0$ is learned separately for each head and layer. The subtraction and amplification change the architecture. To test the mechanism suggested by \eqref{eq:spike}, we also replace the exponential at inference by its first-order Taylor polynomial $1+z_i$, dividing by the sum of these weights. We call this the \emph{linear approximation}. A mean replacement makes $F$ zero.
+
+\begin{figure}[htbp]
+\centering
+\includegraphics[width=\linewidth]{retrieval.pdf}
+\caption{Two ways to recover retrieval. Panel A shows separately trained models at 256 tokens, with vertical bars spanning the three runs. Shading marks the range allowed by the row norm bound. Panel B follows the same amplified models across five lengths. The linear and exact curves nearly coincide. The two longest lists exceed the training lengths. Each point averages three initializations.}\label{fig:recall}
+\end{figure}
+
+At 256 tokens the unmodified decoder with these spectral estimates scores 5.89\%. The amplified decoder reaches 86.72\%, even though the largest weight in a row averages 0.3911\% on the diagnostic examples, barely above the uniform 0.3906\%. The linear approximation changes just three of 6,144 decisions and scores 86.67\%. The mean scores 6.12\%. This comparison isolates information that a simple average loses and a first-order correction retains.
+
+The recovery is fragile. With independent initial query and key maps the amplified model scores 6.33\%. In a separate numerical sensitivity test, adding small errors before amplification lowers accuracy from 86.46\% to 40.17\% (Appendix~\ref{app:experiments}). At 1,024 tokens even exact attention gives only 29.26\%. The linear approximation still gives 29.25\%. A good approximation can track a loss of ability just as closely as a successful prediction.

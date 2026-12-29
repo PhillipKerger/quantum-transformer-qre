@@ -1,0 +1,40 @@
+\section*{Data and code}
+The \href{\gpu}{training and evaluation archive} contains the controlled tasks, matched language training, Qwen and Gemma evaluations, and generation trials. The \href{\upstream}{attention and resource archive} contains the small-model replay, equal-memory comparisons, query calculations and lookup schedules. The accompanying source directory maps the tables and figures to the corresponding records. The archives provide protocols for recovering model and corpus inputs separately.
+
+\begingroup\small\raggedright
+\begin{thebibliography}{99}
+\setlength{\itemsep}{3pt}
+\bibitem{vaswani} A. Vaswani et al. \href{https://arxiv.org/abs/1706.03762}{Attention Is All You Need}. NeurIPS, 2017.
+\bibitem{guo} N. Guo, Z. Yu, M. Choi, Y. Han, A. Agrawal, K. Nakaji, A. Aspuru-Guzik and P. Rebentrost. \href{https://arxiv.org/abs/2402.16714v3}{Quantum Transformer: Accelerating model inference via quantum linear algebra}. arXiv:2402.16714v3, 2025.
+\bibitem{vision} E. A. Cherrat et al. \href{https://doi.org/10.22331/q-2024-02-22-1265}{Quantum Vision Transformers}. Quantum 8, 1265, 2024.
+\bibitem{aaronson} S. Aaronson. \href{https://doi.org/10.1038/nphys3272}{Read the fine print}. Nature Physics 11, 291--293, 2015.
+\bibitem{tang} E. Tang. \href{https://doi.org/10.1103/PhysRevLett.127.060503}{Quantum Principal Component Analysis Only Achieves an Exponential Speedup Because of Its State Preparation Assumptions}. Physical Review Letters 127, 060503, 2021.
+\bibitem{hahn} M. Hahn. \href{https://doi.org/10.1162/tacl_a_00306}{Theoretical Limitations of Self-Attention in Neural Sequence Models}. Transactions of the Association for Computational Linguistics 8, 2020.
+\bibitem{alman} J. Alman and Z. Song. \href{https://arxiv.org/abs/2302.13214}{Fast Attention Requires Bounded Entries}. NeurIPS, 2023.
+\bibitem{qsvt} A. Gily\'en, Y. Su, G. H. Low and N. Wiebe. \href{https://doi.org/10.1145/3313276.3316366}{Quantum singular value transformation and beyond: Exponential improvements for quantum matrix arithmetics}. STOC, 2019.
+\bibitem{linear} A. Katharopoulos, A. Vyas, N. Pappas and F. Fleuret. \href{https://arxiv.org/abs/2006.16236}{Transformers are RNNs: Fast autoregressive transformers with linear attention}. ICML, 2020.
+\bibitem{vitality} J. Dass et al. \href{https://arxiv.org/abs/2211.05109}{ViTALiTy: Unifying low-rank and sparse approximation for vision transformer acceleration with a linear Taylor attention}. arXiv:2211.05109, 2022.
+\bibitem{shift} T. C. Nauen, S. Palacio and A. Dengel. \href{https://arxiv.org/abs/2403.02920}{TaylorShift: Shifting the complexity of self-attention from squared to linear (and back) using Taylor-softmax}. arXiv:2403.02920, 2024.
+\bibitem{he} J. He and D. Yu. \href{https://arxiv.org/abs/2611.38381v2}{Append-Observational Geometry and Nonlinear Widths of Softmax Attention States}. arXiv:2611.38381v2, 2026.
+\bibitem{flat} S. Barthelm\'e and K. Usevich. \href{https://doi.org/10.1137/19M129677X}{Spectral Properties of Kernel Matrices in the Flat Limit}. SIAM Journal on Matrix Analysis and Applications 42, 2021.
+\bibitem{horizon} J. He and D. Yu. \href{https://arxiv.org/abs/2612.10650}{Finite-Horizon Observability and Streaming Complexity of Softmax Attention}. arXiv:2612.10650, 2026.
+\bibitem{kivi} Z. Liu et al. \href{https://proceedings.mlr.press/v235/liu24bz.html}{KIVI: A tuning-free asymmetric 2bit quantization for KV cache}. ICML, 2024.
+\bibitem{streaming} G. Xiao, Y. Tian, B. Chen, S. Han and M. Lewis. \href{https://arxiv.org/abs/2309.17453}{Efficient Streaming Language Models with Attention Sinks}. ICLR, 2024.
+\bibitem{wikitext} S. Merity, C. Xiong, J. Bradbury and R. Socher. \href{https://arxiv.org/abs/1609.07843}{Pointer Sentinel Mixture Models}. ICLR, 2017.
+\bibitem{qwen} Qwen Team. \href{https://huggingface.co/Qwen/Qwen3-4B-Base}{Qwen3-4B-Base}. Pretrained checkpoint and model card.
+\bibitem{gemma} Google DeepMind. \href{https://huggingface.co/google/gemma-4-E4B}{Gemma 4 E4B}. Pretrained checkpoint and model card.
+\bibitem{pg} J. W. Rae, A. Potapenko, S. M. Jayakumar and T. P. Lillicrap. \href{https://arxiv.org/abs/1911.05507}{Compressive Transformers for Long-Range Sequence Modelling}. ICLR, 2020.
+\bibitem{duerr} C. D\"urr and P. H{\o}yer. \href{https://arxiv.org/abs/quant-ph/9607014}{A Quantum Algorithm for Finding the Minimum}. arXiv:quant-ph/9607014, 1996.
+\bibitem{boyer} M. Boyer, G. Brassard, P. H{\o}yer and A. Tapp. \href{https://arxiv.org/abs/quant-ph/9605034}{Tight bounds on quantum searching}. Fortschritte der Physik 46, 1998.
+\bibitem{amplify} G. Brassard, P. H{\o}yer, M. Mosca and A. Tapp. \href{https://arxiv.org/abs/quant-ph/0005055}{Quantum Amplitude Amplification and Estimation}. arXiv:quant-ph/0005055, 2000.
+\bibitem{song} Z. Song, J. Xue, J. Zhang and L. Zhang. \href{https://arxiv.org/abs/2602.00874}{Sublinear Time Quantum Algorithm for Attention Approximation}. arXiv:2602.00874, 2026.
+\bibitem{low} G. H. Low, V. Kliuchnikov and L. Schaeffer. \href{https://doi.org/10.22331/q-2024-06-17-1375}{Trading T gates for dirty qubits in state preparation and unitary synthesis}. Quantum 8, 1375, 2024.
+\bibitem{harisonak} T. Haris and K. Onak. \href{https://proceedings.mlr.press/v291/haris25a.html}{Compression Barriers in Autoregressive Transformers}. COLT, 2025.
+\bibitem{kt} A. N. Kolmogorov and V. M. Tikhomirov. $\varepsilon$-entropy and $\varepsilon$-capacity of sets in function spaces. Uspekhi Matematicheskikh Nauk 14(2), 3--86, 1959.
+\bibitem{yao} A. C.-C. Yao. \href{https://doi.org/10.1109/SFCS.1977.24}{Probabilistic computations: Toward a unified measure of complexity}. FOCS, 1977.
+\bibitem{news} K. M. Hermann et al. \href{https://arxiv.org/abs/1506.03340}{Teaching Machines to Read and Comprehend}. NeurIPS, 2015.
+\bibitem{grover} L. Grover and T. Rudolph. \href{https://arxiv.org/abs/quant-ph/0208112}{Creating superpositions that correspond to efficiently integrable probability distributions}. arXiv:quant-ph/0208112, 2002.
+\bibitem{direct} M. Plesch and {\v C}. Brukner. \href{https://doi.org/10.1103/PhysRevA.83.032302}{Quantum-state preparation with universal gate decompositions}. Physical Review A 83, 032302, 2011.
+\bibitem{klp} I. Kerenidis, J. Landman and A. Prakash. \href{https://arxiv.org/abs/1911.01117}{Quantum Algorithms for Deep Convolutional Neural Networks}. arXiv:1911.01117, 2019.
+\end{thebibliography}
+\endgroup

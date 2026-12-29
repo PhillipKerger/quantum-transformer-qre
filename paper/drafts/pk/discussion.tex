@@ -1,0 +1,11 @@
+\section{Discussion}
+
+Return to the list of room assignments. With the scale imposed by the encoded product, an ordinary head can report an accurate count while giving almost the same answer for every name. Yet one small change of weight can reveal the correct room to a sufficiently sensitive observer. This is why a bound on the size of the error and a test of what a network does with that error belong together.
+
+The strongest general conclusion concerns the head output. Choosing a tighter encoding scale still leaves a running average within $O(1/m)$ for bounded value projections and unit inputs. Extending that conclusion through a network requires control of the operations that follow the head. Amplifying a centered output deliberately violates the fixed sensitivity assumption. The experiments show that a classical algorithm can follow much of the resulting recovery by retaining the first correction. The two-list construction explains why stopping at first order can nevertheless fail.
+
+The optimization results depend on the initializations and budgets tested. In particular, the amplified decoder rules out a blanket inference from near-uniform weights to impossibility of retrieval. The larger pretrained networks test a different normalization on projected vectors. Here the choice of reference matters most. Exact agreement on the most likely token across 512 examples per model coexists with a sharp deterioration in the probability assigned to the observed text.
+
+The resource estimates concern explicit access and readout procedures. They leave open architectures that keep intermediate results coherent, exploit structured inputs, or implement a different score function.
+
+A promising quantum design would preserve the associations needed for retrieval, specify how the small differences carrying those associations survive finite precision, and compare the cost of delivering the desired output with a classical method given comparable access. These requirements can be tested separately. Meeting all three on the same task is the open question.

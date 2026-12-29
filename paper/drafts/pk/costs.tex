@@ -1,0 +1,55 @@
+\section{Ideal record queries}\label{app:queries}
+
+\begin{proof}[Proof of Proposition~\ref{th:query}]
+The records are finite encodings with representable interval endpoints. A quantum call reversibly adds the selected record bitwise modulo two to a response register. We count inverse calls too and allow free arithmetic. The goal is a classical vector.
+
+\textit{Upper bounds.}
+Given $b\ge\max_i z_i$, uniform proposals accepted with probability $e^{z_i-b}$ have overall success probability $a=\sum_i e^{z_i-b}/n$. Conditional on acceptance their index distribution is $p$. Averaging $s=1,024$ independent accepted values gives expected squared error at most $1/s$ since $\norm{v_i}\le1$. The probability of error greater than $1/16$ is therefore at most $1/4$. When $e^R\le n$ take $b=u$ to get $a\ge1/M$. The classical method caps the number of attempts at $\lceil32sM\rceil$, adding failure at most $1/32$ by Markov's inequality. When $e^R>n$ it scans the list.
+
+In the quantum case with $e^R>n$, find the maximum score using $O(\sqrt n)$ queries with failure at most $1/64$ \cite{duerr} and use that maximum as $b$. Clip the acceptance probability at one even if maximum finding fails. On success, in both regimes $a\ge1/M$. Prepare a uniform index and its record and rotate a flag so that measuring success would accept with the required probability. Each attempt uses this procedure directly with probability $1/2$. Otherwise choose a uniform number of amplitude amplification iterations from $0,\ldots,D-1$, where $D=\lceil2\sqrt M\rceil$ \cite{boyer,amplify}. For $\sin^2\theta=a<1/2$ the success probability in the latter branch is
+\[
+ \frac1D\sum_{j=0}^{D-1}\sin^2((2j+1)\theta)
+ =\frac12-\frac{\sin(4D\theta)}{4D\sin(2\theta)}
+ \ge\frac12-\frac{1}{8\sqrt2}.
+\]
+For $a\ge1/2$ the direct branch already contributes $1/4$ to overall success. Amplification preserves the direction of the accepted component. Each attempt therefore succeeds with probability at least $1/5$, costs at most $2D-1$ calls and gives the desired conditional distribution. A cap of $160s$ attempts adds failure at most $1/32$. Allow $1/16$ for rounding the returned vector and $1/64$ total variation for circuit approximation, achievable by assigning a total operator error of $1/64$ to the elementary steps and summing their errors. The failure probability is at most $1/4+1/32+2/64<1/3$.
+
+\textit{Lower bounds.}
+Consider an empty marked set versus a uniformly hidden set $S$ of $m=\lceil ne^{-R}\rceil$ records. Put $x_i=1$ on the set and zero elsewhere, $z_i=l+Rx_i$ and $v_i=x_i e_1$. The first coordinate of the output changes from zero to $me^R/(n-m+me^R)\ge1/2$. Thresholding the estimate at $1/4$ distinguishes the cases with probability at least $2/3$.
+
+For a classical algorithm making $T$ calls, the probability of hitting the hidden set along the all-zero sequence of responses is at most $Tm/n$. Until that happens, both computations agree. For a quantum algorithm, purify any intermediate measurements. Let $w_t(S)$ be the probability of querying a marked index just before the $t$th call on the empty input. Replacing the empty oracle at that call changes the state vector by at most $2\sqrt{w_t(S)}$. Telescoping the changes and averaging over $S$ gives expected final distance at most $2T\sqrt{m/n}$, since $\E_S w_t(S)=m/n$. Each distinguishing probability gap is at least $1/3$ and is bounded by this vector distance for its instance. Thus $T\ge n/(3m)$ classically and $T\ge\sqrt{n/m}/6$ quantumly. Now $M/2\le n/m\le M$.
+\end{proof}
+
+\section{Costs of an explicit access and readout procedure}\label{app:loader}
+
+\paragraph{One probability state.}
+If the desired result is $\sum_i\sqrt{p_i}|i\rangle$, a baseline with the same classical input can compute the shifted weights $e^{(z_i-\max z)/2}$, form a binary tree of subtree norms and prepare the state by rotations with angles determined by the two child norms \cite{grover,direct}. For $n$ a power of two this implementation uses $n-1$ rotations and $n-2$ controlled bit flips after classical angle preprocessing. The counts precede synthesis into a hardware gate set.
+
+\paragraph{One classical vector.}
+Consider the alternative implementation that uses separate SelectSwap lookup tables \cite{low} for a radius and six levels of angles encoding a width-64 vector. These table lengths are $n,n,2n,4n,8n,16n,32n$. For a table of length $J$, word size $b\ge26$ and power-of-two block width $\lambda\le J$, the specified lookup followed by its inverse uses
+\[
+ T(J,b,\lambda)=4\max(0,J/\lambda-2)+2b(\lambda-1)
+\]
+Toffoli gates. We allow 512 workspace qubits initialized to zero. The constraint $b\lambda+\max(0,\log_2(J/\lambda)-1)\le512$ forces $\lambda\le16$. Let $S_n$ be the sum of feasible minima for the seven tables at 26 bits. Increasing $b$ cannot decrease this lower bound.
+
+For row tolerance $\varepsilon=10^{-3}$, the fixed preparation schedule uses the smallest odd integer no smaller than $\operatorname{acosh}(4/\varepsilon)/\operatorname{atanh}(a_*)$, where the schedule's conservative amplitude parameter satisfies $0<a_*\le(1-\varepsilon/4)/2$. Thus it prescribes at least 17 steps. Each step uses at least two full sets of lookups and a control cost of $14b$, giving $C_n=17(2S_n+14\cdot26)$. We exclude exceptional inputs allowing the tables to be skipped. On the classical side the dot products take $127n$ scalar operations, scaling and stable softmax take $6n-2$ and value aggregation takes $64(2n-1)$. We count each exponential once and omit memory traffic on both sides.
+
+\begin{center}
+\begin{tabular}{@{}rrrrr@{}}
+\toprule
+$n$ & $S_n$ (gates) & $C_n$ (gates) & $A_n$ (operations) & $A_n/(435C_n)$\\
+\midrule
+256 & 8,188 & 284,580 & 66,750 & $5.39\times10^{-4}$\\
+512 & 12,860 & 443,428 & 133,566 & $6.92\times10^{-4}$\\
+1,024 & 21,468 & 736,100 & 267,198 & $8.34\times10^{-4}$\\
+\bottomrule
+\end{tabular}
+\end{center}
+The final column reports a rounded price ratio. Equation~\eqref{eq:price} uses the unrounded counts. These assumptions do not price fused lookups, repeated coherent access to preloaded data, or a different quantum estimator.
+
+\paragraph{Reading out intermediate rows.}
+Consider a separate hypothetical procedure that reconstructs each real hidden vector in two stages, one for component magnitudes and one for signs \cite{klp}. The first stage measures copies of a state to estimate squared amplitudes. The second interferes the state with a reference made from the estimated magnitudes. This requires coherent control and a consistent phase convention. Let $c$ be the number of complete state preparations per stage per vector, $P$ the number of parallel devices and $\tau$ the time per preparation and measurement including reset. Require a synchronization barrier after each stage in each layer. Ignoring all other work, 11 layers of 128 rows followed by a last layer with only one requested row then cost
+\[
+ T(c)=2\tau\left(11\left\lceil128c/P\right\rceil+\left\lceil c/P\right\rceil\right).
+\]
+For illustration, $P=1,000$, $\tau=1$ microsecond and $c=65,039$ give $183.282$ milliseconds. This arithmetic gives a budget under assumed prices. It makes no claim about attainable hardware rates or about how often this choice preserves a predicted token.

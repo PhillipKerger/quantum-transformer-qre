@@ -1,0 +1,60 @@
+\section{Residual stability and examples}\label{app:stability}
+
+\paragraph{A sufficient condition for Eq.~\eqref{eq:stable}.}
+Let $P$ subtract the coordinate mean of a row, and write $U(x)=Px/\norm{Px}$ when $Px\ne0$. If an approximate centered row vanishes, choose a fixed centered unit vector as its output. For nonzero $r,s$, adding and subtracting $s/\norm{r}$ gives
+\[
+ \left\|\frac{r}{\norm{r}}-\frac{s}{\norm{s}}\right\|
+ \le\frac{\norm{r-s}+|\norm{s}-\norm{r}|}{\norm{r}}
+ \le\frac{2\norm{r-s}}{\norm{r}}.
+\]
+The same bound holds at $s=0$ with the convention above. Suppose the exact layer computes $h=U(x+a)$ and $y=U(h+f(h))$, where $f$ is a feed-forward map with Lipschitz constant $D$. If both exact centered residual norms stay above $\rho>0$, the first normalization costs at most a factor $2/\rho$ in error. The second residual and normalization cost at most $2(1+D)/\rho$. Since $P$ is a contraction, $K=4(1+D)/\rho^2$ suffices. This condition is required along the exact trajectory for every position and layer. Bounds from a finite set of examples need not hold on unseen inputs.
+
+\paragraph{Realizing a single match.}
+Use $n-1$ memory rows with distinct orthonormal keys $e_i$ and equally many copies of each of 16 unit value vectors $w_i$ whose sum over the list is zero. For example use the vertices of a centered regular simplex. Take memory rows $(e_i,0,w_i)/\sqrt2$ and a final query $(0,e_j,0)$. Project the first and second blocks into a common key and query space, and read values from the last block. The projection norms are one. With $\alpha_s=\sqrt n$ and $\alpha_w=1$, the only positive score is $1/(\sqrt2\,n)$ for memory $j$. Equation~\eqref{eq:spike} follows with $v_*=w_j/\sqrt2$. This construction uses growing width. The model has the correct direction even though its distance to a decision boundary shrinks as $n^{-2}$.
+
+\section{What can a fixed list of moments determine?}\label{app:fixed}
+
+\begin{proof}[Proof of Theorem~\ref{th:moments}]
+Since $(x^\top k_i)^j$ is a linear combination of monomials of degree $j$ in $k_i$, the decoder can form the Taylor numerator from the supplied sums and the denominator from the keys. Lemma~\ref{lem:taylor} gives error at most $2g_ne^{2/n}/((b+1)!\,n^{b+1})$ for $n>1$.
+
+For the converse write $r=b+1$, $a=\lfloor(n-1)/2^r\rfloor$, $c=1/\sqrt3$. At each $j=0,\ldots,r$ use $a\binom{r}{j}$ copies of
+\[
+ k_j=c(2j-r)/r,\qquad v_j=\sigma c(-1)^{r-j}
+\]
+for one common sign $\sigma\in\{-1,1\}$. Give all remaining positions zero keys and values. We may realize these as unit inputs $(0,k_j,v_j,\sqrt{1-k_j^2-v_j^2})$, with padding $(0,0,0,1)$ and final query $(1,0,0,0)$. Coordinate projections have norm one and global Frobenius loading gives scores $k_j/n$. If centered input rows are desired, embed the four coordinates isometrically in the subspace orthogonal to the all-ones vector in five dimensions and compose the projections with the inverse isometry on its image.
+
+The $r$th alternating binomial difference of a polynomial of degree less than $r$ is zero. Every observed moment therefore vanishes for both signs, including the mean. The denominator $Z=\sum_i e^{k_i/n}$ is independent of the sign, and $Z/n\to1$. Expanding the binomial gives
+\[
+ F_\sigma=\sigma g_n\frac{ac\,e^{-c/n}}{Z}
+        \left(e^{2c/(rn)}-1\right)^r,\qquad
+ \frac{n^r|F_\sigma|}{g_n}\longrightarrow c(c/r)^r>0 .
+\]
+A randomized decoder has the same output distribution in both cases. The triangle inequality makes the average of its two expected errors at least $|F_+|$, proving the lower bound.
+\end{proof}
+
+\section{Continuous summaries with known keys}\label{app:continuous}
+
+\begin{proof}[Proof of Theorem~\ref{th:continuous}]
+The upper bound is the centered construction preceding the theorem, followed by Lemma~\ref{lem:taylor}. To prove the lower bound, put $r=b+1$ and $D=D_r$. We need $D$ key locations that distinguish all polynomials of degree at most $r$. Choose the grid
+\[
+ \mathcal X_r=\{a/r:a\in\mathbb Z_{\ge0}^h,\ \textstyle\sum_j a_j\le r\}
+ =\{x_1,\ldots,x_D\}.
+\]
+Every point lies in the unit ball. A multi-index $\beta$ is a vector of nonnegative integers. Write $|\beta|=\sum_j\beta_j$, $\beta!=\prod_j\beta_j!$ and $x^\beta=\prod_j x_j^{\beta_j}$. The matrix $U_{i,\beta}=x_i^\beta/\sqrt{\beta!}$ for $|\beta|\le r$ is invertible. Indeed, replacing the monomials by $\prod_j\binom{r x_j}{\beta_j}$ is an invertible basis change. In order of total degree the new evaluation matrix is triangular with diagonal one.
+
+Use the same points as possible queries. The matrix $E_{ij}=e^{x_i^\top x_j/n}$ is a sum of positive semidefinite matrices, one from each degree in the exponential series. Keeping only degrees zero through $r$ shows, in the positive semidefinite order,
+\[
+ E\succeq U\,\operatorname{diag}(n^{-|\beta|})U^\top
+ \succeq n^{-r}UU^\top .
+\]
+In particular its smallest eigenvalue is at least $n^{-r}\sigma_{\min}(U)^2$, where $\sigma_{\min}$ denotes the smallest singular value.
+
+Repeat each key $\lfloor n/D\rfloor$ times and pad with zero keys and values. All copies of key $x_i$ receive the same value $Y_i\in\R^p$. Restrict the matrix $Y$ of these rows to $\sum_iY_i=0$ and $\norm{Y}_F=1$. It ranges over a sphere of dimension $p(D-1)-1\ge s$. The Borsuk--Ulam theorem states that a continuous map from a sphere into a Euclidean space of at most that dimension identifies some pair of opposite points. Hence $Y$ and $-Y$ give an identical summary for some such $Y$. This collision argument follows He and Yu \cite{he}.
+
+The two lists have zero mean. Since $\norm{EY}_F\ge n^{-r}\sigma_{\min}(U)^2$, at least one query gives opposite outputs, each of norm at least
+\[
+ \frac{g_n\lfloor n/D\rfloor}{n e^{1/n}\sqrt D}\,
+ n^{-r}\sigma_{\min}(U)^2 .
+\]
+The decoder receives the same information at this query. It must incur at least that error on one input. The prefactor after removing $g_n$ has a positive limit at fixed $h,p,b$. This dependence on fixed dimensions is essential.
+\end{proof}

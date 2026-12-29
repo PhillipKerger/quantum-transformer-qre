@@ -1,0 +1,64 @@
+\section{What changes when the summary is written in bits?}\label{app:bits}
+
+The centered moments in Theorem~\ref{th:continuous} omit the average value. That saving depends on knowing where the list ends. If more tokens arrive, the combined mean changes. Even an encoder that has stored the old centered moments exactly may need to remember the old mean. We quantify this effect for a single message sent at a known point in the sequence.
+
+\paragraph{Model.}
+Keep the unit balls, dimensions $h,p$ and scores $q^\top k_i/n$ of Theorem~\ref{th:continuous}. The final length is $n$. The encoder sees $N=n-H$ initial pairs and sends a fixed number of bits. The decoder sees the message, every key, the last $H$ values and the query. Computation is free. Both parties know the lengths, gain $g$, tolerance $\delta$, required success probability $\alpha$ and the other parameters below. They can share randomness and use private randomness. For each input fixed before the random choices, they must achieve Euclidean error at most $\delta$ with probability at least $\alpha$. Let $B^*$ be the minimum message length in this model.
+
+For a fixed positive integer $L$, let $a_j=\binom{h+j-1}{j}$ count degree-$j$ monomials, $M=\sum_{j=1}^L a_j$, $R=g/\delta$ and $\ell(x)=\log_2\max(1,x)$. A statistic with weight $\omega$ in $F/g$ needs roughly $\ell(R\omega)$ bits per coordinate because errors of size $1/(R\omega)$ are tolerable before multiplying by its weight.
+
+\begin{prop}\label{th:bits}
+Fix $h,p,L$ and $0<\alpha\le1$. For $n\ge\max(6,4(M+1))$, $0\le H\le n/2$ and $0<R\le n^L$,
+\[
+ B^*=W(R)+O_{h,p,L,\alpha}(1),\qquad
+ W(R)=p\sum_{j=1}^{L}a_j\,\ell(R/n^j)+p\,\ell(RH/n^2).
+\]
+\end{prop}
+
+The last term pays for the prefix mean. It vanishes at $H=0$. At $h=p=64$ and $L=3$, the length condition starts at 191,620 tokens. Even above that threshold the additive constants may dominate. This proposition concerns value information with all keys available. Lower bounds that charge for keeping the keys in a streaming decoder answer a different question \cite{harisonak}.
+
+\begin{proof}
+Let $a=N/n$, $b=H/n$, and let $u,w$ be the mean values over the prefix and suffix. Denote their means of $k^\beta$ by $A_\beta,B_\beta$ and their means of $k^\beta(v-u)$ and $k^\beta(v-w)$ by $C_\beta,D_\beta$, respectively. Set all suffix statistics to zero for $H=0$. Subtracting the full mean $\bar v=au+bw$ gives the identity
+\begin{equation}\label{eq:split}
+ T_\beta=\frac1n\sum_i k_i^\beta(v_i-\bar v)
+ =aC_\beta+bD_\beta+ab(A_\beta-B_\beta)(u-w).
+\end{equation}
+The decoder knows all the quantities on the right except $C_\beta,u$. Put $Z=n^{-1}\sum_i e^{q^\top k_i/n}$. By the multinomial expansion and $T_0=0$,
+\[
+ \frac{ZF}{g}=\sum_{1\le|\beta|\le L}\frac{q^\beta T_\beta}{\beta!\,n^{|\beta|}}+r(q),
+ \qquad \norm{r(q)}\le\frac{2e^{1/n}}{(L+1)!\,n^{L+1}} .
+\]
+
+\textit{Upper bound.}
+For $C_\beta$ take $\omega=n^{-|\beta|}$, and for $u$ take $\omega=H/n^2$. Divide $[-2,2]$ into $2^t$ equal intervals and send the interval index of each coordinate, with
+$t=\max(0,\lceil\log_2(64M\sqrt p\,R\omega)\rceil)$ when $\omega>0$. Use the midpoint for reconstruction and send nothing for zero weight. The resulting error vector $\Delta$ in each statistic obeys $\omega\norm{\Delta}\le1/(32MR)$. Since $|A_\beta-B_\beta|\le2$ and $b/n^{|\beta|}\le H/n^2$, the total error after \eqref{eq:split} and division by $Z$ is at most
+\[
+ \delta\left(\frac{3e^{1/n}}{32}+
+ \frac{2e^{2/n}}{(L+1)!\,n}\right)<\delta.
+\]
+The same message works for every query. Its length in bits is at most $W(R)+p(M+1)(\log_2(64M\sqrt p)+1)$ bits.
+
+\textit{Constructing independent parameters.}
+Distribute the $N$ prefix keys as evenly as possible over $\mathcal X_L$ from Appendix~\ref{app:continuous}. Each of the $M+1$ groups has fraction at least $1/(2(M+1))$. Assign one value vector to each group. The linear map from those vectors to $\theta=(u,(C_\beta)_\beta)$ is invertible. It first scales by the group fractions, then applies the transposed polynomial evaluation matrix, then subtracts $A_\beta u$ from each raw moment. Its inverse has norm bounded by a constant $\kappa$ since the group fractions stay in a compact set bounded away from zero. Thus the cube $[-c,c]^{p(M+1)}$ with $c=1/(\kappa\sqrt{p(M+1)})$ consists of attainable parameters with group values of norm at most one.
+
+\textit{Fixing a finite set of tests.}
+Take $S=\lceil4/\alpha\rceil$ distinct labels $t\in[-1,1]$ of minimum separation $\sigma>0$. A label sets every suffix pair to $(te_1,0)$, where $e_1$ is the first coordinate vector. Choose $J=\lceil(4/\alpha+2)M\rceil$ queries in the unit ball such that every $M$ of them give an invertible evaluation matrix on the nonconstant monomials through degree $L$. Each required determinant is a nonzero polynomial in these queries by linear independence of the monomials. Finitely many such zero sets cannot cover the product of open balls. Denote the largest inverse norm by $\Gamma$.
+
+Any subset of at least $\alpha SJ/2$ tests contains two labels each with at least $M$ successful queries. Otherwise there are at most $J+(S-1)(M-1)<\alpha SJ/2$ successes. At $H=0$ the labels simply duplicate the tests and one successful label suffices.
+
+\textit{Distinguishing two prefixes.}
+Fix all random choices. Suppose two parameter vectors have the same message and succeed on the same set of at least $\alpha SJ/2$ tests. At each such test, the decoder's observations coincide, so the two true outputs differ by at most $2\delta$. Their denominators are identical. The difference of the two polynomial parts of $ZF/g$ therefore has norm at most
+\[
+ \frac{2e^{1/n}}{R}+\frac{4e^{1/n}}{(L+1)!\,n^{L+1}}\le \frac3R .
+\]
+Inverting the query evaluation matrix gives
+$\norm{\Delta T_\beta(t)}\le D n^{|\beta|}/R$ for each of the two labels, where $D=3\Gamma\sqrt M L!$. For $H>0$, subtraction of \eqref{eq:split} for distinct labels yields
+\[
+ \Delta T_{e_1}(t)-\Delta T_{e_1}(t')=ab(t'-t)\Delta u.
+\]
+Thus $(H/n^2)\norm{\Delta u}\le 4D/(\sigma R)$. Substituting back gives $n^{-|\beta|}\norm{\Delta C_\beta}\le K_0/R$, with $K_0=2D+8D/\sigma$. When $H=0$ fix $u=0$ throughout and infer the centered moments directly.
+
+\textit{Counting messages.}
+In each positive-weight coordinate of the cube take equally spaced points with spacing $2K_0/(R\omega)$, starting at $-c$. Fix the coordinate at zero for zero weight. The product grid $G$ satisfies
+$\log_2|G|\ge W(R)-p(M+1)\ell(K_0/c)$, as in the packing argument for a rectangular box \cite{kt}. Choose a grid point and a test independently and uniformly. Averaging over the coins gives a fixed choice of them succeeding on at least an $\alpha$ fraction of pairs \cite{yao}. At least an $\alpha/2$ fraction of grid points must then succeed on at least $\alpha SJ/2$ tests each. On these points the message together with its set of successful tests identifies the grid point uniquely by the preceding step. Consequently $2^{B^*}2^{SJ}\ge(\alpha/2)|G|$, giving the stated additive lower bound.
+\end{proof}
