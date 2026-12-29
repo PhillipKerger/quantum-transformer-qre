@@ -1,0 +1,95 @@
+\documentclass[11pt,letterpaper]{article}
+\usepackage[letterpaper,left=.94in,right=.94in,top=.79in,bottom=.89in,footskip=.40in]{geometry}
+\usepackage{amsmath,amssymb}
+\usepackage[hidelinks]{hyperref}
+\hypersetup{pdftitle={Averaging beyond Frobenius normalization}}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{5pt}
+\setlength{\emergencystretch}{1.5em}
+\newcommand{\norm}[1]{\lVert #1\rVert}
+\newcommand{\heading}[1]{\par\addvspace{6pt}{\large\bfseries #1}\par\nobreak}
+\newcommand{\guo}{https://arxiv.org/html/2402.16714v3}
+\newcommand{\draft}{https://github.com/sane-wu-berkeley/quantum-transformer-qre/blob/285715c4e9ce54ca618e85104def25529e02c875/paper/drafts/v4}
+\newcommand{\gpu}{https://github.com/PhillipKerger/quantum-transformer-qre/blob/ee49364b1fc17de7203bb9aeb772f0a43b41887d}
+\begin{document}
+\setlength{\abovedisplayskip}{6pt}
+\setlength{\belowdisplayskip}{6pt}
+\setlength{\abovedisplayshortskip}{3pt}
+\setlength{\belowdisplayshortskip}{4pt}
+{\small\textsc{Proposed extension to draft 4.1}\hfill For coauthor review}
+\begin{center}
+{\LARGE Averaging beyond Frobenius normalization}
+\end{center}
+\textbf{Question.} Could a tighter block encoding remove the averaging effect in Guo et al.'s Eq.~(B.9)? For the exact score rule, the head output stays close to a mean even at the tightest valid spectral scales. The key is that the keys and values come from the same input. This argument concerns the vector before any residual connection or normalization.
+
+\heading{1.\quad A bound for one attention head}
+Let $S$ have unit Euclidean rows, let $s_j$ be the query row, and let $S_I$ contain the $m\ge 1$ visible rows. Use a hard mask with no other score bias. Write $\norm{\cdot}$ for Euclidean or matrix spectral norm. Take positive $\alpha_s\ge\norm{S}$ and $\alpha_w\ge\max(\norm{W_q},\norm{W_k})$. In column notation the visible scores, values and probabilities are
+\[
+ z=\frac{S_I W_k W_q^\top s_j^\top}{\alpha_s^2\alpha_w^2},
+ \qquad V=S_I W_v,\qquad p=\operatorname{softmax}(z),\qquad u=\mathbf 1/m.
+\]
+\textbf{Claim.} Put $C_m=(e-1)\exp(1/\sqrt m)$. For every permitted choice of scales,
+\[
+ \boxed{\displaystyle
+ \norm{V^\top p-V^\top u}
+ \le \frac{C_m\norm{W_v}}{m}\frac{\norm{S_I}^2}{\alpha_s^2}
+ \le \frac{C_m\norm{W_v}}{m}.}
+\]
+\textbf{Proof.} We have $\norm{z}\le\norm{S_I}/\alpha_s^2\le 1/\alpha_s\le1$. Each score lies in $[-1,1]$, where $|e^x-1|\le(e-1)|x|$. By Jensen's inequality and Cauchy--Schwarz,
+\[
+ D=\sum_i e^{z_i}\ge m\exp\bigl(m^{-1}\textstyle\sum_i z_i\bigr)
+ \ge m\exp(-1/\sqrt m).
+\]
+Let $P$ be the orthogonal projection onto the vectors with coordinate sum zero. Applying the exponential entry by entry gives
+\[
+ \norm{p-u}=\frac{\norm{P(\exp z-\mathbf 1)}}{D}
+ \le \frac{C_m}{m}\norm{z}.
+\]
+Now $\norm{V}\le\norm{S_I}\norm{W_v}$. Multiplication gives the claim. \hfill$\square$
+
+\textbf{Sharpness.} Take $m$ orthonormal input rows, all visible, identity projections and unit scales. One score is 1 and all others are 0. The output error is
+\[
+ \frac{(e-1)\sqrt{1-1/m}}{m+e-1}.
+\]
+Thus even the leading constant is attained asymptotically when width may grow. At fixed width, take equal numbers of $x$ and $-x$ for a unit vector $x$, identity projections and $\alpha_s=\sqrt m$, $\alpha_w=1$. A query $x$ gives error $\tanh(1/m)$, again of order $1/m$.
+
+\textbf{Relation to Proposition 1.} Keep the draft's sharper $1/N$ bound and probability estimate for global Frobenius loading. The extension covers spectral loading too. Individual scores can now be large, so the same entrywise argument would fail.
+
+\newpage
+{\small\textsc{Proposed extension to draft 4.1}\hfill For coauthor review}
+\heading{2.\quad When can a classical decoder use the mean at every layer?}
+Consider $L\ge1$ causal blocks. Each layer maps a unit row $x_t$ and its attention output $a_t$ to another unit row $B_\ell(x_t,a_t)$. Assume that the exact and approximate inputs obey
+\[
+ \norm{B_\ell(x,a)-B_\ell(y,b)}
+ \le K\bigl(\norm{x-y}+\norm{a-b}\bigr).
+\]
+Assume $\norm{W_{v,\ell}}\le B$ and $K,B,L$ are independent of sequence length $N$. Each exact head uses the score rule on page 1 with rows $1,\ldots,t$ visible. Its scales may cover the entire layer input or the current prefix. The classical decoder starts from the same inputs and uses the running mean of \emph{its own} values in each layer.
+
+\textbf{Claim.} At position $N$, the Euclidean error after $L$ layers is
+\[
+ O_{K,B,L}\!\left(\frac{(1+\log N)^{L-1}}{N}\right).
+\]
+For whole-sequence scales and fixed width $d$ it is $O_{K,B,L}(d/N)$ uniformly over positions. At fixed width and depth, maintaining one sum per layer gives a linear-time pass over classical input rows in real arithmetic.
+
+\textbf{Proof.} Let $E_\ell(t)$ be the row error after layer $\ell$, with $E_0(t)=0$. First compare exact attention with the mean on the exact input. Then compare the two means, using the same value matrix. With $C=e(e-1)$, page 1 gives
+\[
+ E_\ell(t)\le K\left(E_{\ell-1}(t)+\frac{B}{t}\sum_{i=1}^t E_{\ell-1}(i)
+                  +\frac{CB}{t}\right).
+\]
+The first layer has error at most $KCB/t$. If the preceding layer has error at most $A(1+\log i)^{\ell-2}/i$, the sum is at most $A(1+\log t)^{\ell-1}$ by the harmonic sum bound. Induction proves the first rate. With a global scale, $\alpha_s^2\ge \norm{S}^2\ge N/d$ and $\norm{S_I}^2\le t$. Thus $CB/t$ can be replaced by $CBd/N$. Taking the maximum over $t$ at each layer gives the uniform rate. \hfill$\square$
+
+\textbf{Why stability matters.} In the single-head experiments, each block centers and normalizes two residuals. Suppose both centered residual norms along the exact trajectory stay above $\rho>0$ and the feed-forward map is $F$-Lipschitz. For nonzero $r,s$,
+\[
+ \left\|\frac{r}{\norm{r}}-\frac{s}{\norm{s}}\right\|
+ \le \frac{2\norm{r-s}}{\norm{r}}.
+\]
+Centering is a contraction, so $K=4(1+F)/\rho^2$ suffices. For a zero approximate residual fix any centered unit output. The same inequality holds with that convention. Near cancellation can make the bound useless. A length-dependent amplified branch also needs its own analysis.
+
+\textbf{Interpretation.} If the logit map is $A$-Lipschitz into the maximum norm, a top-two gap above $2AE_L(N)$ preserves the winner. This is a conditional result for a specified classical output. It gives no guarantee for a whole generated sequence, a quantum state as output, or a different score rule.
+
+\vfill
+{\small\textbf{Sources.} \href{\guo}{Guo et al., arXiv:2402.16714v3, Appendix B, Eq.~(B.9)}.
+\href{\draft/selection.tex}{Draft 4.1, Proposition 1}.
+\href{\gpu/guo_5090/methods.md}{Single-head training protocol}.
+\href{\gpu/guo_5090/README.md}{Depth and stability measurements}.}
+\end{document}
